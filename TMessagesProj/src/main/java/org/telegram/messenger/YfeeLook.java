@@ -36,7 +36,8 @@ public class YfeeLook {
             new Item("gray", "Фон между блоками", Theme.key_windowBackgroundGray),
             new Item("text", "Основной текст", Theme.key_windowBackgroundWhiteBlackText, Theme.key_chats_name),
             new Item("sub", "Второстепенный текст", Theme.key_chats_message),
-            new Item("out", "Мои сообщения", Theme.key_chat_outBubble, Theme.key_chat_outBubbleGradient1, Theme.key_chat_outBubbleGradient2, Theme.key_chat_outBubbleGradient3),
+            new Item("out", "Мои сообщения", Theme.key_chat_outBubble, Theme.key_chat_outBubbleGradient1),
+            new Item("out2", "Мои сообщения: второй цвет (градиент)", Theme.key_chat_outBubbleGradient2, Theme.key_chat_outBubbleGradient3),
             new Item("in", "Чужие сообщения", Theme.key_chat_inBubble),
             new Item("out_text", "Текст моих сообщений", Theme.key_chat_messageTextOut),
             new Item("in_text", "Текст чужих сообщений", Theme.key_chat_messageTextIn),
@@ -49,12 +50,12 @@ public class YfeeLook {
     /** Готовые наборы: порядок значений как в ITEMS (пусто = не менять). */
     public static final String[] PRESET_NAMES = {"Yfee красный", "Тёмный кармин", "Закат", "Неон-фиолет", "Изумруд", "Лёд"};
     private static final String[][] PRESETS = {
-            {"#e0192b", "#b8101f", "#1a0a0c", "#ffd9dc", "#120809", "#0b0405", "#f2dcdc", "#9a7a7e", "#8a1220", "#241315", "#ffffff", "#e6d6d8", "#ffd9dc", "#ff6b78", "#1a0d0f", "#f2dcdc"},
-            {"#c2102a", "#8e0c1f", "#14070a", "#f5d4d8", "#0e0607", "#070303", "#ecd0d3", "#8c6e72", "#6e0e1c", "#1c1012", "#ffffff", "#e0cacc", "#ffd9dc", "#ff5a6c", "#150a0c", "#ecd0d3"},
-            {"#ff6a2b", "#d94f17", "#1c0d08", "#ffe3d2", "#150a06", "#0d0604", "#f6e1d6", "#a58472", "#a8431a", "#2a1710", "#ffffff", "#ecd9cd", "#ffe3d2", "#ffa070", "#1c0f0a", "#f6e1d6"},
-            {"#a020f0", "#7d14c0", "#10081a", "#ecd0ff", "#0c0612", "#07030c", "#e8d6f6", "#8a76a0", "#60109a", "#1a1026", "#ffffff", "#e0cdf0", "#ecd0ff", "#c88aff", "#120a1c", "#e8d6f6"},
-            {"#12b866", "#0b8c4d", "#06130c", "#d0ffe2", "#050f09", "#030906", "#d6f0e0", "#76a088", "#0a7040", "#102618", "#ffffff", "#cdeedb", "#d0ffe2", "#6bf0a4", "#08160e", "#d6f0e0"},
-            {"#1aa8d8", "#1088b0", "#061218", "#d0f4ff", "#050d12", "#03090c", "#d6eef6", "#7699a8", "#0a6a8a", "#102228", "#ffffff", "#cde6f0", "#d0f4ff", "#6bd0f0", "#08141a", "#d6eef6"},
+            {"#e0192b", "#b8101f", "#1a0a0c", "#ffd9dc", "#120809", "#0b0405", "#f2dcdc", "#9a7a7e", "#8a1220", "#550b13", "#241315", "#ffffff", "#e6d6d8", "#ffd9dc", "#ff6b78", "#1a0d0f", "#f2dcdc"},
+            {"#c2102a", "#8e0c1f", "#14070a", "#f5d4d8", "#0e0607", "#070303", "#ecd0d3", "#8c6e72", "#6e0e1c", "#440811", "#1c1012", "#ffffff", "#e0cacc", "#ffd9dc", "#ff5a6c", "#150a0c", "#ecd0d3"},
+            {"#ff6a2b", "#d94f17", "#1c0d08", "#ffe3d2", "#150a06", "#0d0604", "#f6e1d6", "#a58472", "#a8431a", "#682910", "#2a1710", "#ffffff", "#ecd9cd", "#ffe3d2", "#ffa070", "#1c0f0a", "#f6e1d6"},
+            {"#a020f0", "#7d14c0", "#10081a", "#ecd0ff", "#0c0612", "#07030c", "#e8d6f6", "#8a76a0", "#60109a", "#3b095f", "#1a1026", "#ffffff", "#e0cdf0", "#ecd0ff", "#c88aff", "#120a1c", "#e8d6f6"},
+            {"#12b866", "#0b8c4d", "#06130c", "#d0ffe2", "#050f09", "#030906", "#d6f0e0", "#76a088", "#0a7040", "#064527", "#102618", "#ffffff", "#cdeedb", "#d0ffe2", "#6bf0a4", "#08160e", "#d6f0e0"},
+            {"#1aa8d8", "#1088b0", "#061218", "#d0f4ff", "#050d12", "#03090c", "#d6eef6", "#7699a8", "#0a6a8a", "#064155", "#102228", "#ffffff", "#cde6f0", "#d0f4ff", "#6bd0f0", "#08141a", "#d6eef6"},
     };
 
     private static volatile SharedPreferences prefs;
@@ -141,6 +142,13 @@ public class YfeeLook {
         SharedPreferences s = p();
         if (s == null || colors == null) {
             return;
+        }
+        if (!s.contains("init")) { // первый запуск: красный набор по умолчанию
+            SharedPreferences.Editor e = s.edit();
+            for (int i = 0; i < ITEMS.length; i++) {
+                e.putString("c_" + ITEMS[i].id, PRESETS[0][i]);
+            }
+            e.putBoolean("init", true).apply();
         }
         for (Item it : ITEMS) {
             String hex = s.getString("c_" + it.id, "");

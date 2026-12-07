@@ -19,6 +19,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserObject;
+import org.telegram.messenger.YfeeLook;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.YfeeSaved;
 import org.telegram.tgnet.TLRPC;
@@ -127,7 +128,7 @@ public class YfeeSavedActivity extends BaseFragment {
     }
 
     private String date(int ts) {
-        return LocaleController.formatDateAudio(ts, false) + " " + LocaleController.getInstance().getFormatterDay().format(ts * 1000L);
+        return YfeeLook.full(ts * 1000L, false);
     }
 
     private void onRowClicked(int position) {
