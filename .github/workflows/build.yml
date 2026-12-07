@@ -7,10 +7,9 @@ on:
         description: "Подписанный релиз (нужны секреты)"
         type: boolean
         default: true
-  push:
-    branches: [ccr-51f3a556-92ho6k, main]
 jobs:
   apk:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:

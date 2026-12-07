@@ -1,0 +1,27 @@
+# Быстрая проверка компиляции Java (без нативной сборки). Разработчик: @yfeeeee
+name: compile
+on:
+  push:
+    branches: [ccr-51f3a556-92ho6k, main]
+  workflow_dispatch:
+jobs:
+  java:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: SDK
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses >/dev/null || true
+          "$SDKM" --install "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Компиляция Java
+        env:
+          TG_API_ID: "1"
+          TG_API_HASH: "check"
+        run: ./gradlew --no-daemon --continue :TMessagesProj_App:compileAfatDebugJavaWithJavac 2>&1 | tail -150
