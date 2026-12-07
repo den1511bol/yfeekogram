@@ -34,7 +34,7 @@ import java.util.Locale;
 public class YfeeBadges {
 
     // открытый ключ разработчика (X.509, base64). Закрытый ключ только в секретах GitHub.
-    private static final String PUBLIC_KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBV1kjbQ6Xce3bNxMperSpYa4vadvmvVxlpAcO/ZGiynUhwEf31tFtS8IYM7hqR2keJK3CnXXe554fnZropwDhw==";
+    private static final String PUBLIC_KEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE16565VWW7O8Ewrci6l9cU2M3tMKIMySz04JdKQrjVmen6G/QkryfKGLKJxP/NSHXcfxcFX2bDbBSeoCV3bfUwQ==";
 
     private static volatile HashMap<Long, Integer> registry;
     private static volatile SharedPreferences prefs;
