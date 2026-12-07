@@ -81,6 +81,7 @@ public class YfeeLook {
         SharedPreferences s = p();
         if (s != null) {
             s.edit().putString("c_" + id, hex == null ? "" : hex.trim()).apply();
+            patVersion++;
         }
     }
 
@@ -214,6 +215,56 @@ public class YfeeLook {
                 colors.put(k, c);
             }
         }
+    }
+
+    // ---------- узоры
+    private static volatile int patVersion = 0;
+
+    public static int patternVersion() {
+        return patVersion;
+    }
+
+    public static int getInt(String key, int def) {
+        SharedPreferences s = p();
+        return s == null ? def : s.getInt(key, def);
+    }
+
+    public static void setInt(String key, int v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putInt(key, v).apply();
+            patVersion++;
+        }
+    }
+
+    public static void setPatternColor(String hex) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putString("pat_color", hex == null ? "" : hex.trim()).apply();
+            patVersion++;
+        }
+    }
+
+    public static String patternColorHex() {
+        SharedPreferences s = p();
+        return s == null ? "" : s.getString("pat_color", "");
+    }
+
+    public static int patternType() {
+        return getInt("pat_type", 1);
+    }
+
+    public static int patternScale() {
+        return Math.floorMod(getInt("pat_scale", 1), 3);
+    }
+
+    public static int patternAlpha() {
+        return getInt("pat_alpha", 9);
+    }
+
+    public static int patternColor() {
+        int def = parse(getColor("accent"), 0xffe0192b);
+        return parse(patternColorHex(), def) | 0xff000000;
     }
 
     // ---------- время сообщений

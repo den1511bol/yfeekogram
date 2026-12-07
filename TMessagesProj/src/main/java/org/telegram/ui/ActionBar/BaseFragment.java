@@ -290,6 +290,7 @@ public abstract class BaseFragment {
 
     private View performCreateViewImpl(Context context) {
         final View view = createView(context);
+        org.telegram.ui.Components.YfeePattern.decorate(view, this instanceof org.telegram.ui.ChatActivity);
 
         final RecyclerListView listViewForGlass = getListViewForSimpleGlass();
         final SectionsScrollView scrollViewForGlass = getScrollViewForSimpleGlass();

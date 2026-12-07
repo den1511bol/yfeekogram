@@ -33,7 +33,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
     // строки: 0 заголовок «Наборы», 1 набор, 2 сброс цветов, 3 заголовок «Цвета», [ITEMS], затем заголовок «Прочее»,
     // секунды, полная дата правки, скругление, инфо
-    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowInfo, count;
+    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowInfo, count;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -50,6 +50,12 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowSeconds = r++;
         rowEditFull = r++;
         rowRadius = r++;
+        rowPatHeader = r++;
+        rowPatType = r++;
+        rowPatScale = r++;
+        rowPatAlpha = r++;
+        rowPatColor = r++;
+        rowPatChat = r++;
         rowInfo = r++;
         count = r;
     }
@@ -118,6 +124,40 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         } else if (row == rowEditFull) {
             YfeeLook.setBool("edit_full", !YfeeLook.getBool("edit_full", false));
             adapter.notifyDataSetChanged();
+        } else if (row == rowPatType) {
+            AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+            b.setTitle("Узор фона");
+            b.setItems(org.telegram.ui.Components.YfeePattern.NAMES, (d, which) -> {
+                YfeeLook.setInt("pat_type", which);
+                adapter.notifyDataSetChanged();
+            });
+            showDialog(b.create());
+        } else if (row == rowPatScale) {
+            AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+            b.setTitle("Размер узора");
+            b.setItems(org.telegram.ui.Components.YfeePattern.SCALES, (d, which) -> {
+                YfeeLook.setInt("pat_scale", which);
+                adapter.notifyDataSetChanged();
+            });
+            showDialog(b.create());
+        } else if (row == rowPatAlpha) {
+            String[] names = {"3%", "6%", "9%", "14%", "20%", "30%", "45%"};
+            final int[] vals = {3, 6, 9, 14, 20, 30, 45};
+            AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+            b.setTitle("Яркость узора");
+            b.setItems(names, (d, which) -> {
+                YfeeLook.setInt("pat_alpha", vals[which]);
+                adapter.notifyDataSetChanged();
+            });
+            showDialog(b.create());
+        } else if (row == rowPatColor) {
+            YfeeGhostSettingsActivity.askText(this, "Цвет узора (HEX, пусто = цвет акцента)", YfeeLook.patternColorHex(), "#e0192b", value -> {
+                YfeeLook.setPatternColor(value);
+                adapter.notifyDataSetChanged();
+            });
+        } else if (row == rowPatChat) {
+            YfeeLook.setBool("pat_chat", !YfeeLook.getBool("pat_chat", false));
+            adapter.notifyDataSetChanged();
         } else if (row == rowRadius) {
             String[] names = new String[RADII.length];
             for (int i = 0; i < RADII.length; i++) {
@@ -176,10 +216,12 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             int type = holder.getItemViewType();
             if (type == T_HEADER) {
-                ((HeaderCell) holder.itemView).setText(position == 0 ? "Наборы" : position == rowColorsHeader ? "Цвета элементов" : "Прочее");
+                ((HeaderCell) holder.itemView).setText(position == 0 ? "Наборы" : position == rowColorsHeader ? "Цвета элементов" : position == rowPatHeader ? "Узоры" : "Прочее");
             } else if (type == T_CHECK) {
                 TextCheckCell c = (TextCheckCell) holder.itemView;
-                if (position == rowSeconds) {
+                if (position == rowPatChat) {
+                    c.setTextAndCheck("Узор и в переписке (поверх сообщений)", YfeeLook.getBool("pat_chat", false), true);
+                } else if (position == rowSeconds) {
                     c.setTextAndCheck("Секунды во времени сообщений", YfeeLook.getBool("time_seconds", false), true);
                 } else {
                     c.setTextAndCheck("Полная дата и время правки", YfeeLook.getBool("edit_full", false), true);
@@ -190,6 +232,15 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndValue("Применить готовый набор", "", true);
                 } else if (position == rowReset) {
                     c.setTextAndValue("Сбросить все цвета", "", true);
+                } else if (position == rowPatType) {
+                    c.setTextAndValue("Узор", org.telegram.ui.Components.YfeePattern.NAMES[Math.floorMod(YfeeLook.patternType(), org.telegram.ui.Components.YfeePattern.NAMES.length)], true);
+                } else if (position == rowPatScale) {
+                    c.setTextAndValue("Размер узора", org.telegram.ui.Components.YfeePattern.SCALES[YfeeLook.patternScale()], true);
+                } else if (position == rowPatAlpha) {
+                    c.setTextAndValue("Яркость узора", YfeeLook.patternAlpha() + "%", true);
+                } else if (position == rowPatColor) {
+                    String pc = YfeeLook.patternColorHex();
+                    c.setTextAndValue("Цвет узора", pc.isEmpty() ? "как акцент" : pc, true);
                 } else if (position == rowRadius) {
                     c.setTextAndValue("Скругление сообщений", String.valueOf(SharedConfig.bubbleRadius), false);
                 } else {
@@ -204,8 +255,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
         @Override
         public int getItemViewType(int p) {
-            if (p == 0 || p == rowColorsHeader || p == rowMiscHeader) return T_HEADER;
-            if (p == rowSeconds || p == rowEditFull) return T_CHECK;
+            if (p == 0 || p == rowColorsHeader || p == rowMiscHeader || p == rowPatHeader) return T_HEADER;
+            if (p == rowSeconds || p == rowEditFull || p == rowPatChat) return T_CHECK;
             if (p == rowInfo) return T_INFO;
             return T_VALUE;
         }
