@@ -84,9 +84,10 @@ public class YfeeGhost {
     public static boolean hide(int kind, long dialogId) {
         try {
             SharedPreferences s = p();
-            if (s == null || !s.getBoolean("master", false) || kind < 0 || kind >= KEYS.length) {
+            if (s == null || kind < 0 || kind >= KEYS.length) {
                 return false;
             }
+            // исключения по чату работают всегда, независимо от общего переключателя
             int o = s.getInt("o_" + KEYS[kind] + "_" + dialogId, DEFAULT);
             if (o == HIDE) {
                 return true;
@@ -94,7 +95,7 @@ public class YfeeGhost {
             if (o == SHOW) {
                 return false;
             }
-            return s.getBoolean("g_" + KEYS[kind], false);
+            return s.getBoolean("master", false) && s.getBoolean("g_" + KEYS[kind], false);
         } catch (Throwable t) {
             FileLog.e(t);
             return false;

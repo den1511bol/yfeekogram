@@ -155,7 +155,7 @@ public class YfeeGhostSettingsActivity extends BaseFragment {
             } else if (type == TYPE_VALUE) {
                 ((TextSettingsCell) holder.itemView).setTextAndValue("Профиль настроек", YfeeGhost.isEnabled() ? "включён" : "выключен", false);
             } else {
-                ((TextInfoPrivacyCell) holder.itemView).setText("Работает только при включённом режиме. Правила по каждому чату и группе добавим следующим шагом. «Был в сети» собеседник видит только когда вы пишете ему, это ограничение сервера.");
+                ((TextInfoPrivacyCell) holder.itemView).setText("Общие правила работают при включённом режиме. Исключения для конкретного чата: меню чата (три точки) → «Призрак в этом чате». Они действуют всегда. «Был в сети» собеседник видит только когда вы пишете ему, это ограничение сервера.");
             }
         }
 

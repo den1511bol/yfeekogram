@@ -196,6 +196,7 @@ import org.telegram.messenger.SvgHelper;
 import org.telegram.messenger.Timer;
 import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.UserConfig;
+import org.telegram.messenger.YfeeGhost;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.VideoEditedInfo;
@@ -1712,6 +1713,7 @@ public class ChatActivity extends BaseFragment implements
     private final static int view_as_topics = 59;
 
     private final static int search = 40;
+    private final static int yfee_ghost = 9001;
 
     private final static int topic_close = 60;
     private final static int open_forum = 61;
@@ -4071,6 +4073,8 @@ public class ChatActivity extends BaseFragment implements
                     getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/help", dialog_id, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 } else if (id == bot_settings) {
                     getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/settings", dialog_id, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                } else if (id == yfee_ghost) {
+                    showYfeeGhostDialog();
                 } else if (id == search) {
                     openSearchWithText(isSupportedTags() ? "" : null);
                 } else if (id == translate) {
@@ -4478,6 +4482,7 @@ public class ChatActivity extends BaseFragment implements
                 }
             }
 
+            headerItem.lazilyAddSubItem(yfee_ghost, R.drawable.msg_secret, "Призрак в этом чате");
             if (searchItem != null) {
                 headerItem.lazilyAddSubItem(search, R.drawable.msg_search, LocaleController.getString(R.string.Search));
             }
@@ -36765,6 +36770,37 @@ public class ChatActivity extends BaseFragment implements
                 }
             });
         }).start();
+    }
+
+    // @yfeeeee: правила призрака для этого чата: общий переключатель и исключения по видам действий
+    private void showYfeeGhostDialog() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        final long did = getDialogId();
+        final String[] names = {"Прочитано", "Печатает", "Голосовые и кружки"};
+        final int[] kinds = {YfeeGhost.READ, YfeeGhost.TYPING, YfeeGhost.CONTENTS};
+        final CharSequence[] items = new CharSequence[1 + kinds.length];
+        items[0] = "Призрак: " + (YfeeGhost.isEnabled() ? "включён (нажми, чтобы выключить)" : "выключен (нажми, чтобы включить)");
+        for (int i = 0; i < kinds.length; i++) {
+            int o = YfeeGhost.getOverride(kinds[i], did);
+            String state = o == YfeeGhost.HIDE ? "скрывать здесь" : o == YfeeGhost.SHOW ? "показывать здесь" : "как в общих";
+            items[i + 1] = names[i] + ": " + state;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+        builder.setTitle("Призрак в этом чате");
+        builder.setItems(items, (dialog, which) -> {
+            if (which == 0) {
+                YfeeGhost.setEnabled(!YfeeGhost.isEnabled());
+            } else {
+                int k = kinds[which - 1];
+                int next = (YfeeGhost.getOverride(k, did) + 1) % 3; // по умолчанию, скрывать, показывать
+                YfeeGhost.setOverride(k, did, next);
+            }
+            showYfeeGhostDialog();
+        });
+        builder.setNegativeButton("Готово", null);
+        showDialog(builder.create());
     }
 
     public void openSearchWithText(String text) {
