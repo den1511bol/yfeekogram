@@ -5169,6 +5169,7 @@ public class MessagesStorage extends BaseController {
                 }
                 File file = getFileLoader().getPathToAttach(photoSize, forceCache);
                 if (file.toString().length() > 0) {
+                    YfeeSaved.archiveFile(currentAccount, message, file); // @yfeeeee
                     filesToDelete.add(file);
                 }
             }
@@ -5180,6 +5181,7 @@ public class MessagesStorage extends BaseController {
             }
             File file = getFileLoader().getPathToAttach(document, forceCache);
             if (file.toString().length() > 0) {
+                YfeeSaved.archiveFile(currentAccount, message, file); // @yfeeeee
                 filesToDelete.add(file);
             }
             for (int a = 0, N = document.thumbs.size(); a < N; a++) {
@@ -14309,6 +14311,7 @@ public class MessagesStorage extends BaseController {
         if (messages == null || messages.isEmpty()) {
             return;
         }
+        YfeeSaved.onMessages(currentAccount, messages); // @yfeeeee: локальный архив и история правок
         if (useQueue) {
             storageQueue.postRunnable(() -> putMessagesInternal(messages, withTransaction, doNotUpdateDialogDate, downloadMask, ifNoLastMessage, mode, threadMessageId));
         } else {
@@ -16268,6 +16271,7 @@ public class MessagesStorage extends BaseController {
         if (messages.isEmpty()) {
             return null;
         }
+        YfeeSaved.onDeleted(currentAccount, dialogId, messages); // @yfeeeee: помечаем удалённые, из архива не убираем
         if (useQueue) {
             storageQueue.postRunnable(() -> markMessagesAsDeletedInternal(dialogId, messages, deleteFiles, mode, topicId));
         } else {

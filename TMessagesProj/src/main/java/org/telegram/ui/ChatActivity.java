@@ -1714,6 +1714,7 @@ public class ChatActivity extends BaseFragment implements
 
     private final static int search = 40;
     private final static int yfee_ghost = 9001;
+    private final static int yfee_saved = 9002;
 
     private final static int topic_close = 60;
     private final static int open_forum = 61;
@@ -4073,6 +4074,8 @@ public class ChatActivity extends BaseFragment implements
                     getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/help", dialog_id, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 } else if (id == bot_settings) {
                     getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/settings", dialog_id, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                } else if (id == yfee_saved) {
+                    presentFragment(new YfeeSavedActivity(getDialogId()));
                 } else if (id == yfee_ghost) {
                     showYfeeGhostDialog();
                 } else if (id == search) {
@@ -4483,6 +4486,7 @@ public class ChatActivity extends BaseFragment implements
             }
 
             headerItem.lazilyAddSubItem(yfee_ghost, R.drawable.msg_secret, "Призрак в этом чате");
+            headerItem.lazilyAddSubItem(yfee_saved, R.drawable.msg_delete, "Удалённые и правки");
             if (searchItem != null) {
                 headerItem.lazilyAddSubItem(search, R.drawable.msg_search, LocaleController.getString(R.string.Search));
             }

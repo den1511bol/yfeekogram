@@ -1,0 +1,490 @@
+/*
+ * Локальный архив сообщений Yfeekogram: копия каждого полученного сообщения, пометка удалённых,
+ * история правок, копии медиа удалённых сообщений. Данные только на устройстве.
+ * Разработчик: @yfeeeee
+ */
+package org.telegram.messenger;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.util.SparseArray;
+
+import org.telegram.tgnet.TLRPC;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class YfeeSaved {
+
+    public static class Item {
+        public long uid;
+        public int mid;
+        public long fromId;
+        public int date;
+        public boolean out;
+        public boolean deleted;
+        public int deletedAt;
+        public int editDate;
+        public int editsCount;
+        public String text;
+        public String kind;
+        public String mediaPath;
+    }
+
+    public static class Edit {
+        public int date;
+        public String oldText;
+    }
+
+    private static final SparseArray<SQLiteDatabase> DBS = new SparseArray<>();
+    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
+    private static volatile SharedPreferences prefs;
+
+    private static SharedPreferences p() {
+        SharedPreferences r = prefs;
+        if (r == null) {
+            Context c = ApplicationLoader.applicationContext;
+            if (c == null) {
+                return null;
+            }
+            prefs = r = c.getSharedPreferences("yfee_saved", Context.MODE_PRIVATE);
+        }
+        return r;
+    }
+
+    // ---- настройки ----
+    public static boolean isEnabled() {
+        SharedPreferences s = p();
+        return s == null || s.getBoolean("enabled", true);
+    }
+
+    public static void setEnabled(boolean v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putBoolean("enabled", v).apply();
+        }
+    }
+
+    public static boolean keepMedia() {
+        SharedPreferences s = p();
+        return s == null || s.getBoolean("keep_media", true);
+    }
+
+    public static void setKeepMedia(boolean v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putBoolean("keep_media", v).apply();
+        }
+    }
+
+    public static int mediaLimitMb() {
+        SharedPreferences s = p();
+        return s == null ? 50 : s.getInt("media_limit_mb", 50);
+    }
+
+    public static void setMediaLimitMb(int v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putInt("media_limit_mb", v).apply();
+        }
+    }
+
+    // ---- база ----
+    private static SQLiteDatabase db(int account) {
+        synchronized (DBS) {
+            SQLiteDatabase d = DBS.get(account);
+            if (d != null && d.isOpen()) {
+                return d;
+            }
+            Context c = ApplicationLoader.applicationContext;
+            if (c == null) {
+                return null;
+            }
+            d = c.openOrCreateDatabase("yfee_saved_" + account + ".db", Context.MODE_PRIVATE, null);
+            d.execSQL("CREATE TABLE IF NOT EXISTS saved (uid INTEGER, mid INTEGER, from_id INTEGER, date INTEGER, out INTEGER, "
+                    + "deleted INTEGER DEFAULT 0, deleted_at INTEGER DEFAULT 0, edit_date INTEGER DEFAULT 0, "
+                    + "text TEXT, kind TEXT, media_path TEXT, PRIMARY KEY (uid, mid))");
+            d.execSQL("CREATE TABLE IF NOT EXISTS edits (uid INTEGER, mid INTEGER, edit_date INTEGER, old_text TEXT)");
+            d.execSQL("CREATE INDEX IF NOT EXISTS edits_idx ON edits (uid, mid)");
+            d.execSQL("CREATE INDEX IF NOT EXISTS saved_del ON saved (deleted, deleted_at)");
+            DBS.put(account, d);
+            return d;
+        }
+    }
+
+    private static String mediaKind(TLRPC.Message m) {
+        if (m.media == null || m.media instanceof TLRPC.TL_messageMediaEmpty) {
+            return null;
+        }
+        try {
+            if (MessageObject.isVoiceMessage(m)) {
+                return "голосовое";
+            }
+            if (MessageObject.isRoundVideoMessage(m)) {
+                return "кружок";
+            }
+            if (MessageObject.isVideoMessage(m)) {
+                return "видео";
+            }
+            if (MessageObject.isStickerMessage(m)) {
+                return "стикер";
+            }
+            if (MessageObject.getPhoto(m) != null) {
+                return "фото";
+            }
+            if (MessageObject.getDocument(m) != null) {
+                return "файл";
+            }
+        } catch (Throwable ignore) {
+        }
+        return "медиа";
+    }
+
+    private static class Rec {
+        long uid, from;
+        int mid, date, editDate;
+        boolean out;
+        String text, kind;
+    }
+
+    /** Вызывается при каждом сохранении сообщений: копия новых, история правок изменённых. */
+    public static void onMessages(int account, List<TLRPC.Message> messages) {
+        try {
+            if (!isEnabled() || messages == null || messages.isEmpty()) {
+                return;
+            }
+            final ArrayList<Rec> recs = new ArrayList<>();
+            for (TLRPC.Message m : messages) {
+                if (m == null || m instanceof TLRPC.TL_messageEmpty || m.id <= 0) {
+                    continue;
+                }
+                String kind = mediaKind(m);
+                if ((m.message == null || m.message.isEmpty()) && kind == null) {
+                    continue;
+                }
+                Rec r = new Rec();
+                r.uid = MessageObject.getDialogId(m);
+                r.from = MessageObject.getFromChatId(m);
+                r.mid = m.id;
+                r.date = m.date;
+                r.editDate = m.edit_date;
+                r.out = m.out;
+                r.text = m.message == null ? "" : m.message;
+                r.kind = kind;
+                recs.add(r);
+            }
+            if (recs.isEmpty()) {
+                return;
+            }
+            EXECUTOR.execute(() -> upsert(account, recs));
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+    }
+
+    private static void upsert(int account, ArrayList<Rec> recs) {
+        try {
+            SQLiteDatabase d = db(account);
+            if (d == null) {
+                return;
+            }
+            d.beginTransaction();
+            try {
+                for (Rec r : recs) {
+                    String oldText = null;
+                    int oldEdit = 0;
+                    boolean exists = false;
+                    Cursor c = d.rawQuery("SELECT text, edit_date FROM saved WHERE uid=? AND mid=?", new String[]{String.valueOf(r.uid), String.valueOf(r.mid)});
+                    try {
+                        if (c.moveToFirst()) {
+                            exists = true;
+                            oldText = c.getString(0);
+                            oldEdit = c.getInt(1);
+                        }
+                    } finally {
+                        c.close();
+                    }
+                    if (!exists) {
+                        ContentValues v = new ContentValues();
+                        v.put("uid", r.uid);
+                        v.put("mid", r.mid);
+                        v.put("from_id", r.from);
+                        v.put("date", r.date);
+                        v.put("out", r.out ? 1 : 0);
+                        v.put("edit_date", r.editDate);
+                        v.put("text", r.text);
+                        v.put("kind", r.kind);
+                        d.insertWithOnConflict("saved", null, v, SQLiteDatabase.CONFLICT_IGNORE);
+                    } else if (oldText != null && !oldText.equals(r.text) && r.editDate >= oldEdit) {
+                        ContentValues h = new ContentValues();
+                        h.put("uid", r.uid);
+                        h.put("mid", r.mid);
+                        h.put("edit_date", oldEdit != 0 ? oldEdit : r.date);
+                        h.put("old_text", oldText);
+                        d.insert("edits", null, h);
+                        ContentValues u = new ContentValues();
+                        u.put("text", r.text);
+                        u.put("edit_date", r.editDate);
+                        d.update("saved", u, "uid=? AND mid=?", new String[]{String.valueOf(r.uid), String.valueOf(r.mid)});
+                    }
+                }
+                d.setTransactionSuccessful();
+            } finally {
+                d.endTransaction();
+            }
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+    }
+
+    /** Сообщения удалены: помечаем (из базы не убираем). */
+    public static void onDeleted(int account, long uid, List<Integer> mids) {
+        try {
+            if (!isEnabled() || mids == null || mids.isEmpty()) {
+                return;
+            }
+            final ArrayList<Integer> copy = new ArrayList<>(mids);
+            final int now = (int) (System.currentTimeMillis() / 1000);
+            EXECUTOR.execute(() -> {
+                try {
+                    SQLiteDatabase d = db(account);
+                    if (d == null) {
+                        return;
+                    }
+                    d.beginTransaction();
+                    try {
+                        for (Integer mid : copy) {
+                            d.execSQL("UPDATE saved SET deleted=1, deleted_at=? WHERE uid=? AND mid=? AND deleted=0", new Object[]{now, uid, mid});
+                        }
+                        d.setTransactionSuccessful();
+                    } finally {
+                        d.endTransaction();
+                    }
+                } catch (Throwable t) {
+                    FileLog.e(t);
+                }
+            });
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+    }
+
+    /** Перед удалением файла сообщения копируем его в архив (если он скачан и небольшой). */
+    public static void archiveFile(int account, TLRPC.Message message, File file) {
+        try {
+            if (!isEnabled() || !keepMedia() || message == null || file == null || !file.exists() || !file.isFile()) {
+                return;
+            }
+            if (file.length() > mediaLimitMb() * 1024L * 1024L || file.length() == 0) {
+                return;
+            }
+            Context c = ApplicationLoader.applicationContext;
+            if (c == null) {
+                return;
+            }
+            final long uid = MessageObject.getDialogId(message);
+            File dir = new File(c.getFilesDir(), "yfee_saved/" + account);
+            if (!dir.exists() && !dir.mkdirs()) {
+                return;
+            }
+            final File dest = new File(dir, uid + "_" + message.id + "_" + file.getName());
+            if (!dest.exists()) {
+                try (InputStream in = new FileInputStream(file); OutputStream out = new FileOutputStream(dest)) {
+                    byte[] buf = new byte[64 * 1024];
+                    int n;
+                    while ((n = in.read(buf)) > 0) {
+                        out.write(buf, 0, n);
+                    }
+                } catch (Throwable t) {
+                    FileLog.e(t);
+                    dest.delete();
+                    return;
+                }
+            }
+            ArrayList<TLRPC.Message> one = new ArrayList<>();
+            one.add(message);
+            onMessages(account, one);
+            final int mid = message.id;
+            EXECUTOR.execute(() -> {
+                try {
+                    SQLiteDatabase d = db(account);
+                    if (d != null) {
+                        d.execSQL("UPDATE saved SET media_path=? WHERE uid=? AND mid=? AND (media_path IS NULL OR media_path='')", new Object[]{dest.getAbsolutePath(), uid, mid});
+                    }
+                } catch (Throwable t) {
+                    FileLog.e(t);
+                }
+            });
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+    }
+
+    // ---- чтение для экрана ----
+    public static List<Item> query(int account, String search, long uid, int mode, int limit) {
+        ArrayList<Item> out = new ArrayList<>();
+        try {
+            SQLiteDatabase d = db(account);
+            if (d == null) {
+                return out;
+            }
+            StringBuilder sql = new StringBuilder("SELECT uid, mid, from_id, date, out, deleted, deleted_at, edit_date, text, kind, media_path, "
+                    + "(SELECT COUNT(*) FROM edits e WHERE e.uid=saved.uid AND e.mid=saved.mid) AS ec FROM saved WHERE 1=1");
+            ArrayList<String> args = new ArrayList<>();
+            if (uid != 0) {
+                sql.append(" AND uid=?");
+                args.add(String.valueOf(uid));
+            }
+            if (mode == 1) {
+                sql.append(" AND deleted=1");
+            } else if (mode == 2) {
+                sql.append(" AND ec>0");
+            } else {
+                sql.append(" AND (deleted=1 OR ec>0)");
+            }
+            if (search != null && !search.trim().isEmpty()) {
+                sql.append(" AND (text LIKE ? OR EXISTS (SELECT 1 FROM edits e2 WHERE e2.uid=saved.uid AND e2.mid=saved.mid AND e2.old_text LIKE ?))");
+                String q = "%" + search.trim() + "%";
+                args.add(q);
+                args.add(q);
+            }
+            sql.append(" ORDER BY CASE WHEN deleted=1 THEN deleted_at ELSE edit_date END DESC LIMIT ").append(Math.max(1, limit));
+            Cursor c = d.rawQuery(sql.toString(), args.toArray(new String[0]));
+            try {
+                while (c.moveToNext()) {
+                    Item it = new Item();
+                    it.uid = c.getLong(0);
+                    it.mid = c.getInt(1);
+                    it.fromId = c.getLong(2);
+                    it.date = c.getInt(3);
+                    it.out = c.getInt(4) != 0;
+                    it.deleted = c.getInt(5) != 0;
+                    it.deletedAt = c.getInt(6);
+                    it.editDate = c.getInt(7);
+                    it.text = c.getString(8);
+                    it.kind = c.getString(9);
+                    it.mediaPath = c.getString(10);
+                    it.editsCount = c.getInt(11);
+                    out.add(it);
+                }
+            } finally {
+                c.close();
+            }
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+        return out;
+    }
+
+    /** Умный поиск по всему локальному архиву, включая удалённые и старые версии. */
+    public static List<Item> search(int account, String text, int limit) {
+        ArrayList<Item> out = new ArrayList<>();
+        try {
+            SQLiteDatabase d = db(account);
+            if (d == null || text == null || text.trim().isEmpty()) {
+                return out;
+            }
+            Cursor c = d.rawQuery("SELECT uid, mid, from_id, date, out, deleted, deleted_at, edit_date, text, kind, media_path FROM saved WHERE text LIKE ? ORDER BY date DESC LIMIT " + Math.max(1, limit),
+                    new String[]{"%" + text.trim() + "%"});
+            try {
+                while (c.moveToNext()) {
+                    Item it = new Item();
+                    it.uid = c.getLong(0);
+                    it.mid = c.getInt(1);
+                    it.fromId = c.getLong(2);
+                    it.date = c.getInt(3);
+                    it.out = c.getInt(4) != 0;
+                    it.deleted = c.getInt(5) != 0;
+                    it.deletedAt = c.getInt(6);
+                    it.editDate = c.getInt(7);
+                    it.text = c.getString(8);
+                    it.kind = c.getString(9);
+                    it.mediaPath = c.getString(10);
+                    out.add(it);
+                }
+            } finally {
+                c.close();
+            }
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+        return out;
+    }
+
+    public static List<Edit> edits(int account, long uid, int mid) {
+        ArrayList<Edit> out = new ArrayList<>();
+        try {
+            SQLiteDatabase d = db(account);
+            if (d == null) {
+                return out;
+            }
+            Cursor c = d.rawQuery("SELECT edit_date, old_text FROM edits WHERE uid=? AND mid=? ORDER BY edit_date DESC", new String[]{String.valueOf(uid), String.valueOf(mid)});
+            try {
+                while (c.moveToNext()) {
+                    Edit e = new Edit();
+                    e.date = c.getInt(0);
+                    e.oldText = c.getString(1);
+                    out.add(e);
+                }
+            } finally {
+                c.close();
+            }
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+        return out;
+    }
+
+    /** Полностью очистить архив аккаунта (включая копии файлов). */
+    public static void clear(int account) {
+        EXECUTOR.execute(() -> {
+            try {
+                SQLiteDatabase d = db(account);
+                if (d != null) {
+                    d.execSQL("DELETE FROM saved");
+                    d.execSQL("DELETE FROM edits");
+                }
+                Context c = ApplicationLoader.applicationContext;
+                if (c != null) {
+                    File dir = new File(c.getFilesDir(), "yfee_saved/" + account);
+                    File[] files = dir.listFiles();
+                    if (files != null) {
+                        for (File f : files) {
+                            f.delete();
+                        }
+                    }
+                }
+            } catch (Throwable t) {
+                FileLog.e(t);
+            }
+        });
+    }
+
+    public static int count(int account) {
+        try {
+            SQLiteDatabase d = db(account);
+            if (d == null) {
+                return 0;
+            }
+            Cursor c = d.rawQuery("SELECT COUNT(*) FROM saved", null);
+            try {
+                return c.moveToFirst() ? c.getInt(0) : 0;
+            } finally {
+                c.close();
+            }
+        } catch (Throwable t) {
+            FileLog.e(t);
+            return 0;
+        }
+    }
+}

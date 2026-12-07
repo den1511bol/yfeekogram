@@ -1,0 +1,327 @@
+/*
+ * Удалённые и изменённые сообщения (локальный архив). Разработчик: @yfeeeee
+ */
+package org.telegram.ui;
+
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.R;
+import org.telegram.messenger.UserObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.YfeeSaved;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Cells.HeaderCell;
+import org.telegram.ui.Cells.TextCheckCell;
+import org.telegram.ui.Cells.TextDetailSettingsCell;
+import org.telegram.ui.Cells.TextInfoPrivacyCell;
+import org.telegram.ui.Cells.TextSettingsCell;
+import org.telegram.ui.Components.LayoutHelper;
+import org.telegram.ui.Components.RecyclerListView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class YfeeSavedActivity extends BaseFragment {
+    private static final int TYPE_HEADER = 0, TYPE_CHECK = 1, TYPE_VALUE = 2, TYPE_INFO = 3, TYPE_ITEM = 4;
+
+    private static final int R_HEADER = 0, R_ENABLED = 1, R_MEDIA = 2, R_LIMIT = 3, R_FILTER = 4, R_SEARCH = 5,
+            R_CLEAR = 6, R_INFO = 7, R_LIST_HEADER = 8, R_FIXED = 9;
+
+    private static final String[] FILTERS = {"Удалённые и изменённые", "Только удалённые", "Только изменённые"};
+    private static final int[] LIMITS = {10, 50, 200, 1000};
+
+    private final long dialogId; // 0 = все чаты
+    private int mode = 0;
+    private String search = "";
+    private List<YfeeSaved.Item> items = new ArrayList<>();
+    private RecyclerListView listView;
+    private ListAdapter adapter;
+
+    public YfeeSavedActivity() {
+        this(0);
+    }
+
+    public YfeeSavedActivity(long dialogId) {
+        this.dialogId = dialogId;
+    }
+
+    @Override
+    protected boolean useSimpleActionBar() {
+        return true;
+    }
+
+    @Override
+    public View createView(Context context) {
+        setHasOwnBackground(true);
+        simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        simpleActionBar.setTitle(dialogId != 0 ? "Удалённые в этом чате" : "Удалённые и изменённые");
+        simpleActionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
+            @Override
+            public void onItemClick(int id) {
+                if (id == -1) {
+                    finishFragment();
+                }
+            }
+        });
+        FrameLayout frameLayout = new FrameLayout(context);
+        fragmentView = frameLayout;
+        listView = new RecyclerListView(context);
+        listView.setSectionsDrawBackground(true);
+        listView.setSections();
+        listView.setLayoutManager(new LinearLayoutManager(context));
+        listView.setVerticalScrollBarEnabled(false);
+        listView.setAdapter(adapter = new ListAdapter(context));
+        listView.setOnItemClickListener((view, position) -> onRowClicked(position));
+        frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
+        reload();
+        return fragmentView;
+    }
+
+    private void reload() {
+        final int acc = currentAccount;
+        final String q = search;
+        final int m = mode;
+        Utilities.globalQueue.postRunnable(() -> {
+            List<YfeeSaved.Item> res = YfeeSaved.query(acc, q, dialogId, m, 300);
+            AndroidUtilities.runOnUIThread(() -> {
+                items = res;
+                if (adapter != null) {
+                    adapter.notifyDataSetChanged();
+                }
+            });
+        });
+    }
+
+    private String nameOf(long id) {
+        try {
+            MessagesController mc = MessagesController.getInstance(currentAccount);
+            if (id > 0) {
+                TLRPC.User u = mc.getUser(id);
+                if (u != null) {
+                    return UserObject.getUserName(u);
+                }
+            } else {
+                TLRPC.Chat c = mc.getChat(-id);
+                if (c != null) {
+                    return c.title;
+                }
+            }
+        } catch (Throwable ignore) {
+        }
+        return "id " + id;
+    }
+
+    private String date(int ts) {
+        return LocaleController.formatDateAudio(ts, false) + " " + LocaleController.getInstance().getFormatterDay().format(ts * 1000L);
+    }
+
+    private void onRowClicked(int position) {
+        if (position == R_ENABLED) {
+            YfeeSaved.setEnabled(!YfeeSaved.isEnabled());
+            adapter.notifyDataSetChanged();
+        } else if (position == R_MEDIA) {
+            YfeeSaved.setKeepMedia(!YfeeSaved.keepMedia());
+            adapter.notifyDataSetChanged();
+        } else if (position == R_LIMIT) {
+            if (getParentActivity() == null) {
+                return;
+            }
+            String[] names = new String[LIMITS.length];
+            for (int i = 0; i < LIMITS.length; i++) {
+                names[i] = LIMITS[i] + " МБ";
+            }
+            AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+            b.setTitle("Размер файла для сохранения");
+            b.setItems(names, (d, which) -> {
+                YfeeSaved.setMediaLimitMb(LIMITS[which]);
+                adapter.notifyDataSetChanged();
+            });
+            showDialog(b.create());
+        } else if (position == R_FILTER) {
+            mode = (mode + 1) % 3;
+            adapter.notifyDataSetChanged();
+            reload();
+        } else if (position == R_SEARCH) {
+            YfeeGhostSettingsActivity.askText(this, "Поиск в архиве", search, "Слово или фраза", value -> {
+                search = value == null ? "" : value;
+                adapter.notifyDataSetChanged();
+                reload();
+            });
+        } else if (position == R_CLEAR) {
+            if (getParentActivity() == null) {
+                return;
+            }
+            AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+            b.setTitle("Очистить архив?");
+            b.setMessage("Все сохранённые копии сообщений и файлов этого аккаунта будут удалены с телефона.");
+            b.setPositiveButton("Очистить", (d, w) -> {
+                YfeeSaved.clear(currentAccount);
+                items = new ArrayList<>();
+                adapter.notifyDataSetChanged();
+            });
+            b.setNegativeButton("Отмена", null);
+            showDialog(b.create());
+        } else if (position >= R_FIXED) {
+            int i = position - R_FIXED;
+            if (i >= 0 && i < items.size()) {
+                showItem(items.get(i));
+            }
+        }
+    }
+
+    private void showItem(YfeeSaved.Item it) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(it.out ? "Вы" : nameOf(it.fromId != 0 ? it.fromId : it.uid)).append(" · ").append(date(it.date)).append('\n');
+        if (it.deleted) {
+            sb.append("Удалено: ").append(date(it.deletedAt)).append('\n');
+        }
+        sb.append('\n');
+        if (it.kind != null) {
+            sb.append('[').append(it.kind).append("]\n");
+        }
+        sb.append(it.text == null || it.text.isEmpty() ? "(без текста)" : it.text);
+        List<YfeeSaved.Edit> edits = YfeeSaved.edits(currentAccount, it.uid, it.mid);
+        if (!edits.isEmpty()) {
+            sb.append("\n\nИстория правок:");
+            for (YfeeSaved.Edit e : edits) {
+                sb.append("\n— ").append(date(e.date)).append(":\n").append(e.oldText);
+            }
+        }
+        if (it.mediaPath != null && !it.mediaPath.isEmpty()) {
+            sb.append("\n\nФайл сохранён:\n").append(it.mediaPath);
+        }
+        final String full = sb.toString();
+        final String text = it.text == null ? "" : it.text;
+        AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+        b.setTitle(nameOf(it.uid));
+        b.setMessage(full);
+        b.setPositiveButton("Копировать текст", (d, w) -> {
+            try {
+                ClipboardManager cm = (ClipboardManager) getParentActivity().getSystemService(Context.CLIPBOARD_SERVICE);
+                if (cm != null) {
+                    cm.setPrimaryClip(ClipData.newPlainText("text", text));
+                }
+            } catch (Throwable ignore) {
+            }
+        });
+        b.setNegativeButton("Закрыть", null);
+        showDialog(b.create());
+    }
+
+    private class ListAdapter extends RecyclerListView.SelectionAdapter {
+        private final Context context;
+
+        private ListAdapter(Context context) {
+            this.context = context;
+        }
+
+        @Override
+        public int getItemCount() {
+            return R_FIXED + items.size();
+        }
+
+        @Override
+        public boolean isEnabled(RecyclerView.ViewHolder holder) {
+            int p = holder.getAdapterPosition();
+            return p != R_HEADER && p != R_INFO && p != R_LIST_HEADER;
+        }
+
+        @NonNull
+        @Override
+        public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view;
+            if (viewType == TYPE_HEADER) {
+                view = new HeaderCell(context);
+            } else if (viewType == TYPE_CHECK) {
+                view = new TextCheckCell(context);
+            } else if (viewType == TYPE_VALUE) {
+                view = new TextSettingsCell(context);
+            } else if (viewType == TYPE_ITEM) {
+                TextDetailSettingsCell c = new TextDetailSettingsCell(context);
+                c.setMultilineDetail(true);
+                view = c;
+            } else {
+                view = new TextInfoPrivacyCell(context);
+            }
+            view.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT, RecyclerView.LayoutParams.WRAP_CONTENT));
+            return new RecyclerListView.Holder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+            int type = holder.getItemViewType();
+            if (type == TYPE_HEADER) {
+                ((HeaderCell) holder.itemView).setText(position == R_LIST_HEADER ? "Найдено: " + items.size() : "Архив сообщений");
+            } else if (type == TYPE_CHECK) {
+                TextCheckCell cell = (TextCheckCell) holder.itemView;
+                if (position == R_ENABLED) {
+                    cell.setTextAndCheck("Сохранять сообщения", YfeeSaved.isEnabled(), true);
+                } else {
+                    cell.setTextAndCheck("Сохранять файлы удалённых", YfeeSaved.keepMedia(), true);
+                }
+            } else if (type == TYPE_VALUE) {
+                TextSettingsCell cell = (TextSettingsCell) holder.itemView;
+                if (position == R_LIMIT) {
+                    cell.setTextAndValue("Файлы до", YfeeSaved.mediaLimitMb() + " МБ", true);
+                } else if (position == R_FILTER) {
+                    cell.setTextAndValue("Показывать", FILTERS[mode], true);
+                } else if (position == R_SEARCH) {
+                    cell.setTextAndValue("Поиск", search.isEmpty() ? "нет" : search, true);
+                } else {
+                    cell.setTextAndValue("Очистить архив", YfeeSaved.count(currentAccount) + " сообщ.", false);
+                }
+            } else if (type == TYPE_ITEM) {
+                int i = position - R_FIXED;
+                if (i < 0 || i >= items.size()) {
+                    return;
+                }
+                YfeeSaved.Item it = items.get(i);
+                String title = (it.deleted ? "🗑 " : "✎ ") + nameOf(it.uid);
+                String body = (it.kind != null ? "[" + it.kind + "] " : "") + (it.text == null ? "" : it.text);
+                if (it.editsCount > 0) {
+                    body += "\n(правок: " + it.editsCount + ")";
+                }
+                ((TextDetailSettingsCell) holder.itemView).setTextAndValue(title, body, true);
+            } else {
+                ((TextInfoPrivacyCell) holder.itemView).setText("Копия каждого сообщения хранится только на этом телефоне. Удалённые собеседником сообщения не пропадают из архива, правки сохраняются со старым текстом. Файлы сохраняются, если они были скачаны до удаления. Разработчик: @yfeeeee");
+            }
+        }
+
+        @Override
+        public int getItemViewType(int position) {
+            if (position == R_HEADER || position == R_LIST_HEADER) return TYPE_HEADER;
+            if (position == R_ENABLED || position == R_MEDIA) return TYPE_CHECK;
+            if (position == R_INFO) return TYPE_INFO;
+            if (position >= R_FIXED) return TYPE_ITEM;
+            return TYPE_VALUE;
+        }
+    }
+
+    @Override
+    protected RecyclerListView getListViewForSimpleGlass() {
+        return listView;
+    }
+
+    @Override
+    public boolean isSupportEdgeToEdge() {
+        return true;
+    }
+}
