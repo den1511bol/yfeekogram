@@ -19,7 +19,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.YfeeLook;
 
 public class YfeePattern extends Drawable {
-    public static final String[] NAMES = {"Без узора", "Ромбы", "Точки", "Сетка", "Соты", "Кресты", "Волны", "Зигзаг", "Звёзды", "Чешуя", "Молнии"};
+    public static final String[] NAMES = {"Без узора", "Ромбы", "Точки", "Сетка", "Соты", "Кресты", "Волны", "Зигзаг", "Звёзды", "Чешуя", "Молнии", "Значок приложения"};
     public static final String[] SCALES = {"Мелкий", "Средний", "Крупный"};
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -51,6 +51,9 @@ public class YfeePattern extends Drawable {
         int size = Math.max(16, AndroidUtilities.dp(36 * scale));
         int color = YfeeLook.patternColor();
         float a = YfeeLook.patternAlpha() / 100f;
+        if (type == 11) {
+            size = Math.max(40, AndroidUtilities.dp(120 * scale));
+        }
         Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -60,6 +63,36 @@ public class YfeePattern extends Drawable {
         p.setStrokeCap(Paint.Cap.ROUND);
         float s = size, h = s / 2f;
         Path path = new Path();
+        if (type == 11) {
+            try {
+                android.content.Context ctx = org.telegram.messenger.ApplicationLoader.applicationContext;
+                Bitmap body = android.graphics.BitmapFactory.decodeResource(ctx.getResources(), org.telegram.messenger.R.drawable.yfee_pat_a);
+                Bitmap streak = android.graphics.BitmapFactory.decodeResource(ctx.getResources(), org.telegram.messenger.R.drawable.yfee_pat_r);
+                int ls = (int) (size * 0.34f);
+                Paint bp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+                Paint rp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+                int ac = YfeeLook.parse(YfeeLook.getColor("accent"), 0xffe0192b) | 0xff000000;
+                // «белое» тело буквы — приглушённый красноватый, красный росчерк — акцент
+                bp.setColorFilter(new android.graphics.PorterDuffColorFilter(android.graphics.Color.rgb((int) (android.graphics.Color.red(ac) * 0.45f + 40), (int) (android.graphics.Color.green(ac) * 0.30f + 30), (int) (android.graphics.Color.blue(ac) * 0.30f + 32)), android.graphics.PorterDuff.Mode.SRC_IN));
+                rp.setColorFilter(new android.graphics.PorterDuffColorFilter(ac, android.graphics.PorterDuff.Mode.SRC_IN));
+                float[][] pos = {{0.25f, 0.25f, -12f}, {0.75f, 0.75f, 12f}};
+                for (float[] q : pos) {
+                    c.save();
+                    c.translate(size * q[0], size * q[1]);
+                    c.rotate(q[2]);
+                    android.graphics.Rect dst = new android.graphics.Rect(-ls / 2, -ls / 2, ls / 2, ls / 2);
+                    c.drawBitmap(body, null, dst, bp);
+                    c.drawBitmap(streak, null, dst, rp);
+                    c.restore();
+                }
+            } catch (Throwable ignore) {
+            }
+            tile = size;
+            shader = new BitmapShader(bmp, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
+            paint.setShader(shader);
+            paint.setAlpha((int) (a * 255));
+            return;
+        }
         switch (type) {
             case 1:
                 path.moveTo(h, 0); path.lineTo(s, h); path.lineTo(h, s); path.lineTo(0, h); path.close();

@@ -251,15 +251,15 @@ public class YfeeLook {
     }
 
     public static int patternType() {
-        return getInt("pat_type", 2);
+        return getInt("pat_type", 11);
     }
 
     public static int patternScale() {
-        return Math.floorMod(getInt("pat_scale", 2), 3);
+        return Math.floorMod(getInt("pat_scale", 1), 3);
     }
 
     public static int patternAlpha() {
-        return getInt("pat_alpha", 6);
+        return getInt("pat_alpha", 12);
     }
 
     public static int patternColor() {
