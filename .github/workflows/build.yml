@@ -1,0 +1,54 @@
+# Сборка Yfee Telegram. Разработчик: @yfeeeee
+name: build
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Подписанный релиз (нужны секреты)"
+        type: boolean
+        default: true
+  push:
+    branches: [ccr-51f3a556-92ho6k, main]
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - name: SDK и NDK
+        run: |
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Ключи (только из секретов)
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$TG_API_ID" ] && [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "SIGNED=1" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Секретов нет: сборка для проверки, без своих ключей, войти в аккаунт нельзя"
+          fi
+      - name: Сборка
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ "$SIGNED" = 1 ]; then T=:TMessagesProj_App:assembleAfatRelease; else T=:TMessagesProj_App:assembleAfatDebug; fi
+          ./gradlew --no-daemon $T
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yfee-telegram-apk
+          path: TMessagesProj_App/build/outputs/apk/**/*.apk
+          retention-days: 14
