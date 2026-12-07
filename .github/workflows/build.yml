@@ -43,8 +43,8 @@ jobs:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: yfee
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           if [ "$SIGNED" = 1 ]; then T=:TMessagesProj_App:assembleAfatRelease; else T=:TMessagesProj_App:assembleAfatDebug; fi
           ./gradlew --no-daemon $T

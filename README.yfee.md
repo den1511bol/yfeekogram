@@ -5,7 +5,8 @@
 ## Сборка (GitHub Actions)
 Секреты репозитория (Settings → Secrets → Actions):
 - `TG_API_ID`, `TG_API_HASH` — свои api_id/api_hash;
-- `KEYSTORE_B64` (keystore в base64), `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` — подпись APK.
+- `KEYSTORE_B64` (keystore в base64) и `KEYSTORE_PASSWORD` (alias `yfee`, пароль ключа тот же) — подпись APK;
+- `BADGE_PRIVATE_KEY` — ключ подписи значков (публичная часть в `badge_public.pem`).
 
 Без секретов собирается отладочный APK без своих ключей (вход в аккаунт не работает).
 Запуск: Actions → build → Run workflow. APK в артефакте `yfee-telegram-apk`.
