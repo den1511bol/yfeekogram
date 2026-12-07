@@ -841,6 +841,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         items.add(SettingCell.Factory.of(23, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_features, getString(R.string.TelegramFeatures)));
         items.add(SettingCell.Factory.of(19, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_policy, getString(R.string.PrivacyPolicy)));
 
+        items.add(UItem.asShadow(null));
+        items.add(UItem.asHeader("Yfee"));
+        items.add(SettingCell.Factory.of(90, 0xFF8E5CF7, 0xFF6B3FD4, 0, "Режим призрака"));
+
         if (SharedSettings.experimentalSettingsAllowed.get()) {
             items.add(UItem.asShadow(null));
             items.add(UItem.asHeader(getString(R.string.SettingsExperimental)));
@@ -992,6 +996,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             }
             case 24: {
                 presentFragment(new RoundVideoSettingsActivity());
+                break;
+            }
+            case 90: {
+                presentFragment(new YfeeGhostSettingsActivity());
                 break;
             }
             case 26: {
