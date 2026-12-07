@@ -55,7 +55,7 @@ public class YfeePattern extends Drawable {
         Canvas c = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setColor(color);
-        p.setStrokeWidth(Math.max(1f, AndroidUtilities.dpf2(1f)));
+        p.setStrokeWidth(Math.max(1f, AndroidUtilities.dpf2(0.8f)));
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeCap(Paint.Cap.ROUND);
         float s = size, h = s / 2f;
@@ -67,7 +67,7 @@ public class YfeePattern extends Drawable {
                 break;
             case 2:
                 p.setStyle(Paint.Style.FILL);
-                c.drawCircle(h, h, s * 0.07f, p);
+                c.drawCircle(h, h, s * 0.045f, p);
                 break;
             case 3:
                 c.drawLine(0, 0, s, 0, p);

@@ -251,19 +251,21 @@ public class YfeeLook {
     }
 
     public static int patternType() {
-        return getInt("pat_type", 1);
+        return getInt("pat_type", 2);
     }
 
     public static int patternScale() {
-        return Math.floorMod(getInt("pat_scale", 1), 3);
+        return Math.floorMod(getInt("pat_scale", 2), 3);
     }
 
     public static int patternAlpha() {
-        return getInt("pat_alpha", 9);
+        return getInt("pat_alpha", 6);
     }
 
     public static int patternColor() {
-        int def = parse(getColor("accent"), 0xffe0192b);
+        int a = parse(getColor("accent"), 0xffe0192b);
+        // по умолчанию — приглушённый тёмный оттенок акцента, чтобы узор не бил по глазам
+        int def = Color.rgb((int) (Color.red(a) * 0.55f), (int) (Color.green(a) * 0.55f), (int) (Color.blue(a) * 0.55f));
         return parse(patternColorHex(), def) | 0xff000000;
     }
 
