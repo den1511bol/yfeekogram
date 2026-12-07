@@ -835,23 +835,24 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         if (items.get(items.size() - 1).viewType != UniversalAdapter.VIEW_TYPE_SHADOW)
             items.add(UItem.asShadow(null));
 
+        items.add(UItem.asHeader("Yfeekogram"));
+        items.add(SettingCell.Factory.of(90, 0xFF8E5CF7, 0xFF6B3FD4, R.drawable.msg2_secret, "Режим призрака"));
+        items.add(SettingCell.Factory.of(91, 0xFFE0242F, 0xFF9A1520, R.drawable.msg2_animations, "Плагин: Кирпичный набор"));
+        items.add(SettingCell.Factory.of(92, 0xFF3D3D3D, 0xFF161616, R.drawable.msg2_sticker, "Клавиатура Yfeekogram"));
+        items.add(SettingCell.Factory.of(93, 0xFFB01E2A, 0xFF6B1018, R.drawable.msg2_autodelete, "Удалённые и изменённые"));
+        items.add(SettingCell.Factory.of(94, 0xFF5A5A5A, 0xFF2A2A2A, R.drawable.msg2_permissions, "Дополнительные настройки клиента"));
+        items.add(SettingCell.Factory.of(95, 0xFFE0242F, 0xFFA3141F, R.drawable.msg2_trending, "Значки Yfeekogram"));
+        items.add(SettingCell.Factory.of(96, 0xFFF0A030, 0xFFC27810, R.drawable.msg2_reactions2, "Избранные реакции"));
+        items.add(SettingCell.Factory.of(97, 0xFFE0192B, 0xFF8A1220, R.drawable.msg2_smile_status, "Внешний вид (цвета, время)"));
+        items.add(SettingCell.Factory.of(98, 0xFF30B060, 0xFF1C8040, R.drawable.msg2_link2, "Обновление приложения"));
+
+
+        items.add(UItem.asShadow(null));
         items.add(UItem.asHeader(getString(R.string.SettingsHelp)));
         items.add(SettingCell.Factory.of(17, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.settings_ask, getString(R.string.AskAQuestion)));
         items.add(SettingCell.Factory.of(18, IconBackgroundColors.BLUE_LIGHT.top, IconBackgroundColors.BLUE_LIGHT.bottom, R.drawable.settings_faq, getString(R.string.TelegramFAQ)));
         items.add(SettingCell.Factory.of(23, IconBackgroundColors.PURPLE.top, IconBackgroundColors.PURPLE.bottom, R.drawable.settings_features, getString(R.string.TelegramFeatures)));
         items.add(SettingCell.Factory.of(19, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_policy, getString(R.string.PrivacyPolicy)));
-
-        items.add(UItem.asShadow(null));
-        items.add(UItem.asHeader("Yfee"));
-        items.add(SettingCell.Factory.of(90, 0xFF8E5CF7, 0xFF6B3FD4, 0, "Режим призрака"));
-        items.add(SettingCell.Factory.of(91, 0xFFE0242F, 0xFF9A1520, 0, "Плагин: Кирпичный набор"));
-        items.add(SettingCell.Factory.of(92, 0xFF3D3D3D, 0xFF161616, 0, "Клавиатура Yfeekogram"));
-        items.add(SettingCell.Factory.of(93, 0xFFB01E2A, 0xFF6B1018, 0, "Удалённые и изменённые"));
-        items.add(SettingCell.Factory.of(94, 0xFF5A5A5A, 0xFF2A2A2A, 0, "Дополнительные настройки клиента"));
-        items.add(SettingCell.Factory.of(95, 0xFFE0242F, 0xFFA3141F, 0, "Значки Yfeekogram"));
-        items.add(SettingCell.Factory.of(96, 0xFFF0A030, 0xFFC27810, 0, "Избранные реакции"));
-        items.add(SettingCell.Factory.of(97, 0xFFE0192B, 0xFF8A1220, 0, "Внешний вид (цвета, время)"));
-        items.add(SettingCell.Factory.of(98, 0xFF30B060, 0xFF1C8040, 0, "Обновление приложения"));
 
         if (SharedSettings.experimentalSettingsAllowed.get()) {
             items.add(UItem.asShadow(null));
@@ -1103,7 +1104,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                     }
                     break;
             }
-            return formatString(R.string.TelegramVersion, String.format(Locale.US, "v%s (%d)\n%s", pInfo.versionName, code, abi));
+            return String.format(Locale.US, "Yfeekogram · сборка %d\nоснова: Telegram v%s · %s", org.telegram.messenger.BuildConfig.YFEE_BUILD, pInfo.versionName, abi);
         } catch (Exception e) {
             FileLog.e(e);
         }

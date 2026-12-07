@@ -5879,6 +5879,20 @@ public class Theme {
         return hsv[1] > .02f ? adaptHue(baseColor, bubbleColor) : baseColor;
     }
 
+    private static void yfeeShift(SparseIntArray colors) {
+        if (defaultColors == null || !org.telegram.messenger.YfeeLook.hasAccent()) {
+            return;
+        }
+        for (int k = 0; k < defaultColors.length; k++) {
+            int i = colors.indexOfKey(k);
+            int base = i >= 0 ? colors.valueAt(i) : defaultColors[k];
+            int n = org.telegram.messenger.YfeeLook.shiftBlue(base);
+            if (n != base) {
+                colors.put(k, n);
+            }
+        }
+    }
+
     public static void refreshThemeColors() {
         refreshThemeColors(false, false);
     }
@@ -5895,7 +5909,8 @@ public class Theme {
         applyCalculatedTableColors(currentColorsNoAccent, colors, currentTheme.isDark());
         applyCalculatedArticleCodeColors(currentColorsNoAccent, colors, currentTheme.isDark());
         shouldDrawGradientIcons = gradientIcons;
-        org.telegram.messenger.YfeeLook.overrideColors(colors); // @yfeeeee
+        yfeeShift(colors); // @yfeeeee: синие тона интерфейса -> цвет акцента
+        org.telegram.messenger.YfeeLook.overrideColors(colors);
         currentColors = colors;
         if (!messages) {
             boolean async = !(LaunchActivity.getLastFragment() instanceof ChatActivity);

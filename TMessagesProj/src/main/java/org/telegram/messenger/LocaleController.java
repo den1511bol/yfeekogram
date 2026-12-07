@@ -1474,7 +1474,17 @@ public class LocaleController {
         if (value == null) {
             return "LOC_ERR:" + key;
         }
-        return value;
+        return brand(value);
+    }
+
+    private static final java.util.regex.Pattern BRAND = java.util.regex.Pattern.compile("Telegram(?! ?(Premium|Web|Desktop|FAQ|Stars|Ads|Passport|Business|Wallet|Mini)|[./@_\\-])");
+
+    /** Название приложения в строках: Telegram -> Yfeekogram (кроме продуктов Telegram). @yfeeeee */
+    private static String brand(String v) {
+        if (v.indexOf("Telegram") < 0) {
+            return v;
+        }
+        return BRAND.matcher(v).replaceAll("Yfeekogram");
     }
 
     public static String getServerString(String key) {

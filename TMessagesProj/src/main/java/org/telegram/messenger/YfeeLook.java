@@ -137,12 +137,10 @@ public class YfeeLook {
         }
     }
 
-    /** Накладывает свои цвета на готовую таблицу темы (вызывается из Theme.refreshThemeColors). */
-    public static void overrideColors(SparseIntArray colors) {
-        SharedPreferences s = p();
-        if (s == null || colors == null) {
-            return;
-        }
+    private static volatile float[] accentHsv;
+    private static volatile String accentSrc = "";
+
+    private static void ensureInit(SharedPreferences s) {
         if (!s.contains("init")) { // первый запуск: красный набор по умолчанию
             SharedPreferences.Editor e = s.edit();
             for (int i = 0; i < ITEMS.length; i++) {
@@ -150,6 +148,58 @@ public class YfeeLook {
             }
             e.putBoolean("init", true).apply();
         }
+    }
+
+    private static float[] accent() {
+        SharedPreferences s = p();
+        if (s != null) {
+            ensureInit(s);
+        }
+        String hex = s == null ? "" : s.getString("c_accent", "");
+        if (hex.isEmpty()) {
+            return null;
+        }
+        if (!hex.equals(accentSrc)) {
+            int c = parse(hex, 0);
+            if (c == 0) {
+                accentHsv = null;
+            } else {
+                float[] h = new float[3];
+                Color.colorToHSV(c, h);
+                accentHsv = h;
+            }
+            accentSrc = hex;
+        }
+        return accentHsv;
+    }
+
+    public static boolean hasAccent() {
+        return accent() != null;
+    }
+
+    /** Синие цвета интерфейса перекрашиваются в тон акцента (яркость и насыщенность сохраняются). */
+    public static int shiftBlue(int color) {
+        float[] a = accent();
+        if (a == null) {
+            return color;
+        }
+        float[] h = new float[3];
+        Color.colorToHSV(color, h);
+        if (h[0] >= 195f && h[0] <= 255f && h[1] > 0.25f) {
+            h[0] = a[0];
+            h[1] = Math.min(1f, Math.max(h[1], a[1] * 0.85f));
+            return Color.HSVToColor(Color.alpha(color), h);
+        }
+        return color;
+    }
+
+    /** Накладывает свои цвета на готовую таблицу темы (вызывается из Theme.refreshThemeColors). */
+    public static void overrideColors(SparseIntArray colors) {
+        SharedPreferences s = p();
+        if (s == null || colors == null) {
+            return;
+        }
+        ensureInit(s);
         for (Item it : ITEMS) {
             String hex = s.getString("c_" + it.id, "");
             if (hex.isEmpty()) {
