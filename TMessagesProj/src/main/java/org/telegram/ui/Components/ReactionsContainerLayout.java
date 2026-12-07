@@ -583,6 +583,7 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
 
     @SuppressLint("NotifyDataSetChanged")
     private void setVisibleReactionsList(List<ReactionsLayoutInBubble.VisibleReaction> visibleReactionsList, boolean animated) {
+        visibleReactionsList = YfeeReactions.apply(currentAccount, messageObject, visibleReactionsList); // @yfeeeee: избранные
         this.visibleReactionsList.clear();
         if (showCustomEmojiReaction()) {
             int i = 0;
