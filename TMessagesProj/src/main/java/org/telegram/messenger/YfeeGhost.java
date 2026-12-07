@@ -84,7 +84,7 @@ public class YfeeGhost {
     public static boolean hide(int kind, long dialogId) {
         try {
             SharedPreferences s = p();
-            if (s == null || kind < 0 || kind >= KEYS.length) {
+            if (s == null || kind < 0 || kind >= KEYS.length || !YfeePlugins.master()) {
                 return false;
             }
             // исключения по чату работают всегда, независимо от общего переключателя

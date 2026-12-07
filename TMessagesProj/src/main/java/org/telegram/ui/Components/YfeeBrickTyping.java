@@ -100,7 +100,7 @@ public class YfeeBrickTyping {
 
     public static boolean isEnabled() {
         SharedPreferences s = p();
-        return s == null || s.getBoolean("enabled", true);
+        return s == null || (s.getBoolean("enabled", true) && org.telegram.messenger.YfeePlugins.master());
     }
 
     public static void setEnabled(boolean v) {

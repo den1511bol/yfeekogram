@@ -65,7 +65,7 @@ public class YfeeSaved {
     // ---- настройки ----
     public static boolean isEnabled() {
         SharedPreferences s = p();
-        return s == null || s.getBoolean("enabled", true);
+        return s == null || (s.getBoolean("enabled", true) && YfeePlugins.master());
     }
 
     public static void setEnabled(boolean v) {
