@@ -1252,6 +1252,8 @@ public class Theme {
                 return getString(R.string.ThemeDay);
             } else if ("Night".equals(name)) {
                 return getString(R.string.ThemeNight);
+            } else if ("Yfeekogram".equals(name)) {
+                return "Yfeekogram";
             }
             return info != null ? info.title : name;
         }
@@ -1368,7 +1370,7 @@ public class Theme {
             if (isDark != UNKNOWN) {
                 return isDark == DARK;
             }
-            if ("Dark Blue".equals(name) || "Night".equals(name)) {
+            if ("Dark Blue".equals(name) || "Night".equals(name) || "Yfeekogram".equals(name)) {
                 isDark = DARK;
             } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name)) {
                 isDark = LIGHT;
@@ -3791,6 +3793,17 @@ public class Theme {
         themes.add(themeInfo);
         themesDict.put("Night", themeInfo);
 
+        // @yfeeeee: фирменная тема Yfeekogram (чёрный, белый, красный акцент в стиле иконки)
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Yfeekogram";
+        themeInfo.assetName = "yfeekogram.attheme";
+        themeInfo.previewBackgroundColor = 0xff0d0d0e;
+        themeInfo.previewInColor = 0xff1f1f20;
+        themeInfo.previewOutColor = 0xffd92b3a;
+        themeInfo.sortIndex = 0;
+        themes.add(themeInfo);
+        themesDict.put("Yfeekogram", themeInfo);
+
         String themesString = themeConfig.getString("themes2", null);
 
         int remoteVersion = themeConfig.getInt("remote_version", 0);
@@ -3868,6 +3881,17 @@ public class Theme {
                 ThemeInfo t = themesDict.get(theme);
                 if (t != null) {
                     currentNightTheme = t;
+                }
+            }
+
+            // @yfeeeee: на чистой установке по умолчанию тема Yfeekogram
+            ThemeInfo yfeeTheme = themesDict.get("Yfeekogram");
+            if (yfeeTheme != null) {
+                if (preferences.getString("theme", null) == null) {
+                    applyingTheme = yfeeTheme;
+                }
+                if (preferences.getString("nighttheme", null) == null) {
+                    currentNightTheme = yfeeTheme;
                 }
             }
 
