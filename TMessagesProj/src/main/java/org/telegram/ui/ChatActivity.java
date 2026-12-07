@@ -36780,18 +36780,29 @@ public class ChatActivity extends BaseFragment implements
         final long did = getDialogId();
         final String[] names = {"Прочитано", "Печатает", "Голосовые и кружки"};
         final int[] kinds = {YfeeGhost.READ, YfeeGhost.TYPING, YfeeGhost.CONTENTS};
-        final CharSequence[] items = new CharSequence[1 + kinds.length];
+        final CharSequence[] items = new CharSequence[2 + kinds.length];
         items[0] = "Призрак: " + (YfeeGhost.isEnabled() ? "включён (нажми, чтобы выключить)" : "выключен (нажми, чтобы включить)");
         for (int i = 0; i < kinds.length; i++) {
             int o = YfeeGhost.getOverride(kinds[i], did);
             String state = o == YfeeGhost.HIDE ? "скрывать здесь" : o == YfeeGhost.SHOW ? "показывать здесь" : "как в общих";
             items[i + 1] = names[i] + ": " + state;
         }
+        String gid = YfeeGhost.getGroupOf(did);
+        String gname = "нет";
+        for (YfeeGhost.Group g : YfeeGhost.getGroups()) {
+            if (g.id.equals(gid)) {
+                gname = g.name;
+            }
+        }
+        items[1 + kinds.length] = "Группа: " + gname;
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
         builder.setTitle("Призрак в этом чате");
         builder.setItems(items, (dialog, which) -> {
             if (which == 0) {
                 YfeeGhost.setEnabled(!YfeeGhost.isEnabled());
+            } else if (which == 1 + kinds.length) {
+                showYfeeGroupChooser(did);
+                return;
             } else {
                 int k = kinds[which - 1];
                 int next = (YfeeGhost.getOverride(k, did) + 1) % 3; // по умолчанию, скрывать, показывать
@@ -36800,6 +36811,36 @@ public class ChatActivity extends BaseFragment implements
             showYfeeGhostDialog();
         });
         builder.setNegativeButton("Готово", null);
+        showDialog(builder.create());
+    }
+
+    private void showYfeeGroupChooser(long did) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        final java.util.List<YfeeGhost.Group> groups = YfeeGhost.getGroups();
+        final CharSequence[] items = new CharSequence[groups.size() + 2];
+        for (int i = 0; i < groups.size(); i++) {
+            items[i] = groups.get(i).name;
+        }
+        items[groups.size()] = "Без группы";
+        items[groups.size() + 1] = "＋ Новая группа";
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+        builder.setTitle("Группа для этого чата");
+        builder.setItems(items, (dialog, which) -> {
+            if (which < groups.size()) {
+                YfeeGhost.setGroupOf(did, groups.get(which).id);
+                showYfeeGhostDialog();
+            } else if (which == groups.size()) {
+                YfeeGhost.setGroupOf(did, null);
+                showYfeeGhostDialog();
+            } else {
+                YfeeGhostSettingsActivity.askName(this, "Новая группа", "", name -> {
+                    YfeeGhost.setGroupOf(did, YfeeGhost.createGroup(name));
+                    showYfeeGhostDialog();
+                });
+            }
+        });
         showDialog(builder.create());
     }
 

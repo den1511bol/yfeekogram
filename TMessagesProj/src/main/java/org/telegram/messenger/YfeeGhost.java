@@ -95,11 +95,147 @@ public class YfeeGhost {
             if (o == SHOW) {
                 return false;
             }
+            // правило группы, в которую входит чат
+            String gid = dialogId != 0 ? s.getString("gm_" + dialogId, null) : null;
+            if (gid != null) {
+                int r = s.getInt("gr_" + gid + "_" + KEYS[kind], DEFAULT);
+                if (r == HIDE) {
+                    return true;
+                }
+                if (r == SHOW) {
+                    return false;
+                }
+            }
             return s.getBoolean("master", false) && s.getBoolean("g_" + KEYS[kind], false);
         } catch (Throwable t) {
             FileLog.e(t);
             return false;
         }
+    }
+
+    // ---- Группы чатов: названия задаёт пользователь, правила как у исключений чата ----
+
+    public static class Group {
+        public final String id;
+        public final String name;
+
+        Group(String id, String name) {
+            this.id = id;
+            this.name = name;
+        }
+    }
+
+    public static java.util.List<Group> getGroups() {
+        java.util.ArrayList<Group> list = new java.util.ArrayList<>();
+        SharedPreferences s = p();
+        if (s == null) {
+            return list;
+        }
+        String ids = s.getString("gids", "");
+        for (String id : ids.split(",")) {
+            if (!id.isEmpty()) {
+                list.add(new Group(id, s.getString("gn_" + id, "Группа")));
+            }
+        }
+        return list;
+    }
+
+    public static String createGroup(String name) {
+        SharedPreferences s = p();
+        if (s == null) {
+            return null;
+        }
+        String id = "g" + System.currentTimeMillis();
+        String ids = s.getString("gids", "");
+        String n = name == null ? "" : name.trim();
+        if (n.isEmpty()) {
+            n = "Группа " + (getGroups().size() + 1);
+        }
+        s.edit().putString("gids", ids.isEmpty() ? id : ids + "," + id).putString("gn_" + id, n).apply();
+        return id;
+    }
+
+    public static void renameGroup(String id, String name) {
+        SharedPreferences s = p();
+        if (s != null && name != null && !name.trim().isEmpty()) {
+            s.edit().putString("gn_" + id, name.trim()).apply();
+        }
+    }
+
+    public static void deleteGroup(String id) {
+        SharedPreferences s = p();
+        if (s == null || id == null) {
+            return;
+        }
+        SharedPreferences.Editor e = s.edit();
+        StringBuilder ids = new StringBuilder();
+        for (Group g : getGroups()) {
+            if (!g.id.equals(id)) {
+                if (ids.length() > 0) {
+                    ids.append(',');
+                }
+                ids.append(g.id);
+            }
+        }
+        for (java.util.Map.Entry<String, ?> en : s.getAll().entrySet()) {
+            String k = en.getKey();
+            if (k.startsWith("gm_") && id.equals(en.getValue())) {
+                e.remove(k);
+            }
+        }
+        for (String key : KEYS) {
+            e.remove("gr_" + id + "_" + key);
+        }
+        e.remove("gn_" + id).putString("gids", ids.toString()).apply();
+    }
+
+    public static int getGroupRule(String id, int kind) {
+        SharedPreferences s = p();
+        return s == null || kind < 0 || kind >= KEYS.length ? DEFAULT : s.getInt("gr_" + id + "_" + KEYS[kind], DEFAULT);
+    }
+
+    public static void setGroupRule(String id, int kind, int mode) {
+        SharedPreferences s = p();
+        if (s == null || kind < 0 || kind >= KEYS.length) {
+            return;
+        }
+        String k = "gr_" + id + "_" + KEYS[kind];
+        if (mode == DEFAULT) {
+            s.edit().remove(k).apply();
+        } else {
+            s.edit().putInt(k, mode).apply();
+        }
+    }
+
+    /** Id группы чата или null. */
+    public static String getGroupOf(long dialogId) {
+        SharedPreferences s = p();
+        return s == null ? null : s.getString("gm_" + dialogId, null);
+    }
+
+    public static void setGroupOf(long dialogId, String groupId) {
+        SharedPreferences s = p();
+        if (s == null) {
+            return;
+        }
+        if (groupId == null) {
+            s.edit().remove("gm_" + dialogId).apply();
+        } else {
+            s.edit().putString("gm_" + dialogId, groupId).apply();
+        }
+    }
+
+    public static int membersCount(String id) {
+        SharedPreferences s = p();
+        int n = 0;
+        if (s != null && id != null) {
+            for (java.util.Map.Entry<String, ?> en : s.getAll().entrySet()) {
+                if (en.getKey().startsWith("gm_") && id.equals(en.getValue())) {
+                    n++;
+                }
+            }
+        }
+        return n;
     }
 
     /** Скрывать ли статус «в сети» глобально. */
