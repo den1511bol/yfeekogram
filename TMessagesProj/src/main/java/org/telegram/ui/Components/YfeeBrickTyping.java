@@ -64,6 +64,7 @@ public class YfeeBrickTyping {
     }
 
     private static final Theme[] THEMES = {
+            new Theme("Yfeekogram (красная)", 345, 8, 100, 38, 58, Color.rgb(255, 200, 204), new int[]{Color.rgb(255, 190, 196), Color.rgb(220, 24, 40), Color.rgb(110, 10, 18)}),
             new Theme("Матрица", 105, 150, 100, 42, 62, Color.rgb(200, 255, 216), new int[]{Color.rgb(185, 255, 203), Color.rgb(0, 196, 58), Color.rgb(10, 122, 40)}),
             new Theme("Кровь", -8, 14, 100, 40, 58, Color.rgb(255, 208, 208), new int[]{Color.rgb(255, 201, 201), Color.rgb(224, 18, 18), Color.rgb(122, 10, 10)}),
             new Theme("Неон-фиолет", 265, 320, 100, 52, 68, Color.rgb(236, 208, 255), new int[]{Color.rgb(240, 208, 255), Color.rgb(160, 32, 240), Color.rgb(86, 16, 128)}),
@@ -218,7 +219,7 @@ public class YfeeBrickTyping {
     }
 
     private static Theme currentTheme() {
-        int idx = getInt("theme", 1); // по умолчанию «Кровь», в цвет иконки
+        int idx = getInt("theme", 0); // по умолчанию красная тема в стиле приложения
         if (idx >= 0 && idx < THEMES.length) {
             return THEMES[idx];
         }

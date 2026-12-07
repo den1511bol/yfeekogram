@@ -87,7 +87,7 @@ public class YfeeBrickSettingsActivity extends BaseFragment {
                 choose("Вид полёта", YfeeBrickTyping.FLY_MODES, "fly_mode", 0);
                 break;
             case R_THEME:
-                choose("Цветовая тема", YfeeBrickTyping.themeNames(), "theme", 1);
+                choose("Цветовая тема", YfeeBrickTyping.themeNames(), "theme", 0);
                 break;
             case R_COLOR:
                 YfeeGhostSettingsActivity.askText(this, "Свой цвет (HEX)", YfeeBrickTyping.getCustomColor(), "#ff2030", value -> {
@@ -175,7 +175,7 @@ public class YfeeBrickSettingsActivity extends BaseFragment {
                         cell.setTextAndValue("Вид полёта", pick(YfeeBrickTyping.FLY_MODES, YfeeBrickTyping.getInt("fly_mode", 0)), true);
                         break;
                     case R_THEME:
-                        cell.setTextAndValue("Цветовая тема", pick(YfeeBrickTyping.themeNames(), YfeeBrickTyping.getInt("theme", 1)), true);
+                        cell.setTextAndValue("Цветовая тема", pick(YfeeBrickTyping.themeNames(), YfeeBrickTyping.getInt("theme", 0)), true);
                         break;
                     case R_COLOR:
                         cell.setTextAndValue("Свой цвет (HEX)", YfeeBrickTyping.getCustomColor(), true);
