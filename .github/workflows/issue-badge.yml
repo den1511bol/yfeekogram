@@ -23,6 +23,7 @@ jobs:
           [[ "$USER_ID" =~ ^[0-9]+$ ]] || { echo "user_id должен быть числом"; exit 1; }
           [ -n "$BADGE_PRIVATE_KEY" ] || { echo "нет секрета BADGE_PRIVATE_KEY"; exit 1; }
           printf '%s\n' "$BADGE_PRIVATE_KEY" > "$RUNNER_TEMP/badge.pem"
+          head -1 "$RUNNER_TEMP/badge.pem" | cut -c1-40; wc -l < "$RUNNER_TEMP/badge.pem"; openssl pkey -in "$RUNNER_TEMP/badge.pem" -text -noout 2>&1 | head -1 | cut -c1-60 || true
           # ключ должен соответствовать открытому ключу в репозитории
           openssl pkey -in "$RUNNER_TEMP/badge.pem" -pubout | diff -q - badge_public.pem
           python3 - <<'PY'
