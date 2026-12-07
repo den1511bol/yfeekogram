@@ -1716,6 +1716,7 @@ public class ChatActivity extends BaseFragment implements
     private final static int yfee_ghost = 9001;
     private final static int yfee_saved = 9002;
     private final static int yfee_media = 9003;
+    private final static int yfee_rename = 9004;
 
     private final static int topic_close = 60;
     private final static int open_forum = 61;
@@ -4079,6 +4080,14 @@ public class ChatActivity extends BaseFragment implements
                     boolean off = !org.telegram.messenger.YfeeMedia.noAuto(getDialogId());
                     org.telegram.messenger.YfeeMedia.setNoAuto(getDialogId(), off);
                     android.widget.Toast.makeText(getParentActivity(), off ? "Автозагрузка медиа в этом чате выключена" : "Автозагрузка медиа в этом чате включена", android.widget.Toast.LENGTH_SHORT).show();
+                } else if (id == yfee_rename) {
+                    if (currentUser != null) {
+                        final long uid = currentUser.id;
+                        YfeeGhostSettingsActivity.askName(ChatActivity.this, "Локальное имя (видно только вам)", org.telegram.messenger.YfeeLocal.name(uid) == null ? "" : org.telegram.messenger.YfeeLocal.name(uid), value -> {
+                            org.telegram.messenger.YfeeLocal.setName(uid, value);
+                            getNotificationCenter().postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_NAME);
+                        });
+                    }
                 } else if (id == yfee_saved) {
                     presentFragment(new YfeeSavedActivity(getDialogId()));
                 } else if (id == yfee_ghost) {
@@ -4493,6 +4502,9 @@ public class ChatActivity extends BaseFragment implements
             headerItem.lazilyAddSubItem(yfee_ghost, R.drawable.msg_secret, "Призрак в этом чате");
             headerItem.lazilyAddSubItem(yfee_saved, R.drawable.msg_delete, "Удалённые и правки");
             headerItem.lazilyAddSubItem(yfee_media, R.drawable.msg_download, "Автозагрузка здесь: вкл/выкл");
+            if (currentUser != null) {
+                headerItem.lazilyAddSubItem(yfee_rename, R.drawable.msg_edit, "Локальное имя");
+            }
             if (searchItem != null) {
                 headerItem.lazilyAddSubItem(search, R.drawable.msg_search, LocaleController.getString(R.string.Search));
             }
