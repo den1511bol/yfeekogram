@@ -185,6 +185,10 @@ public class YfeeGhostSettingsActivity extends BaseFragment {
 
     /** Окно ввода названия. Разработчик: @yfeeeee */
     public static void askName(BaseFragment fragment, String title, String initial, Utilities.Callback<String> callback) {
+        askText(fragment, title, initial, "Название", callback);
+    }
+
+    public static void askText(BaseFragment fragment, String title, String initial, String hint, Utilities.Callback<String> callback) {
         if (fragment == null || fragment.getParentActivity() == null) {
             return;
         }
@@ -194,7 +198,7 @@ public class YfeeGhostSettingsActivity extends BaseFragment {
         edit.setSingleLine(true);
         edit.setText(initial);
         edit.setSelection(edit.getText().length());
-        edit.setHint("Название");
+        edit.setHint(hint);
         FrameLayout box = new FrameLayout(ctx);
         box.setPadding(AndroidUtilities.dp(22), AndroidUtilities.dp(8), AndroidUtilities.dp(22), 0);
         box.addView(edit, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
