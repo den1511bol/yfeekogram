@@ -7,6 +7,8 @@ on:
         description: "Подписанный релиз (нужны секреты)"
         type: boolean
         default: true
+permissions:
+  contents: write
 jobs:
   apk:
     if: github.event_name == 'workflow_dispatch'
@@ -56,3 +58,10 @@ jobs:
           name: yfee-telegram-apk
           path: TMessagesProj_App/build/outputs/apk/**/*.apk
           retention-days: 14
+      - name: Релиз с APK (для обновления из приложения)
+        if: env.SIGNED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp TMessagesProj_App/build/outputs/apk/afat/release/app.apk Yfeekogram.apk
+          gh release create "b${{ github.run_number }}" Yfeekogram.apk --title "Yfeekogram b${{ github.run_number }}" --notes "Сборка ${{ github.run_number }}. Разработчик: @yfeeeee" || echo "::warning::релиз не создан"

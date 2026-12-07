@@ -157,6 +157,7 @@ android {
         // @yfeeeee: api_id/api_hash берём из окружения (секреты GitHub Actions), в коде их нет
         buildConfigField "int", "TG_API_ID", (System.getenv("TG_API_ID") ?: (project.findProperty("TG_API_ID") ?: "0")).toString()
         buildConfigField "String", "TG_API_HASH", "\"" + (System.getenv("TG_API_HASH") ?: (project.findProperty("TG_API_HASH") ?: "")) + "\""
+        buildConfigField "int", "YFEE_BUILD", (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
 
         vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
 
