@@ -850,6 +850,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         items.add(SettingCell.Factory.of(94, 0xFF5A5A5A, 0xFF2A2A2A, 0, "Дополнительные настройки клиента"));
         items.add(SettingCell.Factory.of(95, 0xFFE0242F, 0xFFA3141F, 0, "Значки Yfeekogram"));
         items.add(SettingCell.Factory.of(96, 0xFFF0A030, 0xFFC27810, 0, "Избранные реакции"));
+        items.add(SettingCell.Factory.of(97, 0xFFE0192B, 0xFF8A1220, 0, "Внешний вид (цвета, время)"));
 
         if (SharedSettings.experimentalSettingsAllowed.get()) {
             items.add(UItem.asShadow(null));
@@ -1006,6 +1007,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             }
             case 96: {
                 presentFragment(new YfeeReactionsSettingsActivity());
+                break;
+            }
+            case 97: {
+                presentFragment(new YfeeLookSettingsActivity());
                 break;
             }
             case 95: {

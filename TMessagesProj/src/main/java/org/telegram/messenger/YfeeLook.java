@@ -1,0 +1,186 @@
+/*
+ * Внешний вид Yfeekogram: свои цвета элементов и мелкие настройки. Разработчик: @yfeeeee
+ */
+package org.telegram.messenger;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.util.SparseIntArray;
+
+import org.telegram.ui.ActionBar.Theme;
+
+import java.util.Locale;
+
+public class YfeeLook {
+    /** Элемент оформления: ключ настройки, название, цвета темы, на которые он влияет. */
+    public static class Item {
+        public final String id, title;
+        final int[] keys;
+
+        Item(String id, String title, int... keys) {
+            this.id = id;
+            this.title = title;
+            this.keys = keys;
+        }
+    }
+
+    public static final Item[] ITEMS = {
+            new Item("accent", "Акцент (кнопки, переключатели, заголовки)", Theme.key_chats_actionBackground, Theme.key_featuredStickers_addButton,
+                    Theme.key_windowBackgroundWhiteBlueHeader, Theme.key_switch2TrackChecked, Theme.key_chats_unreadCounter,
+                    Theme.key_chat_messagePanelSend, Theme.key_dialogTextBlue, Theme.key_windowBackgroundWhiteValueText, Theme.key_chat_replyPanelLine),
+            new Item("press", "Акцент: нажатие", Theme.key_chats_actionPressedBackground),
+            new Item("bar", "Верхняя панель", Theme.key_actionBarDefault),
+            new Item("bar_text", "Текст верхней панели", Theme.key_actionBarDefaultTitle),
+            new Item("bg", "Фон списков и экранов", Theme.key_windowBackgroundWhite),
+            new Item("gray", "Фон между блоками", Theme.key_windowBackgroundGray),
+            new Item("text", "Основной текст", Theme.key_windowBackgroundWhiteBlackText, Theme.key_chats_name),
+            new Item("sub", "Второстепенный текст", Theme.key_chats_message),
+            new Item("out", "Мои сообщения", Theme.key_chat_outBubble, Theme.key_chat_outBubbleGradient1, Theme.key_chat_outBubbleGradient2, Theme.key_chat_outBubbleGradient3),
+            new Item("in", "Чужие сообщения", Theme.key_chat_inBubble),
+            new Item("out_text", "Текст моих сообщений", Theme.key_chat_messageTextOut),
+            new Item("in_text", "Текст чужих сообщений", Theme.key_chat_messageTextIn),
+            new Item("out_link", "Ссылки в моих", Theme.key_chat_messageLinkOut),
+            new Item("in_link", "Ссылки в чужих", Theme.key_chat_messageLinkIn),
+            new Item("panel", "Панель ввода", Theme.key_chat_messagePanelBackground),
+            new Item("panel_text", "Текст в панели ввода", Theme.key_chat_messagePanelText),
+    };
+
+    /** Готовые наборы: порядок значений как в ITEMS (пусто = не менять). */
+    public static final String[] PRESET_NAMES = {"Yfee красный", "Тёмный кармин", "Закат", "Неон-фиолет", "Изумруд", "Лёд"};
+    private static final String[][] PRESETS = {
+            {"#e0192b", "#b8101f", "#1a0a0c", "#ffd9dc", "#120809", "#0b0405", "#f2dcdc", "#9a7a7e", "#8a1220", "#241315", "#ffffff", "#e6d6d8", "#ffd9dc", "#ff6b78", "#1a0d0f", "#f2dcdc"},
+            {"#c2102a", "#8e0c1f", "#14070a", "#f5d4d8", "#0e0607", "#070303", "#ecd0d3", "#8c6e72", "#6e0e1c", "#1c1012", "#ffffff", "#e0cacc", "#ffd9dc", "#ff5a6c", "#150a0c", "#ecd0d3"},
+            {"#ff6a2b", "#d94f17", "#1c0d08", "#ffe3d2", "#150a06", "#0d0604", "#f6e1d6", "#a58472", "#a8431a", "#2a1710", "#ffffff", "#ecd9cd", "#ffe3d2", "#ffa070", "#1c0f0a", "#f6e1d6"},
+            {"#a020f0", "#7d14c0", "#10081a", "#ecd0ff", "#0c0612", "#07030c", "#e8d6f6", "#8a76a0", "#60109a", "#1a1026", "#ffffff", "#e0cdf0", "#ecd0ff", "#c88aff", "#120a1c", "#e8d6f6"},
+            {"#12b866", "#0b8c4d", "#06130c", "#d0ffe2", "#050f09", "#030906", "#d6f0e0", "#76a088", "#0a7040", "#102618", "#ffffff", "#cdeedb", "#d0ffe2", "#6bf0a4", "#08160e", "#d6f0e0"},
+            {"#1aa8d8", "#1088b0", "#061218", "#d0f4ff", "#050d12", "#03090c", "#d6eef6", "#7699a8", "#0a6a8a", "#102228", "#ffffff", "#cde6f0", "#d0f4ff", "#6bd0f0", "#08141a", "#d6eef6"},
+    };
+
+    private static volatile SharedPreferences prefs;
+
+    private static SharedPreferences p() {
+        SharedPreferences r = prefs;
+        if (r == null) {
+            Context c = ApplicationLoader.applicationContext;
+            if (c == null) {
+                return null;
+            }
+            prefs = r = c.getSharedPreferences("yfee_look", Context.MODE_PRIVATE);
+        }
+        return r;
+    }
+
+    public static String getColor(String id) {
+        SharedPreferences s = p();
+        return s == null ? "" : s.getString("c_" + id, "");
+    }
+
+    public static void setColor(String id, String hex) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putString("c_" + id, hex == null ? "" : hex.trim()).apply();
+        }
+    }
+
+    public static boolean getBool(String key, boolean def) {
+        SharedPreferences s = p();
+        return s == null ? def : s.getBoolean(key, def);
+    }
+
+    public static void setBool(String key, boolean v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putBoolean(key, v).apply();
+        }
+    }
+
+    public static void applyPreset(int index) {
+        String[] row = PRESETS[Math.floorMod(index, PRESETS.length)];
+        for (int i = 0; i < ITEMS.length; i++) {
+            setColor(ITEMS[i].id, row[i]);
+        }
+        refresh();
+    }
+
+    public static void resetColors() {
+        for (Item it : ITEMS) {
+            setColor(it.id, "");
+        }
+        refresh();
+    }
+
+    public static void refresh() {
+        try {
+            Theme.refreshThemeColors();
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+    }
+
+    public static int parse(String hex, int def) {
+        if (hex == null) {
+            return def;
+        }
+        String t = hex.trim();
+        if (t.isEmpty()) {
+            return def;
+        }
+        if (!t.startsWith("#")) {
+            t = "#" + t;
+        }
+        try {
+            return Color.parseColor(t);
+        } catch (Throwable e) {
+            return def;
+        }
+    }
+
+    /** Накладывает свои цвета на готовую таблицу темы (вызывается из Theme.refreshThemeColors). */
+    public static void overrideColors(SparseIntArray colors) {
+        SharedPreferences s = p();
+        if (s == null || colors == null) {
+            return;
+        }
+        for (Item it : ITEMS) {
+            String hex = s.getString("c_" + it.id, "");
+            if (hex.isEmpty()) {
+                continue;
+            }
+            int c = parse(hex, 0);
+            if (c == 0) {
+                continue;
+            }
+            c |= 0xff000000;
+            for (int k : it.keys) {
+                colors.put(k, c);
+            }
+        }
+    }
+
+    // ---------- время сообщений
+    private static final java.text.SimpleDateFormat SEC24 = new java.text.SimpleDateFormat("HH:mm:ss", Locale.US);
+    private static final java.text.SimpleDateFormat SEC12 = new java.text.SimpleDateFormat("h:mm:ss a", Locale.US);
+
+    /** Время сообщения: с секундами, если включено. Сервер отдаёт даты с точностью до секунды. */
+    public static String time(long millis, String normal) {
+        if (!getBool("time_seconds", false)) {
+            return normal;
+        }
+        java.text.SimpleDateFormat f = android.text.format.DateFormat.is24HourFormat(ApplicationLoader.applicationContext) ? SEC24 : SEC12;
+        synchronized (f) {
+            return f.format(new java.util.Date(millis));
+        }
+    }
+
+    private static final java.text.SimpleDateFormat FULL = new java.text.SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.US);
+    private static final java.text.SimpleDateFormat FULL_MS = new java.text.SimpleDateFormat("dd.MM.yyyy HH:mm:ss.SSS", Locale.US);
+
+    /** Полная дата с секундами; миллисекунды — только для того, что записано на этом телефоне. */
+    public static String full(long millis, boolean withMs) {
+        java.text.SimpleDateFormat f = withMs ? FULL_MS : FULL;
+        synchronized (f) {
+            return f.format(new java.util.Date(millis));
+        }
+    }
+}
