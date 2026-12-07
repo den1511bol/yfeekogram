@@ -175,4 +175,5 @@ telegramApp {
     apkName = "app.apk"
 }
 
-apply plugin: 'com.google.gms.google-services'
+// @yfeeeee: google-services отключён, у форка свой пакет; пуши идут через собственное соединение клиента
+//apply plugin: 'com.google.gms.google-services'
