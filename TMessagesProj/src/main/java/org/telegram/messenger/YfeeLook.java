@@ -45,17 +45,18 @@ public class YfeeLook {
             new Item("in_link", "Ссылки в чужих", Theme.key_chat_messageLinkIn),
             new Item("panel", "Панель ввода", Theme.key_chat_messagePanelBackground),
             new Item("panel_text", "Текст в панели ввода", Theme.key_chat_messagePanelText),
+            new Item("wall", "Обои переписки (цвет)", Theme.key_chat_wallpaper),
     };
 
     /** Готовые наборы: порядок значений как в ITEMS (пусто = не менять). */
     public static final String[] PRESET_NAMES = {"Yfee красный", "Тёмный кармин", "Закат", "Неон-фиолет", "Изумруд", "Лёд"};
     private static final String[][] PRESETS = {
-            {"#e0192b", "#b8101f", "#1a0a0c", "#ffd9dc", "#120809", "#0b0405", "#f2dcdc", "#9a7a7e", "#8a1220", "#550b13", "#241315", "#ffffff", "#e6d6d8", "#ffd9dc", "#ff6b78", "#1a0d0f", "#f2dcdc"},
-            {"#c2102a", "#8e0c1f", "#14070a", "#f5d4d8", "#0e0607", "#070303", "#ecd0d3", "#8c6e72", "#6e0e1c", "#440811", "#1c1012", "#ffffff", "#e0cacc", "#ffd9dc", "#ff5a6c", "#150a0c", "#ecd0d3"},
-            {"#ff6a2b", "#d94f17", "#1c0d08", "#ffe3d2", "#150a06", "#0d0604", "#f6e1d6", "#a58472", "#a8431a", "#682910", "#2a1710", "#ffffff", "#ecd9cd", "#ffe3d2", "#ffa070", "#1c0f0a", "#f6e1d6"},
-            {"#a020f0", "#7d14c0", "#10081a", "#ecd0ff", "#0c0612", "#07030c", "#e8d6f6", "#8a76a0", "#60109a", "#3b095f", "#1a1026", "#ffffff", "#e0cdf0", "#ecd0ff", "#c88aff", "#120a1c", "#e8d6f6"},
-            {"#12b866", "#0b8c4d", "#06130c", "#d0ffe2", "#050f09", "#030906", "#d6f0e0", "#76a088", "#0a7040", "#064527", "#102618", "#ffffff", "#cdeedb", "#d0ffe2", "#6bf0a4", "#08160e", "#d6f0e0"},
-            {"#1aa8d8", "#1088b0", "#061218", "#d0f4ff", "#050d12", "#03090c", "#d6eef6", "#7699a8", "#0a6a8a", "#064155", "#102228", "#ffffff", "#cde6f0", "#d0f4ff", "#6bd0f0", "#08141a", "#d6eef6"},
+            {"#e0192b", "#b8101f", "#1a0a0c", "#ffd9dc", "#120809", "#0b0405", "#f2dcdc", "#9a7a7e", "#8a1220", "#550b13", "#241315", "#ffffff", "#e6d6d8", "#ffd9dc", "#ff6b78", "#1a0d0f", "#f2dcdc", "#0c0607"},
+            {"#c2102a", "#8e0c1f", "#14070a", "#f5d4d8", "#0e0607", "#070303", "#ecd0d3", "#8c6e72", "#6e0e1c", "#440811", "#1c1012", "#ffffff", "#e0cacc", "#ffd9dc", "#ff5a6c", "#150a0c", "#ecd0d3", ""},
+            {"#ff6a2b", "#d94f17", "#1c0d08", "#ffe3d2", "#150a06", "#0d0604", "#f6e1d6", "#a58472", "#a8431a", "#682910", "#2a1710", "#ffffff", "#ecd9cd", "#ffe3d2", "#ffa070", "#1c0f0a", "#f6e1d6", ""},
+            {"#a020f0", "#7d14c0", "#10081a", "#ecd0ff", "#0c0612", "#07030c", "#e8d6f6", "#8a76a0", "#60109a", "#3b095f", "#1a1026", "#ffffff", "#e0cdf0", "#ecd0ff", "#c88aff", "#120a1c", "#e8d6f6", ""},
+            {"#12b866", "#0b8c4d", "#06130c", "#d0ffe2", "#050f09", "#030906", "#d6f0e0", "#76a088", "#0a7040", "#064527", "#102618", "#ffffff", "#cdeedb", "#d0ffe2", "#6bf0a4", "#08160e", "#d6f0e0", ""},
+            {"#1aa8d8", "#1088b0", "#061218", "#d0f4ff", "#050d12", "#03090c", "#d6eef6", "#7699a8", "#0a6a8a", "#064155", "#102228", "#ffffff", "#cde6f0", "#d0f4ff", "#6bd0f0", "#08141a", "#d6eef6", ""},
     };
 
     private static volatile SharedPreferences prefs;
@@ -102,6 +103,18 @@ public class YfeeLook {
         for (int i = 0; i < ITEMS.length; i++) {
             setColor(ITEMS[i].id, row[i]);
         }
+        refresh();
+    }
+
+    /** Обои Yfeekogram: тёмный фон и узор из значка в его родных цветах. */
+    public static void applyWallpaperPreset() {
+        setColor("wall", "#0c0607");
+        setStr("pat_c1", "#f2f2f2");
+        setStr("pat_c2", "#e0192b");
+        setInt("pat_type", 11);
+        setInt("pat_alpha", 16);
+        setBool("pat_chat", true);
+        setBool("pat_list", true);
         refresh();
     }
 

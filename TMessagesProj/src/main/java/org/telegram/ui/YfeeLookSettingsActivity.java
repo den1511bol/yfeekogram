@@ -33,7 +33,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
     // строки: 0 заголовок «Наборы», 1 набор, 2 сброс цветов, 3 заголовок «Цвета», [ITEMS], затем заголовок «Прочее»,
     // секунды, полная дата правки, скругление, инфо
-    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
+    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -51,6 +51,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowEditFull = r++;
         rowRadius = r++;
         rowPatHeader = r++;
+        rowWallPreset = r++;
         rowPatType = r++;
         rowPatScale = r++;
         rowPatAlpha = r++;
@@ -131,6 +132,10 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         } else if (row == rowEditFull) {
             YfeeLook.setBool("edit_full", !YfeeLook.getBool("edit_full", false));
             adapter.notifyDataSetChanged();
+        } else if (row == rowWallPreset) {
+            YfeeLook.applyWallpaperPreset();
+            adapter.notifyDataSetChanged();
+            android.widget.Toast.makeText(getParentActivity(), "Обои Yfeekogram применены", android.widget.Toast.LENGTH_SHORT).show();
         } else if (row == rowPatType) {
             AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
             b.setTitle("Узор фона");
@@ -308,6 +313,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndValue("Применить готовый набор", "", true);
                 } else if (position == rowReset) {
                     c.setTextAndValue("Сбросить все цвета", "", true);
+                } else if (position == rowWallPreset) {
+                    c.setTextAndValue("Обои Yfeekogram (одно нажатие)", "значок в родных цветах", true);
                 } else if (position == rowPatType) {
                     c.setTextAndValue("Узор", org.telegram.ui.Components.YfeePattern.NAMES[Math.floorMod(YfeeLook.patternType(), org.telegram.ui.Components.YfeePattern.NAMES.length)], true);
                 } else if (position == rowPatScale) {
