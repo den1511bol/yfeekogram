@@ -1,4 +1,4 @@
-# Yfee Telegram (форк DrKLO/Telegram 13.4.4, GPL-2.0+)
+# Yfeekogram (форк DrKLO/Telegram 13.4.4, GPL-2.0+; не связан с Telegram)
 
 Разработчик: @yfeeeee. Личный клиент для узкого круга, не публикуется.
 
