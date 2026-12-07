@@ -1,0 +1,48 @@
+# Выдача значка Yfeekogram: подписывает запись закрытым ключом из секрета BADGE_PRIVATE_KEY.
+# Номер = следующий порядковый. Разработчик: @yfeeeee
+name: issue-badge
+on:
+  workflow_dispatch:
+    inputs:
+      user_id:
+        description: "Telegram user id (число)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  issue:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Выдать значок
+        env:
+          BADGE_PRIVATE_KEY: ${{ secrets.BADGE_PRIVATE_KEY }}
+          USER_ID: ${{ inputs.user_id }}
+        run: |
+          set -euo pipefail
+          [[ "$USER_ID" =~ ^[0-9]+$ ]] || { echo "user_id должен быть числом"; exit 1; }
+          [ -n "$BADGE_PRIVATE_KEY" ] || { echo "нет секрета BADGE_PRIVATE_KEY"; exit 1; }
+          printf '%s\n' "$BADGE_PRIVATE_KEY" > "$RUNNER_TEMP/badge.pem"
+          # ключ должен соответствовать открытому ключу в репозитории
+          openssl pkey -in "$RUNNER_TEMP/badge.pem" -pubout | diff -q - badge_public.pem
+          python3 - <<'PY'
+          import json, os, subprocess
+          path = "TMessagesProj/src/main/assets/yfee_badges.json"
+          data = json.load(open(path))
+          uid = int(os.environ["USER_ID"])
+          if any(b["id"] == uid for b in data["badges"]):
+              print("значок уже выдан"); raise SystemExit(0)
+          n = max([b["n"] for b in data["badges"]] + [0]) + 1
+          msg = f"yfee-badge:v1:{uid}:{n}".encode()
+          sig = subprocess.run(["openssl", "dgst", "-sha256", "-sign", os.environ["RUNNER_TEMP"] + "/badge.pem"],
+                               input=msg, capture_output=True, check=True).stdout
+          import base64
+          data["badges"].append({"id": uid, "n": n, "sig": base64.b64encode(sig).decode()})
+          json.dump(data, open(path, "w"), ensure_ascii=False, indent=1)
+          print("выдан значок #%d пользователю %d" % (n, uid))
+          PY
+          rm -f "$RUNNER_TEMP/badge.pem"
+          git config user.name "yfeeeee"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add TMessagesProj/src/main/assets/yfee_badges.json
+          git diff --cached --quiet || git commit -m "Выдан значок пользователю $USER_ID" && git push

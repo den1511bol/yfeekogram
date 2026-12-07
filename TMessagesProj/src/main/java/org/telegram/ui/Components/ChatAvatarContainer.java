@@ -954,6 +954,9 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
     }
 
     public void setTitle(CharSequence value, boolean scam, boolean fake, boolean spam, boolean verified, boolean premium, TLRPC.EmojiStatus emojiStatus, boolean animated) {
+        if (value != null && parentFragment != null && parentFragment.getCurrentUser() != null && !UserObject.isUserSelf(parentFragment.getCurrentUser())) {
+            value = org.telegram.messenger.YfeeBadges.decorate(value, parentFragment.getCurrentUser().id, titleTextView); // @yfeeeee: значок
+        }
         if (value != null) {
             value = Emoji.replaceEmoji(value, titleTextView.getPaint().getFontMetricsInt(), false);
         }

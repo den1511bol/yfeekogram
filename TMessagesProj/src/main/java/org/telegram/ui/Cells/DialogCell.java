@@ -2313,7 +2313,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         topicIconInName[0] = null;
                         nameString = showTopicIconInName ? ForumUtilities.getTopicSpannedName(forumTopic, Theme.dialogs_namePaint[paintIndex], topicIconInName, false) : AndroidUtilities.escape(forumTopic.title);
                     } else {
-                        nameString = AndroidUtilities.escape(UserObject.getUserName(user));
+                        nameString = org.telegram.messenger.YfeeBadges.decorate(AndroidUtilities.escape(UserObject.getUserName(user)), user.id); // @yfeeeee: значок
                     }
                 }
                 if (nameString != null && nameString.length() == 0) {
