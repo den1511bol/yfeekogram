@@ -99,6 +99,46 @@ public class YfeeSaved {
         }
     }
 
+    public static boolean deleteForAllDefault() {
+        SharedPreferences s = p();
+        return s == null || s.getBoolean("def_delete_all", true);
+    }
+
+    public static void setDeleteForAllDefault(boolean v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putBoolean("def_delete_all", v).apply();
+        }
+    }
+
+    public static boolean defaultSaveOnDelete() {
+        SharedPreferences s = p();
+        return s == null || s.getBoolean("def_save", true);
+    }
+
+    public static void setDefaultSaveOnDelete(boolean v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putBoolean("def_save", v).apply();
+        }
+    }
+
+    // сообщения, которые пользователь удалил со снятой галочкой «сохранить у себя»
+    private static final java.util.Set<String> DONT_KEEP = java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
+
+    private static String key(int account, long uid, int mid) {
+        return account + ":" + uid + ":" + mid;
+    }
+
+    public static void dontKeep(int account, long uid, List<Integer> mids) {
+        if (mids == null) {
+            return;
+        }
+        for (Integer mid : mids) {
+            DONT_KEEP.add(key(account, uid, mid));
+        }
+    }
+
     // ---- база ----
     private static SQLiteDatabase db(int account) {
         synchronized (DBS) {
@@ -264,7 +304,12 @@ public class YfeeSaved {
                     d.beginTransaction();
                     try {
                         for (Integer mid : copy) {
-                            d.execSQL("UPDATE saved SET deleted=1, deleted_at=? WHERE uid=? AND mid=? AND deleted=0", new Object[]{now, uid, mid});
+                            if (DONT_KEEP.contains(key(account, uid, mid))) {
+                                d.execSQL("DELETE FROM saved WHERE uid=? AND mid=?", new Object[]{uid, mid});
+                                d.execSQL("DELETE FROM edits WHERE uid=? AND mid=?", new Object[]{uid, mid});
+                            } else {
+                                d.execSQL("UPDATE saved SET deleted=1, deleted_at=? WHERE uid=? AND mid=? AND deleted=0", new Object[]{now, uid, mid});
+                            }
                         }
                         d.setTransactionSuccessful();
                     } finally {
@@ -293,6 +338,9 @@ public class YfeeSaved {
                 return;
             }
             final long uid = MessageObject.getDialogId(message);
+            if (DONT_KEEP.contains(key(account, uid, message.id))) {
+                return;
+            }
             File dir = new File(c.getFilesDir(), "yfee_saved/" + account);
             if (!dir.exists() && !dir.mkdirs()) {
                 return;

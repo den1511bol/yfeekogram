@@ -7667,6 +7667,30 @@ public class AlertsCreator {
         void didPressedNewCard();
     }
 
+    // @yfeeeee: диалог удаления: «удалить у собеседника» по умолчанию из настроек и вторая галочка «сохранить у себя»
+    private static View yfeeWrapDeleteView(Activity activity, FrameLayout inner, boolean[] deleteForAll, boolean[] saveLocal, Theme.ResourcesProvider rp) {
+        LinearLayout box = new LinearLayout(activity);
+        box.setOrientation(LinearLayout.VERTICAL);
+        if (inner != null) {
+            if (inner.getChildCount() > 0 && inner.getChildAt(0) instanceof CheckBoxCell && org.telegram.messenger.YfeeSaved.deleteForAllDefault()) {
+                deleteForAll[0] = true;
+                ((CheckBoxCell) inner.getChildAt(0)).setChecked(true, false);
+            }
+            box.addView(inner, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+        }
+        CheckBoxCell cell = new CheckBoxCell(activity, 1, rp);
+        cell.setBackgroundDrawable(Theme.getSelectorDrawable(false));
+        cell.setText("Сохранить у себя", "", saveLocal[0], false);
+        cell.setPadding(LocaleController.isRTL ? dp(16) : dp(8), 0, LocaleController.isRTL ? dp(8) : dp(16), 0);
+        cell.setOnClickListener(v -> {
+            CheckBoxCell c = (CheckBoxCell) v;
+            saveLocal[0] = !saveLocal[0];
+            c.setChecked(saveLocal[0], true);
+        });
+        box.addView(cell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
+        return box;
+    }
+
     public static void createDeleteMessagesAlert(BaseFragment fragment, TLRPC.User user, TLRPC.Chat chat, TLRPC.EncryptedChat encryptedChat, TLRPC.ChatFull chatInfo, long mergeDialogId, MessageObject selectedMessage, SparseArray<MessageObject>[] selectedMessages, MessageObject.GroupedMessages selectedGroup, int topicId, int mode, TLRPC.ChannelParticipant[] channelParticipants, Runnable onDelete, Runnable hideDim, Theme.ResourcesProvider resourcesProvider) {
         final boolean scheduled = mode == ChatActivity.MODE_SCHEDULED;
         final boolean isSavedMessages = mode == ChatActivity.MODE_SAVED;
@@ -7839,6 +7863,8 @@ public class AlertsCreator {
         }
 
         final boolean[] deleteForAll = new boolean[1];
+        final boolean[] saveLocal = {org.telegram.messenger.YfeeSaved.defaultSaveOnDelete()};
+        final boolean[] yfeeViewSet = new boolean[1];
         boolean canRevokeInbox = user != null && MessagesController.getInstance(currentAccount).canRevokePmInbox;
         int revokeTimeLimit;
         if (user != null) {
@@ -7987,7 +8013,8 @@ public class AlertsCreator {
                     deleteForAll[0] = !deleteForAll[0];
                     cell12.setChecked(deleteForAll[0], true);
                 });
-                builder.setView(frameLayout);
+                yfeeViewSet[0] = true;
+                builder.setView(yfeeWrapDeleteView(activity, frameLayout, deleteForAll, saveLocal, resourcesProvider));
                 builder.setCustomViewOffset(9);
             }
         } else if (!scheduled && !isSavedMessages && !ChatObject.isChannel(chat) && encryptedChat == null) {
@@ -8046,9 +8073,14 @@ public class AlertsCreator {
                     deleteForAll[0] = !deleteForAll[0];
                     cell1.setChecked(deleteForAll[0], true);
                 });
-                builder.setView(frameLayout);
+                yfeeViewSet[0] = true;
+                builder.setView(yfeeWrapDeleteView(activity, frameLayout, deleteForAll, saveLocal, resourcesProvider));
                 builder.setCustomViewOffset(9);
             }
+        }
+        if (!yfeeViewSet[0]) { // @yfeeeee: галочка «сохранить у себя» и когда нет «удалить у собеседника»
+            builder.setView(yfeeWrapDeleteView(activity, null, deleteForAll, saveLocal, resourcesProvider));
+            builder.setCustomViewOffset(9);
         }
 
         AlertDialog.OnButtonClickListener deleteAction = (dialogInterface, i) -> {
@@ -8092,6 +8124,9 @@ public class AlertsCreator {
                     thisDialogId = mergeDialogId;
                 }
                 if (!ids.isEmpty()) {
+                    if (!saveLocal[0]) {
+                        org.telegram.messenger.YfeeSaved.dontKeep(currentAccount, thisDialogId, ids);
+                    }
                     MessagesController.getInstance(currentAccount).deleteMessages(ids, random_ids, encryptedChat, thisDialogId, topicId, deleteForAll[0], mode);
                 }
                 for (MessageObject msg: ephemeralMessages) {
@@ -8112,6 +8147,9 @@ public class AlertsCreator {
                                 random_ids.add(msg.messageOwner.random_id);
                             }
                         }
+                    }
+                    if (!saveLocal[0]) {
+                        org.telegram.messenger.YfeeSaved.dontKeep(currentAccount, (a == 1 && mergeDialogId != 0) ? mergeDialogId : thisDialogId, ids);
                     }
                     MessagesController.getInstance(currentAccount).deleteMessages(ids, random_ids, encryptedChat, (a == 1 && mergeDialogId != 0) ? mergeDialogId : thisDialogId, topicId, deleteForAll[0], mode);
                     selectedMessages[a].clear();
