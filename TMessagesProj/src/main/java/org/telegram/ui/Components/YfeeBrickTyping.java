@@ -41,7 +41,7 @@ public class YfeeBrickTyping {
     private static final float[] SPEEDS = {0.7f, 1.0f, 1.5f};
     private static final float[] CELL_DP = {1.6f, 2.0f, 2.6f};
     private static final int MAX_NEW = 10;
-    private static final int MAX_BRICKS = 700;
+    private static final int MAX_BRICKS = 1000;
     private static final float SETTLE_T = 1.45f;
     private static final float ERASE_T = 0.7f;
 
@@ -242,6 +242,7 @@ public class YfeeBrickTyping {
         double t0;
         float speed;
         boolean erase;
+        float lastOx = Float.NaN, lastOy = Float.NaN;
         int mode;
         float ox;
         float kx, ky;
@@ -464,10 +465,13 @@ public class YfeeBrickTyping {
                 if (ch.trim().isEmpty()) {
                     continue;
                 }
-                if (activeBricks() > MAX_BRICKS) {
+                int load = activeBricks();
+                if (load > MAX_BRICKS) {
                     break;
                 }
-                spawnLetter(view, text, pfx + k, ch, theme, speed, cell, now + k * 0.03);
+                // при быстром наборе кирпичи крупнее (их меньше), а не пропуск анимации
+                float c = cell * (load < MAX_BRICKS * 0.25 ? 1f : load < MAX_BRICKS * 0.5 ? 1.5f : load < MAX_BRICKS * 0.8 ? 2.2f : 3.2f);
+                spawnLetter(view, text, pfx + k, ch, theme, speed, c, now + k * 0.03);
             }
             if (!letters.isEmpty() && !ticking) {
                 ticking = true;
@@ -672,7 +676,13 @@ public class YfeeBrickTyping {
                 return false;
             }
             float fade = t < SETTLE_T - 0.4f ? 1f : Math.max(0f, (SETTLE_T - t) / 0.4f);
+            boolean same = L.lastOx == ox && L.lastOy == oy;
+            L.lastOx = ox;
+            L.lastOy = oy;
             for (Brick b : L.bricks) {
+                if (same && b.settled && fade >= 1f) {
+                    continue; // осевший кирпич на месте
+                }
                 float x, y;
                 boolean done;
                 if (L.mode == 1) {
