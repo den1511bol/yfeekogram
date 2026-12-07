@@ -3865,6 +3865,8 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     private GradientDrawable archiveFadeGradientDrawable;
     private int archiveFadeGradientDrawableColor;
 
+    private android.graphics.Paint yfeeBlockPaint;
+
     @SuppressLint("DrawAllocation")
     @Override
     protected void onDraw(Canvas canvas) {
@@ -3873,6 +3875,15 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         }
         if (!visibleOnScreen) {
             return;
+        }
+
+        if (org.telegram.messenger.YfeeLook.listBlocks() && customDialog == null) {
+            if (yfeeBlockPaint == null) {
+                yfeeBlockPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            }
+            int bg = Theme.getColor(Theme.key_windowBackgroundWhite);
+            yfeeBlockPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(androidx.core.graphics.ColorUtils.blendARGB(bg, 0xFFFFFFFF, 0.07f), 238));
+            canvas.drawRoundRect(dp(6), dp(2), getMeasuredWidth() - dp(6), getMeasuredHeight() - dp(2), dp(16), dp(16), yfeeBlockPaint);
         }
 
         boolean needInvalidate = false;

@@ -259,7 +259,33 @@ public class YfeeLook {
     }
 
     public static int patternAlpha() {
-        return getInt("pat_alpha", 12);
+        return getInt("pat_alpha", 14);
+    }
+
+    public static String getStr(String key) {
+        SharedPreferences s = p();
+        return s == null ? "" : s.getString(key, "");
+    }
+
+    public static void setStr(String key, String v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putString(key, v == null ? "" : v.trim()).apply();
+            patVersion++;
+        }
+    }
+
+    /** Цвет «тела» буквы в узоре-значке и цвет росчерка: по умолчанию как в значке приложения. */
+    public static int patternBodyColor() {
+        return parse(getStr("pat_c1"), 0xffd8d8d8) | 0xff000000;
+    }
+
+    public static int patternStreakColor() {
+        return parse(getStr("pat_c2"), 0xffe0192b) | 0xff000000;
+    }
+
+    public static boolean listBlocks() {
+        return getBool("list_blocks", true);
     }
 
     public static int patternColor() {

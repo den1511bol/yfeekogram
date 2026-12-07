@@ -33,7 +33,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
     // строки: 0 заголовок «Наборы», 1 набор, 2 сброс цветов, 3 заголовок «Цвета», [ITEMS], затем заголовок «Прочее»,
     // секунды, полная дата правки, скругление, инфо
-    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPatAnim, rowInfo, count;
+    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -56,6 +56,12 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowPatAlpha = r++;
         rowPatColor = r++;
         rowPatChat = r++;
+        rowPatList = r++;
+        rowPatOther = r++;
+        rowBlocks = r++;
+        rowPatBody = r++;
+        rowPatStreak = r++;
+        rowPatImage = r++;
         rowPatAnim = r++;
         rowInfo = r++;
         count = r;
@@ -160,8 +166,31 @@ public class YfeeLookSettingsActivity extends BaseFragment {
             YfeeLook.setBool("pat_anim", !YfeeLook.getBool("pat_anim", false));
             adapter.notifyDataSetChanged();
         } else if (row == rowPatChat) {
-            YfeeLook.setBool("pat_chat", !YfeeLook.getBool("pat_chat", false));
+            YfeeLook.setBool("pat_chat", !YfeeLook.getBool("pat_chat", true));
             adapter.notifyDataSetChanged();
+        } else if (row == rowPatList) {
+            YfeeLook.setBool("pat_list", !YfeeLook.getBool("pat_list", true));
+            adapter.notifyDataSetChanged();
+        } else if (row == rowPatOther) {
+            YfeeLook.setBool("pat_other", !YfeeLook.getBool("pat_other", false));
+            adapter.notifyDataSetChanged();
+        } else if (row == rowBlocks) {
+            YfeeLook.setBool("list_blocks", !YfeeLook.listBlocks());
+            adapter.notifyDataSetChanged();
+        } else if (row == rowPatBody) {
+            YfeeGhostSettingsActivity.askText(this, "Цвет буквы в узоре (HEX)", YfeeLook.getStr("pat_c1"), "#d8d8d8", value -> {
+                YfeeLook.setStr("pat_c1", value);
+                adapter.notifyDataSetChanged();
+            });
+        } else if (row == rowPatStreak) {
+            YfeeGhostSettingsActivity.askText(this, "Цвет росчерка в узоре (HEX)", YfeeLook.getStr("pat_c2"), "#e0192b", value -> {
+                YfeeLook.setStr("pat_c2", value);
+                adapter.notifyDataSetChanged();
+            });
+        } else if (row == rowPatImage) {
+            android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_GET_CONTENT);
+            i.setType("image/*");
+            startActivityForResult(android.content.Intent.createChooser(i, "Картинка для узора"), 4711);
         } else if (row == rowRadius) {
             String[] names = new String[RADII.length];
             for (int i = 0; i < RADII.length; i++) {
@@ -178,6 +207,41 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 adapter.notifyDataSetChanged();
             });
             showDialog(b.create());
+        }
+    }
+
+    @Override
+    public void onActivityResultFragment(int requestCode, int resultCode, android.content.Intent data) {
+        if (requestCode != 4711 || resultCode != android.app.Activity.RESULT_OK || data == null || data.getData() == null) {
+            return;
+        }
+        try {
+            android.content.Context c = getParentActivity();
+            android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            java.io.InputStream in = c.getContentResolver().openInputStream(data.getData());
+            android.graphics.BitmapFactory.decodeStream(in, null, o);
+            in.close();
+            int sample = 1;
+            while (o.outWidth / sample > 512 || o.outHeight / sample > 512) {
+                sample *= 2;
+            }
+            o = new android.graphics.BitmapFactory.Options();
+            o.inSampleSize = sample;
+            in = c.getContentResolver().openInputStream(data.getData());
+            android.graphics.Bitmap bmp = android.graphics.BitmapFactory.decodeStream(in, null, o);
+            in.close();
+            if (bmp == null) {
+                return;
+            }
+            java.io.FileOutputStream fo = new java.io.FileOutputStream(new java.io.File(c.getFilesDir(), "yfee_pattern_custom.png"));
+            bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, fo);
+            fo.close();
+            YfeeLook.setInt("pat_type", 12);
+            adapter.notifyDataSetChanged();
+            android.widget.Toast.makeText(c, "Узор из картинки включён", android.widget.Toast.LENGTH_SHORT).show();
+        } catch (Throwable t) {
+            org.telegram.messenger.FileLog.e(t);
         }
     }
 
@@ -223,10 +287,16 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 ((HeaderCell) holder.itemView).setText(position == 0 ? "Наборы" : position == rowColorsHeader ? "Цвета элементов" : position == rowPatHeader ? "Узоры" : "Прочее");
             } else if (type == T_CHECK) {
                 TextCheckCell c = (TextCheckCell) holder.itemView;
-                if (position == rowPatAnim) {
+                if (position == rowPatList) {
+                    c.setTextAndCheck("Узор под списком чатов", YfeeLook.getBool("pat_list", true), true);
+                } else if (position == rowPatOther) {
+                    c.setTextAndCheck("Узор на остальных экранах (профиль, настройки)", YfeeLook.getBool("pat_other", false), true);
+                } else if (position == rowBlocks) {
+                    c.setTextAndCheck("Чаты блоками (карточки)", YfeeLook.listBlocks(), true);
+                } else if (position == rowPatAnim) {
                     c.setTextAndCheck("Плывущий узор (анимация, чуть больше батареи)", YfeeLook.getBool("pat_anim", false), true);
                 } else if (position == rowPatChat) {
-                    c.setTextAndCheck("Узор и в переписке (поверх сообщений)", YfeeLook.getBool("pat_chat", false), true);
+                    c.setTextAndCheck("Узор на обоях переписки (под сообщениями)", YfeeLook.getBool("pat_chat", true), true);
                 } else if (position == rowSeconds) {
                     c.setTextAndCheck("Секунды во времени сообщений", YfeeLook.getBool("time_seconds", false), true);
                 } else {
@@ -244,6 +314,14 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndValue("Размер узора", org.telegram.ui.Components.YfeePattern.SCALES[YfeeLook.patternScale()], true);
                 } else if (position == rowPatAlpha) {
                     c.setTextAndValue("Яркость узора", YfeeLook.patternAlpha() + "%", true);
+                } else if (position == rowPatBody) {
+                    String v = YfeeLook.getStr("pat_c1");
+                    c.setTextAndValue("Цвет буквы в узоре-значке", v.isEmpty() ? "как в значке" : v, true);
+                } else if (position == rowPatStreak) {
+                    String v = YfeeLook.getStr("pat_c2");
+                    c.setTextAndValue("Цвет росчерка в узоре-значке", v.isEmpty() ? "как в значке" : v, true);
+                } else if (position == rowPatImage) {
+                    c.setTextAndValue("Свой узор: выбрать картинку", "из галереи", true);
                 } else if (position == rowPatColor) {
                     String pc = YfeeLook.patternColorHex();
                     c.setTextAndValue("Цвет узора", pc.isEmpty() ? "как акцент" : pc, true);
@@ -262,7 +340,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         @Override
         public int getItemViewType(int p) {
             if (p == 0 || p == rowColorsHeader || p == rowMiscHeader || p == rowPatHeader) return T_HEADER;
-            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPatAnim) return T_CHECK;
+            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
             if (p == rowInfo) return T_INFO;
             return T_VALUE;
         }

@@ -378,6 +378,7 @@ public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colora
                     AndroidUtilities.runOnUIThread(staticChangedListener);
                 }
             }
+            org.telegram.ui.Components.YfeePattern.drawWallpaper(canvas, getMeasuredWidth(), getMeasuredHeight()); // @yfeeeee
             if (themeAnimationValue != 1f) {
                 backgroundView.invalidate();
             }

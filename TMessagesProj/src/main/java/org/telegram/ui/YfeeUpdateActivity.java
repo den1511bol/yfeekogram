@@ -84,58 +84,21 @@ public class YfeeUpdateActivity extends BaseFragment {
     }
 
     private void check() {
-        Utilities.globalQueue.postRunnable(() -> {
-            String msg;
-            String url = null;
-            try {
-                HttpURLConnection c = (HttpURLConnection) new URL(API).openConnection();
-                c.setConnectTimeout(10000);
-                c.setReadTimeout(10000);
-                c.setRequestProperty("Accept", "application/vnd.github+json");
-                if (c.getResponseCode() != 200) {
-                    msg = "Не удалось проверить (код " + c.getResponseCode() + "). Релизов может ещё не быть.";
-                } else {
-                    InputStream in = c.getInputStream();
-                    ByteArrayOutputStream bo = new ByteArrayOutputStream();
-                    byte[] buf = new byte[8192];
-                    int n;
-                    while ((n = in.read(buf)) > 0) {
-                        bo.write(buf, 0, n);
-                    }
-                    JSONObject j = new JSONObject(bo.toString("UTF-8"));
-                    String tag = j.optString("tag_name", "");
-                    int latest = 0;
-                    try {
-                        latest = Integer.parseInt(tag.replaceAll("[^0-9]", ""));
-                    } catch (Throwable ignore) {
-                    }
-                    JSONArray assets = j.optJSONArray("assets");
-                    if (assets != null) {
-                        for (int i = 0; i < assets.length(); i++) {
-                            String u = assets.getJSONObject(i).optString("browser_download_url", "");
-                            if (u.endsWith(".apk")) {
-                                url = u;
-                                break;
-                            }
-                        }
-                    }
-                    if (latest > BuildConfig.YFEE_BUILD && url != null) {
-                        msg = "Доступна новая сборка " + latest + " (у вас " + BuildConfig.YFEE_BUILD + ")";
-                    } else {
-                        msg = "У вас последняя версия (сборка " + BuildConfig.YFEE_BUILD + ")";
-                        url = null;
-                    }
-                }
-            } catch (Throwable t) {
-                msg = "Нет связи с GitHub";
+        String link = org.telegram.messenger.YfeeLook.getStr("update_channel");
+        status.setText("Сборка " + BuildConfig.YFEE_BUILD + "\n\nОбновления выкладываются в Telegram-канале Yfeekogram. "
+                + (link.isEmpty() ? "Ссылка на канал ещё не задана." : "Открой канал и скачай свежий APK, установи поверх."));
+        button.setText(link.isEmpty() ? "Указать ссылку на канал" : "Открыть канал обновлений");
+        button.setVisibility(View.VISIBLE);
+        button.setOnClickListener(v -> {
+            String cur = org.telegram.messenger.YfeeLook.getStr("update_channel");
+            if (cur.isEmpty()) {
+                YfeeGhostSettingsActivity.askText(this, "Ссылка на канал (https://t.me/...)", "", "https://t.me/", value -> {
+                    org.telegram.messenger.YfeeLook.setStr("update_channel", value);
+                    check();
+                });
+            } else {
+                org.telegram.messenger.browser.Browser.openUrl(getParentActivity(), cur);
             }
-            final String m = msg;
-            final String u = url;
-            AndroidUtilities.runOnUIThread(() -> {
-                status.setText(m);
-                apkUrl = u;
-                button.setVisibility(u != null ? View.VISIBLE : View.GONE);
-            });
         });
     }
 

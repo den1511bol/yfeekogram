@@ -19,7 +19,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.YfeeLook;
 
 public class YfeePattern extends Drawable {
-    public static final String[] NAMES = {"Без узора", "Ромбы", "Точки", "Сетка", "Соты", "Кресты", "Волны", "Зигзаг", "Звёзды", "Чешуя", "Молнии", "Значок приложения"};
+    public static final String[] NAMES = {"Без узора", "Ромбы", "Точки", "Сетка", "Соты", "Кресты", "Волны", "Зигзаг", "Звёзды", "Чешуя", "Молнии", "Значок приложения", "Своя картинка"};
     public static final String[] SCALES = {"Мелкий", "Средний", "Крупный"};
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -29,15 +29,36 @@ public class YfeePattern extends Drawable {
     private int tile;
     private final android.graphics.Matrix matrix = new android.graphics.Matrix();
 
-    /** Включает узор на экране (если он FrameLayout). */
+    private int baseColor;
+    private static final YfeePattern WALL = new YfeePattern();
+
+    /** Узор на прочих экранах (по умолчанию выключен): поверх содержимого. */
     public static void decorate(android.view.View view, boolean chat) {
         try {
-            if (view instanceof android.widget.FrameLayout && YfeeLook.patternType() != 0 && (!chat || YfeeLook.getBool("pat_chat", false))) {
+            if (!chat && view instanceof android.widget.FrameLayout && YfeeLook.patternType() != 0 && YfeeLook.getBool("pat_other", false)) {
                 view.setWillNotDraw(false);
                 ((android.widget.FrameLayout) view).setForeground(new YfeePattern());
             }
         } catch (Throwable ignore) {
         }
+    }
+
+    /** Узор позади сообщений: рисуется на обоях переписки. */
+    public static void drawWallpaper(Canvas canvas, int w, int h) {
+        try {
+            if (YfeeLook.patternType() != 0 && YfeeLook.getBool("pat_chat", true)) {
+                WALL.setBounds(0, 0, w, h);
+                WALL.draw(canvas);
+            }
+        } catch (Throwable ignore) {
+        }
+    }
+
+    /** Фон списка чатов: однотонный цвет и узор под строками. */
+    public static Drawable asBackground(int base) {
+        YfeePattern d = new YfeePattern();
+        d.baseColor = base;
+        return d;
     }
 
     private void rebuild() {
@@ -51,7 +72,7 @@ public class YfeePattern extends Drawable {
         int size = Math.max(16, AndroidUtilities.dp(36 * scale));
         int color = YfeeLook.patternColor();
         float a = YfeeLook.patternAlpha() / 100f;
-        if (type == 11) {
+        if (type == 11 || type == 12) {
             size = Math.max(40, AndroidUtilities.dp(120 * scale));
         }
         Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
@@ -63,6 +84,21 @@ public class YfeePattern extends Drawable {
         p.setStrokeCap(Paint.Cap.ROUND);
         float s = size, h = s / 2f;
         Path path = new Path();
+        if (type == 12) {
+            try {
+                Bitmap img = android.graphics.BitmapFactory.decodeFile(new java.io.File(org.telegram.messenger.ApplicationLoader.applicationContext.getFilesDir(), "yfee_pattern_custom.png").getAbsolutePath());
+                if (img != null) {
+                    int m = size / 10;
+                    c.drawBitmap(img, null, new android.graphics.Rect(m, m, size - m, size - m), new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG));
+                }
+            } catch (Throwable ignore) {
+            }
+            tile = size;
+            shader = new BitmapShader(bmp, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
+            paint.setShader(shader);
+            paint.setAlpha((int) (a * 255));
+            return;
+        }
         if (type == 11) {
             try {
                 android.content.Context ctx = org.telegram.messenger.ApplicationLoader.applicationContext;
@@ -71,10 +107,8 @@ public class YfeePattern extends Drawable {
                 int ls = (int) (size * 0.34f);
                 Paint bp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
                 Paint rp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-                int ac = YfeeLook.parse(YfeeLook.getColor("accent"), 0xffe0192b) | 0xff000000;
-                // «белое» тело буквы — приглушённый красноватый, красный росчерк — акцент
-                bp.setColorFilter(new android.graphics.PorterDuffColorFilter(android.graphics.Color.rgb((int) (android.graphics.Color.red(ac) * 0.45f + 40), (int) (android.graphics.Color.green(ac) * 0.30f + 30), (int) (android.graphics.Color.blue(ac) * 0.30f + 32)), android.graphics.PorterDuff.Mode.SRC_IN));
-                rp.setColorFilter(new android.graphics.PorterDuffColorFilter(ac, android.graphics.PorterDuff.Mode.SRC_IN));
+                bp.setColorFilter(new android.graphics.PorterDuffColorFilter(YfeeLook.patternBodyColor(), android.graphics.PorterDuff.Mode.SRC_IN));
+                rp.setColorFilter(new android.graphics.PorterDuffColorFilter(YfeeLook.patternStreakColor(), android.graphics.PorterDuff.Mode.SRC_IN));
                 float[][] pos = {{0.25f, 0.25f, -12f}, {0.75f, 0.75f, 12f}};
                 for (float[] q : pos) {
                     c.save();
@@ -171,6 +205,9 @@ public class YfeePattern extends Drawable {
     public void draw(@NonNull Canvas canvas) {
         if (builtVersion != YfeeLook.patternVersion()) {
             rebuild();
+        }
+        if (baseColor != 0) {
+            canvas.drawColor(baseColor);
         }
         if (on) {
             boolean drift = YfeeLook.getBool("pat_anim", false);
