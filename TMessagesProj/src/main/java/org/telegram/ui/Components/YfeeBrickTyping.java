@@ -452,6 +452,10 @@ public class YfeeBrickTyping {
             if (inserted.length() > MAX_NEW || removed.length() > MAX_NEW || (inserted.isEmpty() && removed.isEmpty())) {
                 return;
             }
+            // замена текста подсказкой/автоисправлением и вставки: буквы уже стоят, кирпичи на них не ставим
+            if (!removed.isEmpty() && !inserted.isEmpty() || inserted.length() > 3) {
+                return;
+            }
             ensureOverlay(view);
             Theme theme = currentTheme();
             float speed = SPEEDS[Math.floorMod(getInt("speed", 1), 3)];
@@ -468,6 +472,16 @@ public class YfeeBrickTyping {
                 int load = activeBricks();
                 if (load > MAX_BRICKS) {
                     break;
+                }
+                boolean dup = false;
+                for (Letter ex : letters) {
+                    if (!ex.erase && ex.view == view && ex.offset == pfx + k) {
+                        dup = true;
+                        break;
+                    }
+                }
+                if (dup) {
+                    continue;
                 }
                 // при быстром наборе кирпичи крупнее (их меньше), а не пропуск анимации
                 float c = cell * (load < MAX_BRICKS * 0.25 ? 1f : load < MAX_BRICKS * 0.5 ? 1.5f : load < MAX_BRICKS * 0.8 ? 2.2f : 3.2f);

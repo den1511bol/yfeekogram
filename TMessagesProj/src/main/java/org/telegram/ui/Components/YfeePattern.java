@@ -25,6 +25,9 @@ public class YfeePattern extends Drawable {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private int builtVersion = -1;
     private boolean on;
+    private BitmapShader shader;
+    private int tile;
+    private final android.graphics.Matrix matrix = new android.graphics.Matrix();
 
     /** Включает узор на экране (если он FrameLayout). */
     public static void decorate(android.view.View view, boolean chat) {
@@ -125,7 +128,9 @@ public class YfeePattern extends Drawable {
                 break;
             }
         }
-        paint.setShader(new BitmapShader(bmp, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT));
+        tile = size;
+        shader = new BitmapShader(bmp, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
+        paint.setShader(shader);
         paint.setAlpha((int) (a * 255));
     }
 
@@ -135,7 +140,16 @@ public class YfeePattern extends Drawable {
             rebuild();
         }
         if (on) {
+            boolean drift = YfeeLook.getBool("pat_anim", false);
+            if (drift && shader != null) {
+                float t = (android.os.SystemClock.uptimeMillis() % 24000) / 24000f * tile;
+                matrix.setTranslate(t, t * 0.6f);
+                shader.setLocalMatrix(matrix);
+            }
             canvas.drawRect(getBounds(), paint);
+            if (drift) {
+                invalidateSelf();
+            }
         }
     }
 

@@ -88,6 +88,71 @@ public class YfeeBadges {
     }
 
     // ---- реестр ----
+    private static final String REMOTE = "https://raw.githubusercontent.com/den1511bol/yfeekogram/ccr-51f3a556-92ho6k/TMessagesProj/src/main/assets/yfee_badges.json";
+    private static volatile boolean syncStarted;
+
+    private static void parseInto(String json, HashMap<Long, Integer> map) throws Exception {
+        JSONArray arr = new JSONObject(json).getJSONArray("badges");
+        PublicKey key = KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(Base64.decode(PUBLIC_KEY, Base64.DEFAULT)));
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.getJSONObject(i);
+            long id = o.getLong("id");
+            int n = o.getInt("n");
+            try {
+                Signature sig = Signature.getInstance("SHA256withECDSA");
+                sig.initVerify(key);
+                sig.update(("yfee-badge:v1:" + id + ":" + n).getBytes("UTF-8"));
+                if (sig.verify(Base64.decode(o.getString("sig"), Base64.DEFAULT))) {
+                    map.put(id, n);
+                }
+            } catch (Throwable t) {
+                FileLog.e(t);
+            }
+        }
+    }
+
+    private static String readAll(InputStream in) throws Exception {
+        java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+        byte[] buf = new byte[8192];
+        int n;
+        while ((n = in.read(buf)) > 0) {
+            bo.write(buf, 0, n);
+        }
+        in.close();
+        return bo.toString("UTF-8");
+    }
+
+    /** Раз за запуск подтягивает свежий список значков (подписи всё равно проверяются). */
+    private static void sync(final Context c) {
+        if (syncStarted) {
+            return;
+        }
+        syncStarted = true;
+        Utilities.globalQueue.postRunnable(() -> {
+            try {
+                java.net.HttpURLConnection h = (java.net.HttpURLConnection) new java.net.URL(REMOTE).openConnection();
+                h.setConnectTimeout(8000);
+                h.setReadTimeout(8000);
+                if (h.getResponseCode() != 200) {
+                    return;
+                }
+                String json = readAll(h.getInputStream());
+                HashMap<Long, Integer> m = new HashMap<>();
+                parseInto(json, m);
+                java.io.FileOutputStream fo = new java.io.FileOutputStream(new java.io.File(c.getFilesDir(), "yfee_badges_remote.json"));
+                fo.write(json.getBytes("UTF-8"));
+                fo.close();
+                synchronized (YfeeBadges.class) {
+                    HashMap<Long, Integer> cur = registry == null ? new HashMap<>() : new HashMap<>(registry);
+                    cur.putAll(m);
+                    registry = cur;
+                }
+            } catch (Throwable t) {
+                FileLog.e(t);
+            }
+        });
+    }
+
     private static HashMap<Long, Integer> load() {
         HashMap<Long, Integer> map = registry;
         if (map != null) {
@@ -103,34 +168,16 @@ public class YfeeBadges {
                 if (c == null) {
                     return map;
                 }
-                InputStream in = c.getAssets().open("yfee_badges.json");
-                byte[] buf = new byte[in.available()];
-                int read = 0;
-                while (read < buf.length) {
-                    int n = in.read(buf, read, buf.length - read);
-                    if (n <= 0) {
-                        break;
-                    }
-                    read += n;
-                }
-                in.close();
-                JSONArray arr = new JSONObject(new String(buf, 0, read, "UTF-8")).getJSONArray("badges");
-                PublicKey key = KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(Base64.decode(PUBLIC_KEY, Base64.DEFAULT)));
-                for (int i = 0; i < arr.length(); i++) {
-                    JSONObject o = arr.getJSONObject(i);
-                    long id = o.getLong("id");
-                    int n = o.getInt("n");
+                parseInto(readAll(c.getAssets().open("yfee_badges.json")), map);
+                java.io.File cache = new java.io.File(c.getFilesDir(), "yfee_badges_remote.json");
+                if (cache.exists()) {
                     try {
-                        Signature sig = Signature.getInstance("SHA256withECDSA");
-                        sig.initVerify(key);
-                        sig.update(("yfee-badge:v1:" + id + ":" + n).getBytes("UTF-8"));
-                        if (sig.verify(Base64.decode(o.getString("sig"), Base64.DEFAULT))) {
-                            map.put(id, n);
-                        }
+                        parseInto(readAll(new java.io.FileInputStream(cache)), map);
                     } catch (Throwable t) {
                         FileLog.e(t);
                     }
                 }
+                sync(c);
             } catch (Throwable t) {
                 FileLog.e(t);
             }

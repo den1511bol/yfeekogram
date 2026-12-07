@@ -33,7 +33,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
     // строки: 0 заголовок «Наборы», 1 набор, 2 сброс цветов, 3 заголовок «Цвета», [ITEMS], затем заголовок «Прочее»,
     // секунды, полная дата правки, скругление, инфо
-    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowInfo, count;
+    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPatAnim, rowInfo, count;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -56,6 +56,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowPatAlpha = r++;
         rowPatColor = r++;
         rowPatChat = r++;
+        rowPatAnim = r++;
         rowInfo = r++;
         count = r;
     }
@@ -155,6 +156,9 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 YfeeLook.setPatternColor(value);
                 adapter.notifyDataSetChanged();
             });
+        } else if (row == rowPatAnim) {
+            YfeeLook.setBool("pat_anim", !YfeeLook.getBool("pat_anim", false));
+            adapter.notifyDataSetChanged();
         } else if (row == rowPatChat) {
             YfeeLook.setBool("pat_chat", !YfeeLook.getBool("pat_chat", false));
             adapter.notifyDataSetChanged();
@@ -219,7 +223,9 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 ((HeaderCell) holder.itemView).setText(position == 0 ? "Наборы" : position == rowColorsHeader ? "Цвета элементов" : position == rowPatHeader ? "Узоры" : "Прочее");
             } else if (type == T_CHECK) {
                 TextCheckCell c = (TextCheckCell) holder.itemView;
-                if (position == rowPatChat) {
+                if (position == rowPatAnim) {
+                    c.setTextAndCheck("Плывущий узор (анимация, чуть больше батареи)", YfeeLook.getBool("pat_anim", false), true);
+                } else if (position == rowPatChat) {
                     c.setTextAndCheck("Узор и в переписке (поверх сообщений)", YfeeLook.getBool("pat_chat", false), true);
                 } else if (position == rowSeconds) {
                     c.setTextAndCheck("Секунды во времени сообщений", YfeeLook.getBool("time_seconds", false), true);
@@ -256,7 +262,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         @Override
         public int getItemViewType(int p) {
             if (p == 0 || p == rowColorsHeader || p == rowMiscHeader || p == rowPatHeader) return T_HEADER;
-            if (p == rowSeconds || p == rowEditFull || p == rowPatChat) return T_CHECK;
+            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPatAnim) return T_CHECK;
             if (p == rowInfo) return T_INFO;
             return T_VALUE;
         }
