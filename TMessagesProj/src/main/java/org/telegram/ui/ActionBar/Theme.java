@@ -3797,9 +3797,9 @@ public class Theme {
         themeInfo = new ThemeInfo();
         themeInfo.name = "Yfeekogram";
         themeInfo.assetName = "yfeekogram.attheme";
-        themeInfo.previewBackgroundColor = 0xff0d0d0e;
-        themeInfo.previewInColor = 0xff1f1f20;
-        themeInfo.previewOutColor = 0xffd92b3a;
+        themeInfo.previewBackgroundColor = 0xff150507;
+        themeInfo.previewInColor = 0xff2d0b0e;
+        themeInfo.previewOutColor = 0xffa3141f;
         themeInfo.sortIndex = 0;
         themes.add(themeInfo);
         themesDict.put("Yfeekogram", themeInfo);
