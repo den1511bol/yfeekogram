@@ -11773,6 +11773,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
 
             CharSequence newString = org.telegram.messenger.YfeeBadges.decorate(UserObject.getUserName(user), user.id, nameTextView); // @yfeeeee: значок
+            final int yfeeBadgeNum = org.telegram.messenger.YfeeBadges.isEnabled() ? org.telegram.messenger.YfeeBadges.numberOf(user.id) : 0;
+            final boolean yfeeMine = user.id == getUserConfig().getClientUserId();
+            nameTextView.setOnClickListener(yfeeBadgeNum > 0 ? v -> org.telegram.ui.Components.YfeeBadgeSheet.show(ProfileActivity.this, yfeeBadgeNum, yfeeMine) : null);
             String newString2;
             boolean hiddenStatusButton = false;
             if (user.id == getUserConfig().getClientUserId()) {

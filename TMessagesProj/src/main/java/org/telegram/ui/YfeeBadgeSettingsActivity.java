@@ -29,7 +29,7 @@ import org.telegram.ui.Components.RecyclerListView;
 
 public class YfeeBadgeSettingsActivity extends BaseFragment {
     private static final int TYPE_HEADER = 0, TYPE_CHECK = 1, TYPE_VALUE = 2, TYPE_INFO = 3;
-    private static final int R_HEADER = 0, R_ENABLED = 1, R_ANIM = 2, R_NUMBER = 3, R_MY = 4, R_INFO = 5, R_COUNT = 6;
+    private static final int R_HEADER = 0, R_ENABLED = 1, R_ANIM = 2, R_NUMBER = 3, R_MY = 4, R_SHOW = 5, R_INFO = 6, R_COUNT = 7;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -80,6 +80,13 @@ public class YfeeBadgeSettingsActivity extends BaseFragment {
             YfeeBadges.setAnimate(!YfeeBadges.animate());
         } else if (row == R_NUMBER) {
             YfeeBadges.setShowNumber(!YfeeBadges.showNumber());
+        } else if (row == R_SHOW) {
+            int n = YfeeBadges.numberOf(myId());
+            if (n > 0) {
+                org.telegram.ui.Components.YfeeBadgeSheet.show(this, n, true);
+            } else {
+                Toast.makeText(ctx, "У вас пока нет значка", Toast.LENGTH_SHORT).show();
+            }
         } else if (row == R_MY) {
             try {
                 ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
@@ -142,6 +149,8 @@ public class YfeeBadgeSettingsActivity extends BaseFragment {
                 } else {
                     cell.setTextAndCheck("Показывать порядковый номер", YfeeBadges.showNumber(), true);
                 }
+            } else if (type == TYPE_VALUE && position == R_SHOW) {
+                ((TextSettingsCell) holder.itemView).setTextAndValue("Показать мой значок", "окно значка", true);
             } else if (type == TYPE_VALUE) {
                 int n = YfeeBadges.numberOf(myId());
                 ((TextSettingsCell) holder.itemView).setTextAndValue("Мой id (нажми, чтобы скопировать)", myId() + (n > 0 ? "  ·  мой значок #" + String.format("%03d", n) : ""), false);
@@ -154,7 +163,7 @@ public class YfeeBadgeSettingsActivity extends BaseFragment {
         public int getItemViewType(int position) {
             if (position == R_HEADER) return TYPE_HEADER;
             if (position == R_INFO) return TYPE_INFO;
-            if (position == R_MY) return TYPE_VALUE;
+            if (position == R_MY || position == R_SHOW) return TYPE_VALUE;
             return TYPE_CHECK;
         }
     }

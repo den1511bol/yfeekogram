@@ -219,6 +219,38 @@ public class YfeeBadges {
     }
 
     // ---- отрисовка: молния с мягким пульсирующим свечением и номер ----
+    /** Глянцевый «камень» с белой молнией: общий вид значка в списках, профиле и в окне значка. */
+    public static void drawGem(Canvas canvas, float left, float top, float size, float pulse) {
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        android.graphics.RectF r = new android.graphics.RectF(left, top, left + size, top + size);
+        float rad = size * 0.32f;
+        p.setShader(new RadialGradient(r.centerX(), r.centerY(), size * (0.85f + 0.1f * pulse), new int[]{(((int) (120 * pulse)) << 24) | 0xFF2030, 0x00FF2030}, null, Shader.TileMode.CLAMP));
+        canvas.drawCircle(r.centerX(), r.centerY(), size * (0.85f + 0.1f * pulse), p);
+        p.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom, 0xFFFF6B75, 0xFFA80E1B, Shader.TileMode.CLAMP));
+        canvas.drawRoundRect(r, rad, rad, p);
+        // глянец: светлая дуга сверху
+        p.setShader(new LinearGradient(r.left, r.top, r.left, r.top + size * 0.55f, 0x88FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+        android.graphics.RectF g = new android.graphics.RectF(r.left + size * 0.07f, r.top + size * 0.05f, r.right - size * 0.07f, r.top + size * 0.58f);
+        canvas.drawRoundRect(g, rad * 0.8f, rad * 0.8f, p);
+        // молния
+        Path bolt = new Path();
+        float bl = r.left + size * 0.2f, bt = r.top + size * 0.16f, bw = size * 0.6f, bh = size * 0.68f;
+        bolt.moveTo(bl + bw * 0.66f, bt);
+        bolt.lineTo(bl + bw * 0.06f, bt + bh * 0.56f);
+        bolt.lineTo(bl + bw * 0.46f, bt + bh * 0.56f);
+        bolt.lineTo(bl + bw * 0.30f, bt + bh);
+        bolt.lineTo(bl + bw * 0.96f, bt + bh * 0.38f);
+        bolt.lineTo(bl + bw * 0.56f, bt + bh * 0.38f);
+        bolt.close();
+        p.setShader(new LinearGradient(bl, bt, bl, bt + bh, 0xFFFFFFFF, 0xFFFFD0D4, Shader.TileMode.CLAMP));
+        canvas.drawPath(bolt, p);
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(Math.max(1f, size * 0.03f));
+        p.setColor(0x66FFFFFF);
+        canvas.drawRoundRect(r, rad, rad, p);
+    }
+
     private static class BadgeSpan extends ReplacementSpan {
         private final int number;
         private final WeakReference<View> view;
@@ -239,7 +271,7 @@ public class YfeeBadges {
         @Override
         public int getSize(Paint paint, CharSequence t, int start, int end, Paint.FontMetricsInt fm) {
             float h = paint.getTextSize() * 0.95f;
-            float w = boltW(h) + h * 0.15f;
+            float w = h + h * 0.15f;
             if (showNumber()) {
                 text.setTextSize(paint.getTextSize() * 0.7f);
                 text.setFakeBoldText(true);
@@ -251,7 +283,7 @@ public class YfeeBadges {
         @Override
         public void draw(Canvas canvas, CharSequence t, int start, int end, float x, int top, int y, int bottom, Paint paint) {
             float h = paint.getTextSize() * 0.95f;
-            float w = boltW(h);
+            float w = h;
             float baseTop = y - h * 0.86f;
             float left = x + h * 0.05f;
             boolean anim = animate();
@@ -261,17 +293,7 @@ public class YfeeBadges {
             float cx = left + w * 0.5f, cy = baseTop + h * 0.5f, r = h * (0.75f + 0.12f * pulse);
             glow.setShader(new RadialGradient(cx, cy, r, new int[]{(((int) (110 * pulse)) << 24) | 0xFF2030, 0x00FF2030}, null, Shader.TileMode.CLAMP));
             canvas.drawCircle(cx, cy, r, glow);
-            // молния
-            bolt.reset();
-            bolt.moveTo(left + w * 0.66f, baseTop);
-            bolt.lineTo(left + w * 0.08f, baseTop + h * 0.56f);
-            bolt.lineTo(left + w * 0.46f, baseTop + h * 0.56f);
-            bolt.lineTo(left + w * 0.30f, baseTop + h);
-            bolt.lineTo(left + w * 0.94f, baseTop + h * 0.38f);
-            bolt.lineTo(left + w * 0.54f, baseTop + h * 0.38f);
-            bolt.close();
-            fill.setShader(new LinearGradient(left, baseTop, left + w, baseTop + h, 0xFFFF4A55, 0xFFC4121F, Shader.TileMode.CLAMP));
-            canvas.drawPath(bolt, fill);
+            drawGem(canvas, left, baseTop, h, pulse);
             // номер
             if (showNumber()) {
                 text.setTextSize(paint.getTextSize() * 0.7f);
