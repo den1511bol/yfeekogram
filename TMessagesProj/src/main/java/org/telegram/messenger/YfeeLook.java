@@ -51,7 +51,7 @@ public class YfeeLook {
     /** Готовые наборы: порядок значений как в ITEMS (пусто = не менять). */
     public static final String[] PRESET_NAMES = {"Yfee красный", "Тёмный кармин", "Закат", "Неон-фиолет", "Изумруд", "Лёд"};
     private static final String[][] PRESETS = {
-            {"#e0192b", "#b8101f", "#1a0a0c", "#ffd9dc", "#120809", "#0b0405", "#f2dcdc", "#9a7a7e", "#8a1220", "#550b13", "#241315", "#ffffff", "#e6d6d8", "#ffd9dc", "#ff6b78", "#1a0d0f", "#f2dcdc", "#0c0607"},
+            {"#e0192b", "#b8101f", "#1a0a0c", "#ffd9dc", "#120809", "#0b0405", "#f2dcdc", "#9a7a7e", "#8a1c45", "#3d1250", "#241315", "#ffffff", "#e6d6d8", "#ffd9dc", "#ff6b78", "#1a0d0f", "#f2dcdc", "#0c0607"},
             {"#c2102a", "#8e0c1f", "#14070a", "#f5d4d8", "#0e0607", "#070303", "#ecd0d3", "#8c6e72", "#6e0e1c", "#440811", "#1c1012", "#ffffff", "#e0cacc", "#ffd9dc", "#ff5a6c", "#150a0c", "#ecd0d3", ""},
             {"#ff6a2b", "#d94f17", "#1c0d08", "#ffe3d2", "#150a06", "#0d0604", "#f6e1d6", "#a58472", "#a8431a", "#682910", "#2a1710", "#ffffff", "#ecd9cd", "#ffe3d2", "#ffa070", "#1c0f0a", "#f6e1d6", ""},
             {"#a020f0", "#7d14c0", "#10081a", "#ecd0ff", "#0c0612", "#07030c", "#e8d6f6", "#8a76a0", "#60109a", "#3b095f", "#1a1026", "#ffffff", "#e0cdf0", "#ecd0ff", "#c88aff", "#120a1c", "#e8d6f6", ""},
@@ -207,6 +207,14 @@ public class YfeeLook {
                 e.putString("c_" + ITEMS[i].id, PRESETS[0][i]);
             }
             e.putBoolean("init", true).apply();
+        }
+        // @yfeeeee: мягкая палитра своих сообщений (винный → сливовый градиент); меняем только если цвета не трогали
+        if (!s.contains("pal2")) {
+            SharedPreferences.Editor e = s.edit();
+            if ("#8a1220".equalsIgnoreCase(s.getString("c_out", "")) && "#550b13".equalsIgnoreCase(s.getString("c_out2", ""))) {
+                e.putString("c_out", "#8a1c45").putString("c_out2", "#3d1250");
+            }
+            e.putBoolean("pal2", true).apply();
         }
     }
 
