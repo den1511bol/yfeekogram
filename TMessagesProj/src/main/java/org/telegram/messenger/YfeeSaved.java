@@ -130,6 +130,20 @@ public class YfeeSaved {
         return account + ":" + uid + ":" + mid;
     }
 
+    private static final java.util.Set<String> KEEP_SELF = java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
+
+    /** Галочка «Сохранить у себя» стояла: сообщение остаётся в переписке и после своего удаления. */
+    public static void keepOnDelete(int account, long uid, List<Integer> mids) {
+        if (mids == null) {
+            return;
+        }
+        for (Integer mid : mids) {
+            String k = key(account, uid, mid);
+            DONT_KEEP.remove(k);
+            KEEP_SELF.add(k);
+        }
+    }
+
     public static void dontKeep(int account, long uid, List<Integer> mids) {
         if (mids == null) {
             return;
@@ -172,7 +186,7 @@ public class YfeeSaved {
             return false;
         }
         String k = key(account, uid, mid);
-        return !DONT_KEEP.contains(k) && !SELF_DELETED.contains(k);
+        return !DONT_KEEP.contains(k) && (!SELF_DELETED.contains(k) || KEEP_SELF.contains(k));
     }
 
     public static void markGhost(int account, long uid, List<Integer> mids) {

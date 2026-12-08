@@ -8126,6 +8126,8 @@ public class AlertsCreator {
                 if (!ids.isEmpty()) {
                     if (!saveLocal[0]) {
                         org.telegram.messenger.YfeeSaved.dontKeep(currentAccount, thisDialogId, ids);
+                    } else {
+                        org.telegram.messenger.YfeeSaved.keepOnDelete(currentAccount, thisDialogId, ids);
                     }
                     MessagesController.getInstance(currentAccount).deleteMessages(ids, random_ids, encryptedChat, thisDialogId, topicId, deleteForAll[0], mode);
                 }
@@ -8150,6 +8152,8 @@ public class AlertsCreator {
                     }
                     if (!saveLocal[0]) {
                         org.telegram.messenger.YfeeSaved.dontKeep(currentAccount, (a == 1 && mergeDialogId != 0) ? mergeDialogId : thisDialogId, ids);
+                    } else {
+                        org.telegram.messenger.YfeeSaved.keepOnDelete(currentAccount, (a == 1 && mergeDialogId != 0) ? mergeDialogId : thisDialogId, ids);
                     }
                     MessagesController.getInstance(currentAccount).deleteMessages(ids, random_ids, encryptedChat, (a == 1 && mergeDialogId != 0) ? mergeDialogId : thisDialogId, topicId, deleteForAll[0], mode);
                     selectedMessages[a].clear();
