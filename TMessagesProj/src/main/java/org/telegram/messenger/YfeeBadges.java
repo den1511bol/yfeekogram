@@ -242,7 +242,23 @@ public class YfeeBadges {
                 os.close();
                 int code = c.getResponseCode();
                 ok = code == 204;
-                msg = ok ? "Значок выдаётся, появится через 1–2 минуты" : code == 401 || code == 403 || code == 404 ? "GitHub отклонил токен (нужны права Actions: write)" : "Ошибка GitHub " + code;
+                String detail = "";
+                if (!ok) {
+                    try {
+                        java.io.InputStream es = c.getErrorStream();
+                        if (es != null) {
+                            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                            byte[] buf = new byte[512];
+                            int n;
+                            while ((n = es.read(buf)) > 0 && bo.size() < 2048) {
+                                bo.write(buf, 0, n);
+                            }
+                            detail = new org.json.JSONObject(bo.toString("UTF-8")).optString("message", "");
+                        }
+                    } catch (Throwable ignore) {
+                    }
+                }
+                msg = ok ? "Значок выдаётся, появится через 1–2 минуты" : "GitHub " + code + (detail.isEmpty() ? "" : ": " + detail);
                 c.disconnect();
             } catch (Throwable t) {
                 msg = "Нет связи с GitHub";
