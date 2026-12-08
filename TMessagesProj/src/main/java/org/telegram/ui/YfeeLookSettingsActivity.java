@@ -33,7 +33,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
     // строки: 0 заголовок «Наборы», 1 набор, 2 сброс цветов, 3 заголовок «Цвета», [ITEMS], затем заголовок «Прочее»,
     // секунды, полная дата правки, скругление, инфо
-    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowMusic, rowMusicAccess, rowShare, rowFriends, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
+    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowMusic, rowMusicAccess, rowShare, rowFriends, rowBadgeIssue, rowBadgeToken, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -67,6 +67,12 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowMusicAccess = r++;
         rowShare = r++;
         rowFriends = -1;
+        rowBadgeIssue = -1;
+        rowBadgeToken = -1;
+        if (org.telegram.messenger.YfeeBadges.isOwnerSelf()) {
+            rowBadgeIssue = r++;
+            rowBadgeToken = r++;
+        }
         rowPatList = r++;
         rowPatOther = r++;
         rowBlocks = r++;
@@ -186,6 +192,26 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         } else if (row == rowMusic) {
             org.telegram.messenger.YfeeNowPlaying.setEnabled(!org.telegram.messenger.YfeeNowPlaying.isEnabled());
             adapter.notifyDataSetChanged();
+        } else if (row == rowBadgeIssue) {
+            YfeeGhostSettingsActivity.askText(this, "Выдать значок: Telegram ID", "", "ID человека (число)", v -> {
+                long id;
+                try {
+                    id = Long.parseLong(v.trim());
+                } catch (Throwable t) {
+                    android.widget.Toast.makeText(getParentActivity(), "ID должен быть числом", android.widget.Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                org.telegram.messenger.YfeeBadges.issue(id, (ok, m) -> {
+                    if (getParentActivity() != null) {
+                        android.widget.Toast.makeText(getParentActivity(), m, android.widget.Toast.LENGTH_LONG).show();
+                    }
+                });
+            });
+        } else if (row == rowBadgeToken) {
+            YfeeGhostSettingsActivity.askText(this, "Токен GitHub для выдачи значков", "", "Токен (права Actions: write)", v -> {
+                org.telegram.messenger.YfeeBadges.setGhToken(v);
+                adapter.notifyDataSetChanged();
+            });
         } else if (row == rowShare) {
             org.telegram.messenger.YfeeNowPlayingNet.setShare(!org.telegram.messenger.YfeeNowPlayingNet.share());
             adapter.notifyDataSetChanged();
@@ -384,6 +410,10 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndValue("Сбросить все цвета", "", true);
                 } else if (position == rowFriends) {
                     c.setTextAndValue("Друзья, которые видят трек", org.telegram.messenger.YfeeNowPlayingNet.friends().size() + " чел. (по ID)", true);
+                } else if (position == rowBadgeIssue) {
+                    c.setTextAndValue("Выдать значок по ID (только вы)", "", true);
+                } else if (position == rowBadgeToken) {
+                    c.setTextAndValue("Токен GitHub для выдачи значков", org.telegram.messenger.YfeeBadges.ghToken().isEmpty() ? "не задан" : "задан", true);
                 } else if (position == rowMusicAccess) {
                     c.setTextAndValue("Доступ для «сейчас играет»", org.telegram.messenger.YfeeNowPlaying.hasAccess() ? "выдан" : "не выдан, нажми", true);
                 } else if (position == rowWallPreset) {

@@ -8802,6 +8802,11 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     private boolean shownAiButton;
     private void showAiButton(boolean show_) {
+        // @yfeeeee: встроенный ИИ-редактор Telegram виден при любом тексте, а не только от 3 строк
+        if (!show_ && org.telegram.messenger.YfeeLook.getBool("ai_always", true) && messageEditText != null && messageEditText.getText() != null
+                && !TextUtils.isEmpty(messageEditText.getText().toString().trim())) {
+            show_ = true;
+        }
         final boolean show = (show_ || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()); // [DICTATION] the styles island replaces it
 
         if (shownAiButton == show) return;

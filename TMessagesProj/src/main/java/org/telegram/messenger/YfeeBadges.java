@@ -191,6 +191,72 @@ public class YfeeBadges {
     public static final long OWNER_ID = 993958415L;
     public static final long CHANNEL_ID = 5793121730L;
     /** Особый номер: значок разработчика / официального источника. */
+    /** Выдача значков самим разработчиком: токен GitHub хранится только на его телефоне. */
+    public static boolean isOwnerSelf() {
+        try {
+            return UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId() == OWNER_ID;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    public static String ghToken() {
+        SharedPreferences s = p();
+        return s == null ? "" : s.getString("gh_token", "");
+    }
+
+    public static void setGhToken(String v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putString("gh_token", v == null ? "" : v.trim()).apply();
+        }
+    }
+
+    public interface IssueCallback {
+        void done(boolean ok, String message);
+    }
+
+    /** Запускает workflow issue-badge: он подписывает и выдаёт значок. Значок появится у человека через пару минут. */
+    public static void issue(final long userId, final IssueCallback cb) {
+        final String token = ghToken();
+        if (!isOwnerSelf() || token.isEmpty()) {
+            if (cb != null) {
+                cb.done(false, "Нужен токен GitHub (только на аккаунте разработчика)");
+            }
+            return;
+        }
+        new Thread(() -> {
+            boolean ok = false;
+            String msg;
+            try {
+                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL("https://api.github.com/repos/den1511bol/yfeekogram/actions/workflows/issue-badge.yml/dispatches").openConnection();
+                c.setConnectTimeout(10000);
+                c.setReadTimeout(10000);
+                c.setRequestMethod("POST");
+                c.setDoOutput(true);
+                c.setRequestProperty("Authorization", "Bearer " + token);
+                c.setRequestProperty("Accept", "application/vnd.github+json");
+                String body = "{\"ref\":\"ccr-51f3a556-92ho6k\",\"inputs\":{\"user_id\":\"" + userId + "\"}}";
+                java.io.OutputStream os = c.getOutputStream();
+                os.write(body.getBytes("UTF-8"));
+                os.close();
+                int code = c.getResponseCode();
+                ok = code == 204;
+                msg = ok ? "Значок выдаётся, появится через 1–2 минуты" : code == 401 || code == 403 || code == 404 ? "GitHub отклонил токен (нужны права Actions: write)" : "Ошибка GitHub " + code;
+                c.disconnect();
+            } catch (Throwable t) {
+                msg = "Нет связи с GitHub";
+            }
+            final boolean fo = ok;
+            final String fm = msg;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (cb != null) {
+                    cb.done(fo, fm);
+                }
+            });
+        }).start();
+    }
+
     public static final int DEV = -1;
 
     public static boolean isDev(int n) {
