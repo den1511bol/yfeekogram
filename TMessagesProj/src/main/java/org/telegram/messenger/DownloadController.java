@@ -267,9 +267,11 @@ public class DownloadController extends BaseController implements NotificationCe
         highPreset = new Preset(preferences.getString("preset2", defaultHigh), defaultHigh);
         boolean newConfig;
         if ((newConfig = preferences.contains("newConfig")) || !getUserConfig().isClientActivated()) {
-            mobilePreset = new Preset(preferences.getString("mobilePreset", defaultMedium), defaultMedium);
-            wifiPreset = new Preset(preferences.getString("wifiPreset", defaultHigh), defaultHigh);
-            roamingPreset = new Preset(preferences.getString("roamingPreset", defaultLow), defaultLow);
+            // @yfeeeee: автозагрузка медиа по умолчанию выключена (мобильная сеть, Wi-Fi, роуминг)
+            final String defaultOff = "0_0_0_0_1048576_10485760_1048576_524288_0_0_0_0_100_0";
+            mobilePreset = new Preset(preferences.getString("mobilePreset", defaultOff), defaultOff);
+            wifiPreset = new Preset(preferences.getString("wifiPreset", defaultOff), defaultOff);
+            roamingPreset = new Preset(preferences.getString("roamingPreset", defaultOff), defaultOff);
             currentMobilePreset = preferences.getInt("currentMobilePreset", 3);
             currentWifiPreset = preferences.getInt("currentWifiPreset", 3);
             currentRoamingPreset = preferences.getInt("currentRoamingPreset", 3);
