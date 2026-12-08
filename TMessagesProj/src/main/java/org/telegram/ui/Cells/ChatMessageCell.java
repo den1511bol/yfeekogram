@@ -14641,7 +14641,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (isSideMenued && (currentMessageObject.type == MessageObject.TYPE_ROUND_VIDEO || documentAttachType == DOCUMENT_ATTACH_TYPE_STICKER)) {
                 return backgroundWidth - dp(57);
             }
-            return maxWidth - backgroundWidth - dp(57);
+            // yfee: узкая плашка ответа рядом с медиа сжимала имя и прятала текст — держим минимум
+            return Math.max(dp(130), maxWidth - backgroundWidth - dp(57));
         }
         if (currentMessagesGroup != null && !currentMessagesGroup.isDocuments) {
             int dWidth;
