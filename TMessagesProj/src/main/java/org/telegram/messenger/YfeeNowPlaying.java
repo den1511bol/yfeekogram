@@ -172,8 +172,70 @@ public class YfeeNowPlaying {
         recompute();
     }
 
+    private static volatile String npTitle = "", npArtist = "";
+    private static volatile android.graphics.Bitmap npCover;
+
+    public static String lastTitle() {
+        return npTitle;
+    }
+
+    public static String lastArtist() {
+        return npArtist;
+    }
+
+    public static boolean lastPlaying() {
+        return text != null;
+    }
+
+    public static String title() {
+        return isEnabled() && text != null ? npTitle : null;
+    }
+
+    public static String artist() {
+        return isEnabled() && text != null ? npArtist : null;
+    }
+
+    public static android.graphics.Bitmap cover() {
+        return isEnabled() && text != null ? npCover : null;
+    }
+
+    private static android.graphics.Bitmap smallArt(MediaMetadata md) {
+        try {
+            String[] keys = {MediaMetadata.METADATA_KEY_ALBUM_ART, MediaMetadata.METADATA_KEY_ART, MediaMetadata.METADATA_KEY_DISPLAY_ICON};
+            for (String k : keys) {
+                android.graphics.Bitmap b = md.getBitmap(k);
+                if (b != null) {
+                    int side = Math.min(b.getWidth(), b.getHeight());
+                    if (side <= 0) {
+                        continue;
+                    }
+                    android.graphics.Bitmap sq = android.graphics.Bitmap.createBitmap(b, (b.getWidth() - side) / 2, (b.getHeight() - side) / 2, side, side);
+                    return android.graphics.Bitmap.createScaledBitmap(sq, 160, 160, true);
+                }
+            }
+        } catch (Throwable ignore) {
+        }
+        return null;
+    }
+
+    private static void workerHandlerRemove() {
+        handler().removeCallbacks(HEARTBEAT);
+    }
+
+    private static final Runnable HEARTBEAT = new Runnable() {
+        @Override
+        public void run() {
+            if (text != null) {
+                YfeeNowPlayingNet.publish(npTitle, npArtist, true);
+                handler().postDelayed(this, 3 * 60 * 1000L);
+            }
+        }
+    };
+
     private static synchronized void recompute() {
         String found = null;
+        String fTitle = "", fArtist = "";
+        android.graphics.Bitmap fArt = null;
         for (MediaController c : controllers) {
             try {
                 PlaybackState st = c.getPlaybackState();
@@ -190,13 +252,24 @@ public class YfeeNowPlaying {
                     continue;
                 }
                 found = TextUtils.isEmpty(artist) ? title : artist + " — " + title;
+                fTitle = title;
+                fArtist = artist == null ? "" : artist;
+                fArt = smallArt(md);
                 break;
             } catch (Throwable ignore) {
             }
         }
         if (!TextUtils.equals(found, text)) {
             text = found;
+            npTitle = fTitle;
+            npArtist = fArtist;
+            npCover = fArt;
             notifyChanged();
+            workerHandlerRemove();
+            YfeeNowPlayingNet.publish(fTitle, fArtist, found != null);
+            if (found != null) {
+                handler().postDelayed(HEARTBEAT, 3 * 60 * 1000L);
+            }
         }
     }
 }

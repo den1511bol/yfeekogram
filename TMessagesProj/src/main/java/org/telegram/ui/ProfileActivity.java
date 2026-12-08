@@ -670,6 +670,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int infoEndRowEmpty;
     private int phoneRow;
     private int yfeeIdRow = -1; // @yfeeeee
+    private int yfeeMusicRow = -1;
+    private String yfeeFriendTitle, yfeeFriendArtist;
     private int noteRow;
     private int locationRow;
     private int userInfoRow;
@@ -9876,15 +9878,48 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         try {
             if (userId == getUserConfig().getClientUserId()) {
                 updateProfileData(false);
+                if ((yfeeMusicRow >= 0) != yfeeMusicShown()) {
+                    updateListAnimated(false);
+                } else if (yfeeMusicRow >= 0 && listAdapter != null) {
+                    listAdapter.notifyItemChanged(yfeeMusicRow);
+                }
             }
         } catch (Throwable ignore) {
         }
     };
 
+    // @yfeeeee: карточка «сейчас играет» у себя и у друзей Yfeekogram
+    private boolean yfeeMusicShown() {
+        if (userId == 0) {
+            return false;
+        }
+        if (userId == getUserConfig().getClientUserId()) {
+            return org.telegram.messenger.YfeeNowPlaying.title() != null;
+        }
+        return yfeeFriendTitle != null;
+    }
+
+    private void yfeeLoadFriendMusic() {
+        if (userId == 0 || userId == getUserConfig().getClientUserId() || !org.telegram.messenger.YfeeNowPlayingNet.share()) {
+            return;
+        }
+        org.telegram.messenger.YfeeNowPlayingNet.fetch(userId, (t, a) -> {
+            boolean was = yfeeFriendTitle != null;
+            yfeeFriendTitle = t;
+            yfeeFriendArtist = a;
+            if (was != (t != null) || (t != null && yfeeMusicRow >= 0)) {
+                if (listAdapter != null && fragmentView != null) {
+                    updateListAnimated(false);
+                }
+            }
+        });
+    }
+
     @Override
     public void onResume() {
         super.onResume();
         org.telegram.messenger.YfeeNowPlaying.addListener(yfeeMusicUpdate); // @yfeeeee
+        yfeeLoadFriendMusic();
         if (sharedMediaLayout != null) {
             sharedMediaLayout.onResume();
         }
@@ -10991,6 +11026,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         infoEndRowEmpty = -1;
         phoneRow = -1;
         yfeeIdRow = -1;
+        yfeeMusicRow = -1;
         noteRow = -1;
         userInfoRow = -1;
         locationRow = -1;
@@ -11211,6 +11247,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (isBot && user != null && user.bot_has_main_app) {
                     botAppRow = rowCount++;
+                }
+                if (yfeeMusicShown()) {
+                    yfeeMusicRow = rowCount++;
                 }
                 yfeeIdRow = rowCount++;
                 infoEndRow = rowCount - 1;
@@ -13412,7 +13451,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 VIEW_TYPE_TEXT_DETAIL_MULTILINE_2 = 30,
                 VIEW_TYPE_EMPTY2 = 31,
                 VIEW_TYPE_TEXT2 = 32,
-                VIEW_TYPE_LINKED_COMMUNITY = 33
+                VIEW_TYPE_LINKED_COMMUNITY = 33,
+                VIEW_TYPE_YFEE_MUSIC = 40
                         ;
 
         private Context mContext;
@@ -13497,6 +13537,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 case VIEW_TYPE_NOTIFICATIONS_CHECK_SIMPLE: {
                     view = new TextCheckCell(mContext, 18, false, resourcesProvider);
+                    break;
+                }
+                case VIEW_TYPE_YFEE_MUSIC: {
+                    view = new org.telegram.ui.Components.YfeeNowPlayingCard(mContext);
                     break;
                 }
                 case VIEW_TYPE_SHADOW: {
@@ -14271,6 +14315,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         checkCell.setTextAndValueAndCheck(LocaleController.getString(R.string.Notifications), val, enabled, botAppRow >= 0);
                     }
                     break;
+                case VIEW_TYPE_YFEE_MUSIC: {
+                    org.telegram.ui.Components.YfeeNowPlayingCard card = (org.telegram.ui.Components.YfeeNowPlayingCard) holder.itemView;
+                    if (userId == getUserConfig().getClientUserId()) {
+                        card.set(org.telegram.messenger.YfeeNowPlaying.title(), org.telegram.messenger.YfeeNowPlaying.artist(), org.telegram.messenger.YfeeNowPlaying.cover(), true);
+                    } else {
+                        card.set(yfeeFriendTitle, yfeeFriendArtist, null, true);
+                    }
+                    break;
+                }
                 case VIEW_TYPE_SHADOW:
                     View sectionCell = holder.itemView;
                     sectionCell.setTag(position);
@@ -14650,6 +14703,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 return VIEW_TYPE_HEADER;
             } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow || position == yfeeIdRow) {
                 return VIEW_TYPE_TEXT_DETAIL;
+            } else if (position == yfeeMusicRow) {
+                return VIEW_TYPE_YFEE_MUSIC;
             } else if (position == usernameRow || position == setUsernameRow) {
                 return VIEW_TYPE_TEXT_DETAIL_MULTILINE;
             } else if (position == noteRow) {
@@ -16018,6 +16073,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             put(++pointer, infoEndRowEmpty, sparseIntArray);
             put(++pointer, phoneRow, sparseIntArray);
             put(++pointer, yfeeIdRow, sparseIntArray);
+            put(++pointer, yfeeMusicRow, sparseIntArray);
             put(++pointer, noteRow, sparseIntArray);
             put(++pointer, locationRow, sparseIntArray);
             put(++pointer, userInfoRow, sparseIntArray);

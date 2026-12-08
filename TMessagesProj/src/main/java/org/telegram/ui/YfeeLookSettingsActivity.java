@@ -33,7 +33,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
     // строки: 0 заголовок «Наборы», 1 набор, 2 сброс цветов, 3 заголовок «Цвета», [ITEMS], затем заголовок «Прочее»,
     // секунды, полная дата правки, скругление, инфо
-    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowMusic, rowMusicAccess, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
+    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowMusic, rowMusicAccess, rowShare, rowFriends, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -65,6 +65,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowProtect = r++;
         rowMusic = r++;
         rowMusicAccess = r++;
+        rowShare = r++;
+        rowFriends = r++;
         rowPatList = r++;
         rowPatOther = r++;
         rowBlocks = r++;
@@ -184,6 +186,21 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         } else if (row == rowMusic) {
             org.telegram.messenger.YfeeNowPlaying.setEnabled(!org.telegram.messenger.YfeeNowPlaying.isEnabled());
             adapter.notifyDataSetChanged();
+        } else if (row == rowShare) {
+            org.telegram.messenger.YfeeNowPlayingNet.setShare(!org.telegram.messenger.YfeeNowPlayingNet.share());
+            adapter.notifyDataSetChanged();
+        } else if (row == rowFriends) {
+            StringBuilder cur = new StringBuilder();
+            for (Long f : org.telegram.messenger.YfeeNowPlayingNet.friends()) {
+                if (cur.length() > 0) {
+                    cur.append(", ");
+                }
+                cur.append(f);
+            }
+            YfeeGhostSettingsActivity.askText(this, "ID друзей, которые видят ваш трек", cur.toString(), "ID через запятую", v -> {
+                org.telegram.messenger.YfeeNowPlayingNet.setFriends(v);
+                adapter.notifyDataSetChanged();
+            });
         } else if (row == rowMusicAccess) {
             try {
                 getParentActivity().startActivity(org.telegram.messenger.YfeeNowPlaying.accessIntent());
@@ -340,6 +357,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndCheck("Скрывать номер телефона", YfeeLook.getBool("hide_phone", true), true);
                 } else if (position == rowMusic) {
                     c.setTextAndCheck("Показывать играющую музыку в своём профиле", org.telegram.messenger.YfeeNowPlaying.isEnabled(), true);
+                } else if (position == rowShare) {
+                    c.setTextAndCheck("Делиться треком с друзьями Yfeekogram", org.telegram.messenger.YfeeNowPlayingNet.share(), true);
                 } else if (position == rowProtect) {
                     c.setTextAndCheck("Игнорировать запрет копирования и пересылки", org.telegram.messenger.YfeeMedia.ignoreProtect(), true);
                 } else if (position == rowOnce) {
@@ -363,6 +382,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndValue("Применить готовый набор", "", true);
                 } else if (position == rowReset) {
                     c.setTextAndValue("Сбросить все цвета", "", true);
+                } else if (position == rowFriends) {
+                    c.setTextAndValue("Друзья, которые видят трек", org.telegram.messenger.YfeeNowPlayingNet.friends().size() + " чел. (по ID)", true);
                 } else if (position == rowMusicAccess) {
                     c.setTextAndValue("Доступ для «сейчас играет»", org.telegram.messenger.YfeeNowPlaying.hasAccess() ? "выдан" : "не выдан, нажми", true);
                 } else if (position == rowWallPreset) {
@@ -399,7 +420,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         @Override
         public int getItemViewType(int p) {
             if (p == 0 || p == rowColorsHeader || p == rowMiscHeader || p == rowPatHeader) return T_HEADER;
-            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPhone || p == rowOnce || p == rowProtect || p == rowMusic || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
+            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPhone || p == rowOnce || p == rowProtect || p == rowMusic || p == rowShare || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
             if (p == rowInfo) return T_INFO;
             return T_VALUE;
         }
