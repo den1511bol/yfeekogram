@@ -10,31 +10,32 @@ public class YfeeFun {
     private static final HashMap<String, String> MAP = new HashMap<>();
 
     static {
-        MAP.put("Typing", "пинает хуи");
-        MAP.put("IsTyping", "пинает хуи");
-        MAP.put("IsTypingGroup", "%1$s пинает хуи");
-        MAP.put("SendingPhoto", "смотрит порнуху");
-        MAP.put("IsSendingPhoto", "%1$s смотрит порнуху");
-        MAP.put("SendingVideoStatus", "дрочит");
-        MAP.put("IsSendingVideo", "%1$s дрочит");
-        MAP.put("RecordingVideoStatus", "красуется на камеру");
-        MAP.put("IsRecordingVideo", "%1$s красуется на камеру");
-        MAP.put("RecordingRound", "корчит рожи в кружок");
-        MAP.put("IsRecordingRound", "%1$s корчит рожи в кружок");
-        MAP.put("RecordingAudio", "хрипит в микрофон");
-        MAP.put("IsRecordingAudio", "%1$s хрипит в микрофон");
-        MAP.put("SendingAudio", "орёт на весь дом");
-        MAP.put("IsSendingAudio", "%1$s орёт на весь дом");
-        MAP.put("SendingFile", "тащит гору хлама");
-        MAP.put("IsSendingFile", "%1$s тащит гору хлама");
-        MAP.put("SendingGame", "рубится вместо дел");
-        MAP.put("IsSendingGame", "%1$s рубится вместо дел");
-        MAP.put("SelectingContact", "ищет, кого послать");
-        MAP.put("IsSelectingContact", "%1$s ищет, кого послать");
-        MAP.put("SelectingLocation", "ищет, где спрятаться");
-        MAP.put("IsSelectingLocation", "%1$s ищет, где спрятаться");
-        MAP.put("ChoosingSticker", "выбирает, чем выпендриться");
-        MAP.put("IsChoosingSticker", "%1$s выбирает, чем выпендриться");
+        MAP.put("Typing", "яростно пинает хуи");
+        MAP.put("IsTyping", "%1$s яростно пинает хуи");
+        MAP.put("SendingPhoto", "смотрит жёсткую порнуху");
+        MAP.put("IsSendingPhoto", "%1$s смотрит жёсткую порнуху");
+        MAP.put("SendingVideoStatus", "дрочит как не в себя");
+        MAP.put("IsSendingVideo", "%1$s дрочит как не в себя");
+        MAP.put("RecordingVideoStatus", "снимает порево на камеру");
+        MAP.put("IsRecordingVideo", "%1$s снимает порево на камеру");
+        MAP.put("RecordingRound", "корчит ебало в кружок");
+        MAP.put("IsRecordingRound", "%1$s корчит ебало в кружок");
+        MAP.put("RecordingAudio", "стонет в микрофон как шлюха");
+        MAP.put("IsRecordingAudio", "%1$s стонет в микрофон как шлюха");
+        MAP.put("SendingAudio", "орёт как резаный");
+        MAP.put("IsSendingAudio", "%1$s орёт как резаный");
+        MAP.put("SendingFile", "тащит свою хуйню");
+        MAP.put("IsSendingFile", "%1$s тащит свою хуйню");
+        MAP.put("SendingGame", "дрочит в игрушки вместо жизни");
+        MAP.put("IsSendingGame", "%1$s дрочит в игрушки вместо жизни");
+        MAP.put("SelectingContact", "ищет, кого нахуй послать");
+        MAP.put("IsSelectingContact", "%1$s ищет, кого нахуй послать");
+        MAP.put("SelectingLocation", "ищет, где проебаться");
+        MAP.put("IsSelectingLocation", "%1$s ищет, где проебаться");
+        MAP.put("ChoosingSticker", "выбирает стикер, чтоб выебнуться");
+        MAP.put("IsChoosingSticker", "%1$s выбирает стикер, чтоб выебнуться");
+        MAP.put("IsTyping", "яростно пинает хуи");
+        MAP.put("IsTypingGroup", "%1$s яростно пинает хуи");
     }
 
     public static boolean isEnabled() {
