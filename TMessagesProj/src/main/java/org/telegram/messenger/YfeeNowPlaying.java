@@ -232,10 +232,59 @@ public class YfeeNowPlaying {
         }
     };
 
+    private static boolean internalStarted;
+
+    /** Свой плеер Telegram (музыка из чатов) тоже считается: подписываемся на его события. */
+    public static void startInternal() {
+        if (internalStarted) {
+            return;
+        }
+        internalStarted = true;
+        AndroidUtilities.runOnUIThread(() -> {
+            try {
+                NotificationCenter.NotificationCenterDelegate d = (id, account, args) -> handler().post(YfeeNowPlaying::recompute);
+                NotificationCenter.getGlobalInstance().addObserver(d, NotificationCenter.messagePlayingDidStart);
+                NotificationCenter.getGlobalInstance().addObserver(d, NotificationCenter.messagePlayingPlayStateChanged);
+                NotificationCenter.getGlobalInstance().addObserver(d, NotificationCenter.messagePlayingDidReset);
+                internalDelegate = d;
+                handler().post(YfeeNowPlaying::recompute);
+            } catch (Throwable t) {
+                FileLog.e(t);
+            }
+        });
+    }
+
+    private static NotificationCenter.NotificationCenterDelegate internalDelegate;
+
     private static synchronized void recompute() {
         String found = null;
         String fTitle = "", fArtist = "";
         android.graphics.Bitmap fArt = null;
+        try {
+            MessageObject mo = MediaController.getInstance().getPlayingMessageObject();
+            if (mo != null && !MediaController.getInstance().isMessagePaused() && mo.isMusic()) {
+                String t = mo.getMusicTitle(false), a = mo.getMusicAuthor(false);
+                if (!TextUtils.isEmpty(t)) {
+                    found = TextUtils.isEmpty(a) ? t : a + " — " + t;
+                    fTitle = t;
+                    fArtist = a == null ? "" : a;
+                }
+            }
+        } catch (Throwable ignore) {
+        }
+        if (found != null) {
+            if (!TextUtils.equals(found, text)) {
+                text = found;
+                npTitle = fTitle;
+                npArtist = fArtist;
+                npCover = null;
+                notifyChanged();
+                workerHandlerRemove();
+                YfeeNowPlayingNet.publish(fTitle, fArtist, true);
+                handler().postDelayed(HEARTBEAT, 3 * 60 * 1000L);
+            }
+            return;
+        }
         for (MediaController c : controllers) {
             try {
                 PlaybackState st = c.getPlaybackState();
