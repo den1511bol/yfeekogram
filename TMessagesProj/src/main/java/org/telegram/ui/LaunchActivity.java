@@ -7231,11 +7231,25 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     View feedbackView;
 
+    private static boolean yfeeThemeSettled;
+
     @Override
     protected void onResume() {
         super.onResume();
         WidgetMedia.onAppPaused(false);
         isResumed = true;
+        // @yfeeeee: один раз после запуска пересобираем таблицу цветов, чтобы тема не «ломалась» в части экранов
+        if (!yfeeThemeSettled) {
+            yfeeThemeSettled = true;
+            AndroidUtilities.runOnUIThread(() -> {
+                try {
+                    Theme.refreshThemeColors();
+                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, false);
+                } catch (Throwable t) {
+                    FileLog.e(t);
+                }
+            }, 700);
+        }
         PipCoordinator.getInstance().onActivityResume(this);
         if (onResumeStaticCallback != null) {
             onResumeStaticCallback.run();
