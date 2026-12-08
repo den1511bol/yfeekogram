@@ -31,7 +31,7 @@ public class YfeeKeyboardSettingsActivity extends BaseFragment {
     private static final int TYPE_HEADER = 0, TYPE_CHECK = 1, TYPE_VALUE = 2, TYPE_INFO = 3;
 
     private static final int R_HEADER = 0, R_STATUS = 1, R_ENABLE = 2, R_PICK = 3, R_INFO = 4, R_HEADER2 = 5,
-            R_THEME = 6, R_HEIGHT = 7, R_LANG = 8, R_NUMROW = 9, R_VIBRATE = 10, R_AUTOCAPS = 11, R_RESET = 12, R_COUNT = 13;
+            R_THEME = 6, R_HEIGHT = 7, R_LANG = 8, R_NUMROW = 9, R_VIBRATE = 10, R_AUTOCAPS = 11, R_SUGGEST = 12, R_RESET = 13, R_COUNT = 14;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -143,6 +143,10 @@ public class YfeeKeyboardSettingsActivity extends BaseFragment {
                 YfeeKeyboardService.setBool("vibrate", !YfeeKeyboardService.getBool("vibrate", true));
                 adapter.notifyDataSetChanged();
                 break;
+            case R_SUGGEST:
+                YfeeKeyboardService.setBool("suggest", !YfeeKeyboardService.getBool("suggest", true));
+                adapter.notifyDataSetChanged();
+                break;
             case R_AUTOCAPS:
                 YfeeKeyboardService.setBool("autocaps", !YfeeKeyboardService.getBool("autocaps", true));
                 adapter.notifyDataSetChanged();
@@ -204,6 +208,8 @@ public class YfeeKeyboardSettingsActivity extends BaseFragment {
                 TextCheckCell cell = (TextCheckCell) holder.itemView;
                 if (position == R_NUMROW) {
                     cell.setTextAndCheck("Ряд цифр сверху", YfeeKeyboardService.getBool("numrow", false), true);
+                } else if (position == R_SUGGEST) {
+                    cell.setTextAndCheck("Подсказки слов над клавишами", YfeeKeyboardService.getBool("suggest", true), true);
                 } else if (position == R_VIBRATE) {
                     cell.setTextAndCheck("Вибрация при нажатии", YfeeKeyboardService.getBool("vibrate", true), true);
                 } else {
@@ -243,7 +249,7 @@ public class YfeeKeyboardSettingsActivity extends BaseFragment {
         public int getItemViewType(int position) {
             if (position == R_HEADER || position == R_HEADER2) return TYPE_HEADER;
             if (position == R_INFO) return TYPE_INFO;
-            if (position == R_NUMROW || position == R_VIBRATE || position == R_AUTOCAPS) return TYPE_CHECK;
+            if (position == R_NUMROW || position == R_VIBRATE || position == R_AUTOCAPS || position == R_SUGGEST) return TYPE_CHECK;
             return TYPE_VALUE;
         }
     }
