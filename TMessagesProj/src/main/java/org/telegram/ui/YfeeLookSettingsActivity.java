@@ -66,7 +66,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowMusic = r++;
         rowMusicAccess = r++;
         rowShare = r++;
-        rowFriends = r++;
+        rowFriends = -1;
         rowPatList = r++;
         rowPatOther = r++;
         rowBlocks = r++;
@@ -358,7 +358,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 } else if (position == rowMusic) {
                     c.setTextAndCheck("Показывать играющую музыку в своём профиле", org.telegram.messenger.YfeeNowPlaying.isEnabled(), true);
                 } else if (position == rowShare) {
-                    c.setTextAndCheck("Делиться треком с друзьями Yfeekogram", org.telegram.messenger.YfeeNowPlayingNet.share(), true);
+                    c.setTextAndCheck("Показывать мой трек всем пользователям Yfeekogram", org.telegram.messenger.YfeeNowPlayingNet.share(), true);
                 } else if (position == rowProtect) {
                     c.setTextAndCheck("Игнорировать запрет копирования и пересылки", org.telegram.messenger.YfeeMedia.ignoreProtect(), true);
                 } else if (position == rowOnce) {

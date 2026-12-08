@@ -1,6 +1,6 @@
 // Сервер «сейчас играет» Yfeekogram. Разработчик: @yfeeeee
 // Без зависимостей. Подписи: ECDSA P-256 (SHA-256), ключ клиента закрепляется за Telegram ID при первой отправке.
-// Трек видят только те, кого владелец добавил в allow. Треки живут в памяти и протухают за 10 минут.
+// Трек видят все пользователи Yfeekogram (запрашивать может только тот, чей ключ зарегистрирован). Треки живут в памяти и протухают за 10 минут.
 const http = require('http');
 const crypto = require('crypto');
 const fs = require('fs');
@@ -83,7 +83,6 @@ http.createServer(async (req, res) => {
       if (!vk || !verify(vk, `get:v1:${viewer}:${uid}:${ts}`, sig)) return send(res, 403, { error: 'sig' });
       const t = tracks.get(uid);
       if (!t || Date.now() - t.ts > FRESH_MS || !t.playing) return send(res, 200, { playing: 0 });
-      if (viewer !== uid && !t.allow.has(viewer)) return send(res, 200, { playing: 0 });
       return send(res, 200, { playing: 1, title: t.title, artist: t.artist, ts: t.ts });
     }
 
