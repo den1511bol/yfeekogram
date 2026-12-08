@@ -55,6 +55,23 @@ public class YfeeMedia {
         }
     }
 
+    /** @yfeeeee: игнорировать запрет копирования и пересылки (защита контента) в чужих чатах. */
+    public static boolean ignoreProtect() {
+        try {
+            SharedPreferences s = p();
+            return s == null || s.getBoolean("ignore_protect", true);
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
+    public static void setIgnoreProtect(boolean v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putBoolean("ignore_protect", v).apply();
+        }
+    }
+
     /** Входящее одноразовое медиа в обычном (не секретном) чате. */
     public static boolean isFreeOnce(MessageObject m) {
         try {

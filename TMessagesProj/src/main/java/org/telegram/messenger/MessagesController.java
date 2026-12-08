@@ -4573,7 +4573,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean isChatNoForwards(TLRPC.Chat chat) {
-        if (chat == null) {
+        if (chat == null || YfeeMedia.ignoreProtect()) {
             return false;
         }
         if (chat.migrated_to != null) {
