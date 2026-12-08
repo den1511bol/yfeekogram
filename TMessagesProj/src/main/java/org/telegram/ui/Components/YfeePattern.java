@@ -19,7 +19,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.YfeeLook;
 
 public class YfeePattern extends Drawable {
-    public static final String[] NAMES = {"Без узора", "Ромбы", "Точки", "Сетка", "Соты", "Кресты", "Волны", "Зигзаг", "Звёзды", "Чешуя", "Молнии", "Значок приложения", "Своя картинка"};
+    public static final String[] NAMES = {"Без узора", "Ромбы", "Точки", "Сетка", "Соты", "Кресты", "Волны", "Зигзаг", "Звёзды", "Чешуя", "Молнии", "Значок приложения", "Своя картинка", "Полутон (точки в углах)"};
     public static final String[] SCALES = {"Мелкий", "Средний", "Крупный"};
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -66,6 +66,11 @@ public class YfeePattern extends Drawable {
         int type = YfeeLook.patternType();
         on = type != 0;
         if (!on) {
+            return;
+        }
+        if (type == 13) {
+            shader = null;
+            halfBmp = null;
             return;
         }
         float scale = new float[]{0.8f, 1.2f, 1.8f}[YfeeLook.patternScale()];
@@ -201,6 +206,58 @@ public class YfeePattern extends Drawable {
         paint.setAlpha((int) (a * 255));
     }
 
+    private Bitmap halfBmp;
+    private int halfW, halfH, halfVer = -1;
+    private final Paint halfPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
+
+    /** @yfeeeee: красный полутон, точки растут к левому верхнему и правому нижнему углам. */
+    private void drawHalftone(Canvas canvas) {
+        android.graphics.Rect b = getBounds();
+        int w = b.width() / 2, h = b.height() / 2;
+        if (w < 8 || h < 8) {
+            return;
+        }
+        if (halfBmp == null || halfW != w || halfH != h || halfVer != YfeeLook.patternVersion()) {
+            halfVer = YfeeLook.patternVersion();
+            halfW = w;
+            halfH = h;
+            try {
+                halfBmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            } catch (Throwable e) {
+                halfBmp = null;
+                return;
+            }
+            Canvas c = new Canvas(halfBmp);
+            Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+            p.setColor(YfeeLook.patternStreakColor());
+            float k = new float[]{0.8f, 1.2f, 1.8f}[YfeeLook.patternScale()];
+            float g = Math.max(4f, AndroidUtilities.dp(8 * k) / 2f);
+            float diag = (float) Math.hypot(w, h);
+            float reach = diag * 0.62f;
+            int row = 0;
+            for (float y = 0; y < h + g; y += g * 0.866f, row++) {
+                float off = (row % 2 == 0) ? 0 : g / 2f;
+                for (float x = -g + off; x < w + g; x += g) {
+                    float wave = (float) Math.sin(y / h * 6.0) * diag * 0.04f;
+                    float d1 = (float) Math.hypot(x, y) + wave;
+                    float d2 = (float) Math.hypot(w - x, h - y) - wave;
+                    float t = Math.max(1f - d1 / reach, 1f - d2 / reach);
+                    if (t <= 0.04f) {
+                        continue;
+                    }
+                    float rad = g * 0.5f * (float) Math.pow(Math.min(1f, t), 0.9f);
+                    if (rad > 0.5f) {
+                        c.drawCircle(x, y, rad, p);
+                    }
+                }
+            }
+        }
+        if (halfBmp != null) {
+            halfPaint.setAlpha(Math.min(255, (int) (YfeeLook.patternAlpha() / 100f * 255 * 3.5f)));
+            canvas.drawBitmap(halfBmp, null, b, halfPaint);
+        }
+    }
+
     @Override
     public void draw(@NonNull Canvas canvas) {
         if (builtVersion != YfeeLook.patternVersion()) {
@@ -208,6 +265,10 @@ public class YfeePattern extends Drawable {
         }
         if (baseColor != 0) {
             canvas.drawColor(baseColor);
+        }
+        if (on && YfeeLook.patternType() == 13) {
+            drawHalftone(canvas);
+            return;
         }
         if (on) {
             boolean drift = YfeeLook.getBool("pat_anim", false);
