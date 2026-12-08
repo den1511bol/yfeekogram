@@ -25,8 +25,8 @@ import java.util.Arrays;
 public class UserConfig extends BaseController {
 
     public static int selectedAccount;
-    public final static int MAX_ACCOUNT_DEFAULT_COUNT = 10; // @yfeeeee: до 10 аккаунтов без Premium
-    public final static int MAX_ACCOUNT_COUNT = 10;
+    public final static int MAX_ACCOUNT_DEFAULT_COUNT = 20; // @yfeeeee: до 20 аккаунтов без Premium
+    public final static int MAX_ACCOUNT_COUNT = 20;
 
     private final Object sync = new Object();
     private volatile boolean configLoaded;
