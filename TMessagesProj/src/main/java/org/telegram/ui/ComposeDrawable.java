@@ -80,7 +80,7 @@ public class ComposeDrawable extends Drawable {
                         getBounds().top + ty + icon.getIntrinsicHeight()
                 );
             }
-            final float scale = lerp(0.5f, 1.0f, iconVisible);
+            final float scale = lerp(0.5f, iconSameSize ? 1.0f : 0.8f, iconVisible);
             canvas.save();
             canvas.scale(scale, scale, icon.getBounds().centerX(), icon.getBounds().centerY());
             icon.draw(canvas);

@@ -4370,7 +4370,7 @@ public class ChatActivity extends BaseFragment implements
             context.getResources().getDrawable(R.drawable.ic_ab_other).mutate(),
             context.getResources().getDrawable(R.drawable.mini_attach).mutate()
         );
-        otherIcon.setIconTranslate(-dp(6), dp(6.66f));
+        otherIcon.setIconTranslate(-dp(11), dp(10f)); // yfee: значок скрепки не налезает на точки меню
 
         if (chatMode == MODE_SAVED && isSavedMessagesSidebar()) {
             createTopicsPanelItem(menu);
