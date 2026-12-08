@@ -2979,27 +2979,32 @@ public class LocaleController {
                 if (isOnline != null) {
                     isOnline[0] = true;
                 }
+                YfeeSeen.record(user.id, ConnectionsManager.getInstance(currentAccount).getCurrentTime());
                 return getString("Online", R.string.Online);
             }
         }
         if (user == null || user.status == null || user.status.expires == 0 || UserObject.isDeleted(user) || user instanceof TLRPC.TL_userEmpty) {
-            return getString("ALongTimeAgo", R.string.ALongTimeAgo);
+            return YfeeSeen.decorate(currentAccount, user, getString("ALongTimeAgo", R.string.ALongTimeAgo));
         } else {
             int currentTime = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
             if (user.status.expires > currentTime) {
                 if (isOnline != null) {
                     isOnline[0] = true;
                 }
+                YfeeSeen.record(user.id, currentTime);
                 return getString("Online", R.string.Online);
             } else {
+                if (user.status.expires > 0) {
+                    YfeeSeen.record(user.id, user.status.expires);
+                }
                 if (user.status.expires == -1) {
                     return getString("Invisible", R.string.Invisible);
                 } else if (user.status.expires == -100 || user.status.expires == -1000) {
-                    return getString("Lately", R.string.Lately);
+                    return YfeeSeen.decorate(currentAccount, user, getString("Lately", R.string.Lately));
                 } else if (user.status.expires == -101 || user.status.expires == -1001) {
-                    return getString("WithinAWeek", R.string.WithinAWeek);
+                    return YfeeSeen.decorate(currentAccount, user, getString("WithinAWeek", R.string.WithinAWeek));
                 } else if (user.status.expires == -102 || user.status.expires == -1002) {
-                    return getString("WithinAMonth", R.string.WithinAMonth);
+                    return YfeeSeen.decorate(currentAccount, user, getString("WithinAMonth", R.string.WithinAMonth));
                 } else {
                     return formatDateOnline(user.status.expires, madeShorter);
                 }

@@ -87,7 +87,65 @@ public class YfeeKeyboardService extends InputMethodService {
     @Override
     public View onCreateInputView() {
         view = new KbView(this);
-        return view;
+        sug = new SugView(this);
+        android.widget.LinearLayout root = new android.widget.LinearLayout(this);
+        root.setOrientation(android.widget.LinearLayout.VERTICAL);
+        root.addView(sug, new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, (int) (40 * getResources().getDisplayMetrics().density)));
+        root.addView(view, new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+        return root;
+    }
+
+    private SugView sug;
+    private boolean sugAllowed = true;
+
+    /** Слово слева от курсора (буквы и апостроф). */
+    String wordBeforeCursor() {
+        try {
+            InputConnection ic = getCurrentInputConnection();
+            if (ic == null) {
+                return "";
+            }
+            CharSequence t = ic.getTextBeforeCursor(32, 0);
+            if (t == null) {
+                return "";
+            }
+            int i = t.length();
+            while (i > 0 && (Character.isLetter(t.charAt(i - 1)) || t.charAt(i - 1) == '\'' || t.charAt(i - 1) == '-')) {
+                i--;
+            }
+            return t.subSequence(i, t.length()).toString();
+        } catch (Throwable e) {
+            return "";
+        }
+    }
+
+    void updateSuggestions() {
+        if (sug == null) {
+            return;
+        }
+        if (!sugAllowed || !getBool("suggest", true)) {
+            sug.setWords(new ArrayList<>(), "");
+            return;
+        }
+        String w = wordBeforeCursor();
+        boolean ru = view == null || view.isRu();
+        sug.setWords(w.isEmpty() ? new ArrayList<>() : YfeeWords.suggest(w, ru), w);
+    }
+
+    void pickSuggestion(String word, String prefix) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null || word == null) {
+            return;
+        }
+        ic.beginBatchEdit();
+        ic.deleteSurroundingText(prefix.length(), 0);
+        ic.commitText(word + " ", 1);
+        ic.endBatchEdit();
+        YfeeWords.learn(word);
+        updateSuggestions();
+        if (view != null) {
+            view.autoShift();
+        }
     }
 
     @Override
@@ -97,8 +155,13 @@ public class YfeeKeyboardService extends InputMethodService {
             return;
         }
         int cls = info == null ? 0 : info.inputType & InputType.TYPE_MASK_CLASS;
+        int var = info == null ? 0 : info.inputType & InputType.TYPE_MASK_VARIATION;
+        sugAllowed = cls == InputType.TYPE_CLASS_TEXT && var != InputType.TYPE_TEXT_VARIATION_PASSWORD
+                && var != InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD && var != InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
+                && var != InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS && var != InputType.TYPE_TEXT_VARIATION_URI;
         view.reload(cls == InputType.TYPE_CLASS_NUMBER || cls == InputType.TYPE_CLASS_PHONE || cls == InputType.TYPE_CLASS_DATETIME);
         view.autoShift();
+        updateSuggestions();
     }
 
     @Override
@@ -107,6 +170,7 @@ public class YfeeKeyboardService extends InputMethodService {
         if (view != null) {
             view.autoShift();
         }
+        updateSuggestions();
     }
 
     // ---------------------------------------------------------------------------------
@@ -120,6 +184,64 @@ public class YfeeKeyboardService extends InputMethodService {
             this.label = label;
             this.code = code;
             this.weight = weight;
+        }
+    }
+
+    /** Строка подсказок над клавишами. */
+    private static class SugView extends View {
+        private final YfeeKeyboardService ime;
+        private final Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG), text = new Paint(Paint.ANTI_ALIAS_FLAG), sep = new Paint();
+        private ArrayList<String> words = new ArrayList<>();
+        private String prefix = "";
+
+        SugView(YfeeKeyboardService ime) {
+            super(ime);
+            this.ime = ime;
+            text.setTextAlign(Paint.Align.CENTER);
+        }
+
+        void setWords(ArrayList<String> w, String pre) {
+            words = w;
+            prefix = pre;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            int[] c = COLORS[Math.floorMod(getInt("theme", 0), COLORS.length)];
+            canvas.drawColor(c[3]);
+            text.setTextSize(getHeight() * 0.42f);
+            text.setColor(c[4]);
+            sep.setColor(c[2]);
+            int n = 3;
+            float cw = getWidth() / (float) n;
+            for (int i = 0; i < words.size() && i < n; i++) {
+                float cx = cw * i + cw / 2;
+                String t = words.get(i);
+                float max = cw - 16;
+                while (text.measureText(t) > max && t.length() > 2) {
+                    t = t.substring(0, t.length() - 1);
+                }
+                canvas.drawText(t, cx, getHeight() / 2f + text.getTextSize() * 0.35f, text);
+                if (i > 0) {
+                    canvas.drawRect(cw * i - 1, getHeight() * 0.2f, cw * i, getHeight() * 0.8f, sep);
+                }
+            }
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent e) {
+            if (e.getActionMasked() == MotionEvent.ACTION_UP && !words.isEmpty()) {
+                int i = (int) (e.getX() / (getWidth() / 3f));
+                if (i >= 0 && i < words.size()) {
+                    try {
+                        ime.pickSuggestion(words.get(i), prefix);
+                    } catch (Throwable t) {
+                        FileLog.e(t);
+                    }
+                }
+            }
+            return true;
         }
     }
 
@@ -140,6 +262,7 @@ public class YfeeKeyboardService extends InputMethodService {
             public void run() {
                 if (pressed != null && pressed.code == DEL) {
                     ime.sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
+                    ime.updateSuggestions();
                     handler.postDelayed(this, 45);
                 }
             }
@@ -173,6 +296,10 @@ public class YfeeKeyboardService extends InputMethodService {
             });
             text.setTextAlign(Paint.Align.CENTER);
             reload(false);
+        }
+
+        boolean isRu() {
+            return lang == 0 && !syms;
         }
 
         void reload(boolean numeric) {
@@ -317,6 +444,7 @@ public class YfeeKeyboardService extends InputMethodService {
                         }
                         if (pressed.code == DEL) {
                             ime.sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
+                            ime.updateSuggestions();
                             handler.postDelayed(repeat, 380);
                         }
                     }
@@ -342,6 +470,7 @@ public class YfeeKeyboardService extends InputMethodService {
                         } catch (Throwable t) {
                             FileLog.e(t);
                         }
+                        ime.updateSuggestions();
                     }
                     return true;
                 }
@@ -390,6 +519,7 @@ public class YfeeKeyboardService extends InputMethodService {
                     break;
                 case SPACE:
                     if (ic != null) {
+                        YfeeWords.learn(ime.wordBeforeCursor());
                         ic.commitText(" ", 1);
                     }
                     break;
@@ -412,6 +542,9 @@ public class YfeeKeyboardService extends InputMethodService {
                         String s = k.label;
                         if ((shift || caps) && !syms) {
                             s = s.toUpperCase();
+                        }
+                        if (!Character.isLetter(s.charAt(0))) {
+                            YfeeWords.learn(ime.wordBeforeCursor());
                         }
                         ic.commitText(s, 1);
                         if (shift && !caps) {

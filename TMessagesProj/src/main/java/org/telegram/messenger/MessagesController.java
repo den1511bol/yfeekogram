@@ -18115,6 +18115,9 @@ public class MessagesController extends BaseController implements NotificationCe
                         } else if (update.status instanceof TLRPC.TL_userStatusLastMonth) {
                             update.status.expires = -102;
                         }
+                        if (update.status != null && update.status.expires > 0) {
+                            YfeeSeen.record(update.user_id, Math.min(update.status.expires, getConnectionsManager().getCurrentTime())); // @yfeeeee
+                        }
                         if (currentUser != null) {
                             currentUser.id = update.user_id;
                             currentUser.status = update.status;
