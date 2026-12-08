@@ -145,12 +145,32 @@ public class YfeeKeyboardService extends InputMethodService {
             }
         };
 
+        private float lift;
+        private int bottomInset;
+
         KbView(YfeeKeyboardService ime) {
             super(ime);
             this.ime = ime;
             float d = getResources().getDisplayMetrics().density;
             gap = 5 * d;
             pad = 4 * d;
+            lift = 6 * d;
+            // @yfeeeee: клавиатура не должна уходить под кнопки навигации
+            try {
+                int id = getResources().getIdentifier("navigation_bar_height", "dimen", "android");
+                if (android.os.Build.VERSION.SDK_INT >= 35 && id > 0) {
+                    bottomInset = getResources().getDimensionPixelSize(id);
+                }
+            } catch (Throwable ignore) {
+            }
+            setOnApplyWindowInsetsListener((v, insets) -> {
+                int b = insets.getSystemWindowInsetBottom();
+                if (b != bottomInset && (b > 0 || android.os.Build.VERSION.SDK_INT < 35)) {
+                    bottomInset = b;
+                    requestLayout();
+                }
+                return insets;
+            });
             text.setTextAlign(Paint.Align.CENTER);
             reload(false);
         }
@@ -215,7 +235,7 @@ public class YfeeKeyboardService extends InputMethodService {
         @Override
         protected void onMeasure(int wSpec, int hSpec) {
             int w = MeasureSpec.getSize(wSpec);
-            int h = (int) (rows.size() * (keyH + gap) + pad * 2);
+            int h = (int) (rows.size() * (keyH + gap) + pad * 2 + lift + bottomInset);
             setMeasuredDimension(w, h);
         }
 
