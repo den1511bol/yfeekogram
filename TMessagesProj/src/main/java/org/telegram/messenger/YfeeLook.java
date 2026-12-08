@@ -111,7 +111,7 @@ public class YfeeLook {
         setColor("wall", "#0c0607");
         setStr("pat_c1", "#f2f2f2");
         setStr("pat_c2", "#e0192b");
-        setInt("pat_type", 11);
+        setInt("pat_type", 13);
         setInt("pat_alpha", 16);
         setBool("pat_chat", true);
         setBool("pat_list", true);
@@ -282,7 +282,7 @@ public class YfeeLook {
     }
 
     public static int patternType() {
-        return getInt("pat_type", 11);
+        return getInt("pat_type", 13);
     }
 
     public static int patternScale() {
