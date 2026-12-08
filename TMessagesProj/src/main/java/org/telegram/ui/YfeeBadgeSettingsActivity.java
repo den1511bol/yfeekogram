@@ -82,7 +82,7 @@ public class YfeeBadgeSettingsActivity extends BaseFragment {
             YfeeBadges.setShowNumber(!YfeeBadges.showNumber());
         } else if (row == R_SHOW) {
             int n = YfeeBadges.numberOf(myId());
-            if (n > 0) {
+            if (n != 0) {
                 org.telegram.ui.Components.YfeeBadgeSheet.show(this, n, true);
             } else {
                 Toast.makeText(ctx, "У вас пока нет значка", Toast.LENGTH_SHORT).show();
@@ -153,7 +153,7 @@ public class YfeeBadgeSettingsActivity extends BaseFragment {
                 ((TextSettingsCell) holder.itemView).setTextAndValue("Показать мой значок", "окно значка", true);
             } else if (type == TYPE_VALUE) {
                 int n = YfeeBadges.numberOf(myId());
-                ((TextSettingsCell) holder.itemView).setTextAndValue("Мой id (нажми, чтобы скопировать)", myId() + (n > 0 ? "  ·  мой значок #" + String.format("%03d", n) : ""), false);
+                ((TextSettingsCell) holder.itemView).setTextAndValue("Мой id (нажми, чтобы скопировать)", myId() + (n != 0 ? "  ·  мой значок " + YfeeBadges.label(n) : ""), false);
             } else {
                 ((TextInfoPrivacyCell) holder.itemView).setText("Значок выдаёт только разработчик @yfeeeee: каждая запись подписана его ключом, подделать номер нельзя. Чтобы получить значок, отправь ему свой id.");
             }

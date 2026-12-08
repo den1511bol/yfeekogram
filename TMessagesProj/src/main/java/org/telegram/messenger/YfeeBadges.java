@@ -188,7 +188,28 @@ public class YfeeBadges {
     }
 
     /** Номер значка пользователя или 0, если значка нет (или подпись не сошлась). */
+    public static final long OWNER_ID = 993958415L;
+    public static final long CHANNEL_ID = 5793121730L;
+    /** Особый номер: значок разработчика / официального источника. */
+    public static final int DEV = -1;
+
+    public static boolean isDev(int n) {
+        return n < 0;
+    }
+
+    public static String label(int n) {
+        return n < 0 ? "DEV" : String.format(Locale.US, "#%03d", n);
+    }
+
+    /** Значок официального канала Yfeekogram (id без -100). */
+    public static int numberOfChat(long chatId) {
+        return Math.abs(chatId) == CHANNEL_ID ? DEV : 0;
+    }
+
     public static int numberOf(long userId) {
+        if (userId == OWNER_ID) {
+            return DEV;
+        }
         Integer n = load().get(userId);
         return n == null ? 0 : n;
     }
@@ -199,14 +220,38 @@ public class YfeeBadges {
             if (name == null || userId <= 0 || !isEnabled()) {
                 return name;
             }
-            int n = numberOf(userId);
-            if (n <= 0) {
+            return decorateN(name, numberOf(userId), animateView);
+        } catch (Throwable t) {
+            FileLog.e(t);
+            return name;
+        }
+    }
+
+    public static CharSequence decorateChat(CharSequence name, long chatId) {
+        return decorateChat(name, chatId, null);
+    }
+
+    public static CharSequence decorateChat(CharSequence name, long chatId, View animateView) {
+        try {
+            if (name == null || !isEnabled()) {
+                return name;
+            }
+            return decorateN(name, numberOfChat(chatId), animateView);
+        } catch (Throwable t) {
+            FileLog.e(t);
+            return name;
+        }
+    }
+
+    private static CharSequence decorateN(CharSequence name, int n, View animateView) {
+        try {
+            if (n == 0) {
                 return name;
             }
             SpannableStringBuilder sb = new SpannableStringBuilder(name);
             sb.append(' ');
             int start = sb.length();
-            sb.append(showNumber() ? "#" + String.format(Locale.US, "%03d", n) : "#"); // без эмодзи, иначе Telegram подменит его своим
+            sb.append(showNumber() ? label(n) : "#"); // без эмодзи, иначе Telegram подменит его своим
             sb.setSpan(new BadgeSpan(n, animateView), start, sb.length(), 33);
             return sb;
         } catch (Throwable t) {
@@ -235,12 +280,17 @@ public class YfeeBadges {
     }
 
     public static void drawGem(Canvas canvas, float left, float top, float size, float pulse) {
+        drawGem(canvas, left, top, size, pulse, false);
+    }
+
+    /** dev = золотой значок разработчика / официального источника. */
+    public static void drawGem(Canvas canvas, float left, float top, float size, float pulse, boolean dev) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         android.graphics.RectF r = new android.graphics.RectF(left, top, left + size, top + size);
         float rad = size * 0.32f;
-        p.setShader(new RadialGradient(r.centerX(), r.centerY(), size * (0.85f + 0.1f * pulse), new int[]{(((int) (120 * pulse)) << 24) | 0xFF2030, 0x00FF2030}, null, Shader.TileMode.CLAMP));
+        p.setShader(new RadialGradient(r.centerX(), r.centerY(), size * (0.85f + 0.1f * pulse), new int[]{(((int) (120 * pulse)) << 24) | (dev ? 0xFFC83C : 0xFF2030), dev ? 0x00FFC83C : 0x00FF2030}, null, Shader.TileMode.CLAMP));
         canvas.drawCircle(r.centerX(), r.centerY(), size * (0.85f + 0.1f * pulse), p);
-        p.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom, 0xFF3A0E14, 0xFF0C0607, Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom, dev ? 0xFF5A430F : 0xFF3A0E14, dev ? 0xFF140E03 : 0xFF0C0607, Shader.TileMode.CLAMP));
         canvas.drawRoundRect(r, rad, rad, p);
         // глянец: светлая дуга сверху
         p.setShader(new LinearGradient(r.left, r.top, r.left, r.top + size * 0.55f, 0x88FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
@@ -258,7 +308,10 @@ public class YfeeBadges {
         p.setShader(null);
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(Math.max(1f, size * 0.03f));
-        p.setColor(0x66FFFFFF);
+        p.setColor(dev ? 0xCCFFD76B : 0x66FFFFFF);
+        if (dev) {
+            p.setStrokeWidth(Math.max(1.5f, size * 0.05f));
+        }
         canvas.drawRoundRect(r, rad, rad, p);
     }
 
@@ -286,7 +339,7 @@ public class YfeeBadges {
             if (showNumber()) {
                 text.setTextSize(paint.getTextSize() * 0.7f);
                 text.setFakeBoldText(true);
-                w += text.measureText(String.format(Locale.US, "#%03d", number)) + h * 0.1f;
+                w += text.measureText(label(number)) + h * 0.1f;
             }
             return (int) Math.ceil(w + h * 0.1f);
         }
@@ -302,15 +355,15 @@ public class YfeeBadges {
             float pulse = anim ? (float) (0.55 + 0.45 * Math.sin(phase)) : 0.7f;
             // свечение
             float cx = left + w * 0.5f, cy = baseTop + h * 0.5f, r = h * (0.75f + 0.12f * pulse);
-            glow.setShader(new RadialGradient(cx, cy, r, new int[]{(((int) (110 * pulse)) << 24) | 0xFF2030, 0x00FF2030}, null, Shader.TileMode.CLAMP));
+            glow.setShader(new RadialGradient(cx, cy, r, new int[]{(((int) (110 * pulse)) << 24) | (number < 0 ? 0xFFC83C : 0xFF2030), number < 0 ? 0x00FFC83C : 0x00FF2030}, null, Shader.TileMode.CLAMP));
             canvas.drawCircle(cx, cy, r, glow);
-            drawGem(canvas, left, baseTop, h, pulse);
+            drawGem(canvas, left, baseTop, h, pulse, number < 0);
             // номер
             if (showNumber()) {
                 text.setTextSize(paint.getTextSize() * 0.7f);
                 text.setFakeBoldText(true);
-                text.setColor(0xFFFF4A55);
-                canvas.drawText(String.format(Locale.US, "#%03d", number), left + w + h * 0.15f, y - h * 0.08f, text);
+                text.setColor(number < 0 ? 0xFFFFC94A : 0xFFFF4A55);
+                canvas.drawText(label(number), left + w + h * 0.15f, y - h * 0.08f, text);
             }
             View v = view.get();
             if (anim && v != null) {

@@ -957,6 +957,9 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
         if (value != null && parentFragment != null && parentFragment.getCurrentUser() != null && !UserObject.isUserSelf(parentFragment.getCurrentUser())) {
             value = org.telegram.messenger.YfeeBadges.decorate(value, parentFragment.getCurrentUser().id, titleTextView); // @yfeeeee: значок
         }
+        if (value != null && parentFragment != null && parentFragment.getCurrentChat() != null && parentFragment.getCurrentUser() == null) {
+            value = org.telegram.messenger.YfeeBadges.decorateChat(value, parentFragment.getCurrentChat().id, titleTextView); // @yfeeeee
+        }
         if (value != null) {
             value = Emoji.replaceEmoji(value, titleTextView.getPaint().getFontMetricsInt(), false);
         }
