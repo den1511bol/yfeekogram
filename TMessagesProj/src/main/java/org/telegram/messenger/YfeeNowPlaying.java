@@ -109,6 +109,12 @@ public class YfeeNowPlaying {
         try {
             manager = (MediaSessionManager) ctx.getSystemService(Context.MEDIA_SESSION_SERVICE);
             component = new ComponentName(ctx, YfeeNowPlayingService.class);
+            if (sessionsListener != null) {
+                try {
+                    manager.removeOnActiveSessionsChangedListener(sessionsListener);
+                } catch (Throwable ignore) {
+                }
+            }
             sessionsListener = list -> rebuild(list);
             manager.addOnActiveSessionsChangedListener(sessionsListener, component, handler());
             rebuild(manager.getActiveSessions(component));
@@ -240,6 +246,17 @@ public class YfeeNowPlaying {
             return;
         }
         internalStarted = true;
+        // доступ выдан, но служба могла не подключиться (после обновления или вылета): просим систему переподключить
+        // и читаем медиасессии напрямую, не дожидаясь службы
+        try {
+            if (hasAccess()) {
+                Context c = ApplicationLoader.applicationContext;
+                android.service.notification.NotificationListenerService.requestRebind(new ComponentName(c, YfeeNowPlayingService.class));
+                attach(c);
+            }
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
         AndroidUtilities.runOnUIThread(() -> {
             try {
                 NotificationCenter.NotificationCenterDelegate d = (id, account, args) -> handler().post(YfeeNowPlaying::recompute);
