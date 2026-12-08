@@ -123,7 +123,9 @@ public class YfeeLook {
     /** Обои Telegram по умолчанию заменяем однотонным фоном: узор рисуем сами. null — не трогать. */
     public static android.graphics.drawable.Drawable plainWallpaper() {
         try {
-            if (!getBool("wall_plain", true) || !"d".equals(Theme.getSelectedBackgroundSlug())) {
+            String slug = Theme.getSelectedBackgroundSlug();
+            // «d» — обои Telegram по умолчанию, «t» — обои, вшитые в тему (у Yfeekogram они есть): оба заменяем
+            if (!getBool("wall_plain", true) || !(Theme.DEFAULT_BACKGROUND_SLUG.equals(slug) || Theme.THEME_BACKGROUND_SLUG.equals(slug))) {
                 return null;
             }
             int c = Theme.getColor(Theme.key_chat_wallpaper);
