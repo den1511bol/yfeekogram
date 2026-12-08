@@ -67,7 +67,7 @@ public class YfeeReactionsSettingsActivity extends BaseFragment {
                 YfeeReactions.setEnabled(!YfeeReactions.isEnabled());
                 adapter.notifyDataSetChanged();
             } else if (position == R_LIST) {
-                showPicker();
+                showPicker(view);
             }
         });
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
@@ -82,77 +82,58 @@ public class YfeeReactionsSettingsActivity extends BaseFragment {
     }
 
     /** Выбор избранных из доступных реакций (премиум-реакции доступны с Telegram Premium). */
-    private void showPicker() {
-        if (getParentActivity() == null) {
+    private SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow pickerWindow;
+
+    private void toggleFavorite(String key) {
+        java.util.ArrayList<String> list = new java.util.ArrayList<>(YfeeReactions.favorites());
+        if (list.contains(key)) {
+            list.remove(key);
+        } else if (list.size() < 20) {
+            list.add(key);
+        } else {
+            android.widget.Toast.makeText(getParentActivity(), "Максимум 20", android.widget.Toast.LENGTH_SHORT).show();
             return;
         }
-        final Context ctx = getParentActivity();
-        final boolean premium = getUserConfig().isPremium();
-        final java.util.List<TLRPC.TL_availableReaction> all = getMediaDataController().getReactionsList();
-        final java.util.ArrayList<String> chosen = new java.util.ArrayList<>(YfeeReactions.favorites());
-        final android.widget.ScrollView scroll = new android.widget.ScrollView(ctx);
-        final LinearLayout col = new LinearLayout(ctx);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(AndroidUtilities.dp(8), AndroidUtilities.dp(4), AndroidUtilities.dp(8), AndroidUtilities.dp(4));
-        scroll.addView(col);
-        if (all == null || all.isEmpty()) {
-            TextView t = new TextView(ctx);
-            t.setText("Реакции ещё не загружены, открой любой чат и попробуй снова. Можно ввести вручную.");
-            t.setTextColor(Theme.getColor(Theme.key_dialogTextBlack));
-            col.addView(t);
-        } else {
-            final int perRow = 6;
-            LinearLayout row = null;
-            int n = 0;
-            for (TLRPC.TL_availableReaction r : all) {
-                if (r.inactive || r.reaction == null) {
-                    continue;
+        YfeeReactions.setFavoritesFromText(String.join(" ", list));
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+        }
+    }
+
+    /** Меню как у выбора реакции: обычные и премиум-эмодзи. Каждое нажатие добавляет/убирает из избранного. */
+    private void showPicker(View anchor) {
+        if (getParentActivity() == null || anchor == null) {
+            return;
+        }
+        SelectAnimatedEmojiDialog layout = new SelectAnimatedEmojiDialog(this, getParentActivity(), false, null, SelectAnimatedEmojiDialog.TYPE_SET_DEFAULT_REACTION, null) {
+            @Override
+            protected void onEmojiSelected(View emojiView, Long documentId, TLRPC.Document document, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique gift, Integer until) {
+                if (documentId != null) {
+                    toggleFavorite("animated_" + documentId);
                 }
-                if (n % perRow == 0) {
-                    row = new LinearLayout(ctx);
-                    col.addView(row, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 52));
-                }
-                n++;
-                final String emo = r.reaction;
-                final boolean locked = r.premium && !premium;
-                final TextView cell = new TextView(ctx);
-                cell.setText(locked ? emo + "\uD83D\uDD12" : emo);
-                cell.setTextSize(24);
-                cell.setGravity(android.view.Gravity.CENTER);
-                cell.setAlpha(locked ? 0.4f : 1f);
-                final Runnable paint = () -> cell.setBackground(chosen.contains(emo)
-                        ? Theme.createRoundRectDrawable(AndroidUtilities.dp(12), (Theme.getColor(Theme.key_chats_actionBackground) & 0x00ffffff) | 0x66000000)
-                        : null);
-                paint.run();
-                cell.setOnClickListener(v -> {
-                    if (locked) {
-                        android.widget.Toast.makeText(ctx, "Нужен Telegram Premium", android.widget.Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    if (chosen.contains(emo)) {
-                        chosen.remove(emo);
-                    } else if (chosen.size() < 20) {
-                        chosen.add(emo);
-                    }
-                    paint.run();
-                });
-                row.addView(cell, LayoutHelper.createLinear(0, LayoutHelper.MATCH_PARENT, 1f));
             }
-            while (row != null && n % perRow != 0) {
-                row.addView(new View(ctx), LayoutHelper.createLinear(0, LayoutHelper.MATCH_PARENT, 1f));
-                n++;
+
+            @Override
+            protected void onReactionClick(SelectAnimatedEmojiDialog.ImageViewEmoji emoji, org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble.VisibleReaction reaction) {
+                if (reaction != null && reaction.emojicon != null) {
+                    toggleFavorite(reaction.emojicon);
+                }
+            }
+        };
+        java.util.List<TLRPC.TL_availableReaction> all = getMediaDataController().getReactionsList();
+        java.util.ArrayList<org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble.VisibleReaction> reactions = new java.util.ArrayList<>();
+        if (all != null) {
+            for (TLRPC.TL_availableReaction r : all) {
+                org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble.VisibleReaction v = new org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble.VisibleReaction();
+                v.emojicon = r.reaction;
+                reactions.add(v);
             }
         }
-        AlertDialog.Builder b = new AlertDialog.Builder(ctx);
-        b.setTitle("Выбери избранные реакции");
-        b.setView(scroll);
-        b.setPositiveButton("Готово", (d, w) -> {
-            YfeeReactions.setFavoritesFromText(String.join(" ", chosen));
-            adapter.notifyDataSetChanged();
-        });
-        b.setNeutralButton("Ввести вручную", (d, w) -> askManual());
-        b.setNegativeButton("Отмена", null);
-        showDialog(b.create());
+        layout.setRecentReactions(reactions);
+        layout.setSaveState(3);
+        pickerWindow = new SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow(layout, LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT);
+        pickerWindow.showAsDropDown(anchor, 0, 0, android.view.Gravity.TOP | android.view.Gravity.RIGHT);
+        pickerWindow.dimBehind();
     }
 
     private class ListAdapter extends RecyclerListView.SelectionAdapter {
@@ -198,10 +179,10 @@ public class YfeeReactionsSettingsActivity extends BaseFragment {
             } else if (type == TYPE_CHECK) {
                 ((TextCheckCell) holder.itemView).setTextAndCheck("Закрепить избранные в списке реакций", YfeeReactions.isEnabled(), true);
             } else if (type == TYPE_VALUE) {
-                String v = YfeeReactions.favoritesText();
+                String v = YfeeReactions.favoritesText().replaceAll("animated_\\d+", "★");
                 ((TextSettingsCell) holder.itemView).setTextAndValue("Мои эмодзи", v.isEmpty() ? "не выбраны" : v, false);
             } else {
-                ((TextInfoPrivacyCell) holder.itemView).setText("Эти эмодзи всегда идут первыми в списке реакций там, где разрешены любые реакции (личные чаты и группы со всеми реакциями). Вставь обычные эмодзи или премиум по id в виде animated_123456. Для премиум-реакций нужен Telegram Premium. Разработчик: @yfeeeee");
+                ((TextInfoPrivacyCell) holder.itemView).setText("Эти эмодзи всегда идут первыми в списке реакций там, где разрешены любые реакции (личные чаты и группы со всеми реакциями). Нажми «Мои эмодзи» и выбирай в меню, как при выборе реакции: обычные и премиум (★), повторное нажатие убирает. Для премиум-реакций нужен Telegram Premium. Разработчик: @yfeeeee");
             }
         }
 
