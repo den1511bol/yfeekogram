@@ -87,19 +87,41 @@ public class YfeeNowPlaying {
         }
     }
 
-    static synchronized void attach(Context ctx) {
+    private static android.os.HandlerThread worker;
+    private static android.os.Handler workerHandler;
+
+    private static synchronized android.os.Handler handler() {
+        if (workerHandler == null) {
+            worker = new android.os.HandlerThread("yfee-nowplaying");
+            worker.start();
+            workerHandler = new android.os.Handler(worker.getLooper());
+        }
+        return workerHandler;
+    }
+
+    /** Всё общение с системными медиасессиями идёт в своём потоке: главный поток запуска не блокируется. */
+    static void attach(final Context ctx) {
+        final Context app = ctx.getApplicationContext() != null ? ctx.getApplicationContext() : ctx;
+        handler().postDelayed(() -> attachNow(app), 4000);
+    }
+
+    private static synchronized void attachNow(Context ctx) {
         try {
             manager = (MediaSessionManager) ctx.getSystemService(Context.MEDIA_SESSION_SERVICE);
             component = new ComponentName(ctx, YfeeNowPlayingService.class);
             sessionsListener = list -> rebuild(list);
-            manager.addOnActiveSessionsChangedListener(sessionsListener, component);
+            manager.addOnActiveSessionsChangedListener(sessionsListener, component, handler());
             rebuild(manager.getActiveSessions(component));
         } catch (Throwable t) {
             FileLog.e(t);
         }
     }
 
-    static synchronized void detach() {
+    static void detach() {
+        handler().post(YfeeNowPlaying::detachNow);
+    }
+
+    private static synchronized void detachNow() {
         try {
             if (manager != null && sessionsListener != null) {
                 manager.removeOnActiveSessionsChangedListener(sessionsListener);
@@ -139,7 +161,7 @@ public class YfeeNowPlaying {
                     }
                 };
                 try {
-                    c.registerCallback(cb);
+                    c.registerCallback(cb, handler());
                     controllers.add(c);
                     callbacks.add(cb);
                 } catch (Throwable t) {
