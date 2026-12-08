@@ -261,8 +261,8 @@ public class YfeeNowPlaying {
         String fTitle = "", fArtist = "";
         android.graphics.Bitmap fArt = null;
         try {
-            MessageObject mo = MediaController.getInstance().getPlayingMessageObject();
-            if (mo != null && !MediaController.getInstance().isMessagePaused() && mo.isMusic()) {
+            MessageObject mo = org.telegram.messenger.MediaController.getInstance().getPlayingMessageObject();
+            if (mo != null && !org.telegram.messenger.MediaController.getInstance().isMessagePaused() && mo.isMusic()) {
                 String t = mo.getMusicTitle(false), a = mo.getMusicAuthor(false);
                 if (!TextUtils.isEmpty(t)) {
                     found = TextUtils.isEmpty(a) ? t : a + " — " + t;
