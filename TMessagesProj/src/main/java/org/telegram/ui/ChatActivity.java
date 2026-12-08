@@ -20814,7 +20814,7 @@ public class ChatActivity extends BaseFragment implements
                 final boolean premium = !spam && getMessagesController().isPremiumUser(currentUser);
                 final TLRPC.EmojiStatus emojiStatus = !spam && !titleEmojiStatusHidden ? currentUser.emoji_status : null;
                 if (!TextUtils.isEmpty(currentUser.phone)) {
-                    avatarContainer.setTitle(PhoneFormat.getInstance().format("+" + currentUser.phone), currentUser.scam, currentUser.fake, spam, currentUser.verified, premium, emojiStatus, animated);
+                    avatarContainer.setTitle(org.telegram.messenger.YfeePhone.mask(PhoneFormat.getInstance().format("+" + currentUser.phone)), currentUser.scam, currentUser.fake, spam, currentUser.verified, premium, emojiStatus, animated);
                 } else {
                     avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(UserObject.getUserName(currentUser))), currentUser.scam, currentUser.fake, spam, currentUser.verified, premium, emojiStatus, animated);
                 }
@@ -43645,7 +43645,7 @@ public class ChatActivity extends BaseFragment implements
                         phone = messageObject.vCardData.toString();
                     } else {
                         if (!TextUtils.isEmpty(user.phone)) {
-                            phone = PhoneFormat.getInstance().format("+" + user.phone);
+                            phone = org.telegram.messenger.YfeePhone.mask(PhoneFormat.getInstance().format("+" + user.phone));
                         } else {
                             phone = MessageObject.getMedia(messageObject.messageOwner).phone_number;
                             if (!TextUtils.isEmpty(phone)) {

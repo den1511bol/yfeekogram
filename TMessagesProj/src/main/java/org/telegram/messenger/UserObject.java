@@ -84,7 +84,7 @@ public class UserObject {
             return local;
         }
         String name = AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(ContactsController.formatName(user.first_name, user.last_name)));
-        return name.length() != 0 || TextUtils.isEmpty(user.phone) ? name : PhoneFormat.getInstance().format("+" + user.phone);
+        return name.length() != 0 || TextUtils.isEmpty(user.phone) ? name : org.telegram.messenger.YfeePhone.mask(PhoneFormat.getInstance().format("+" + user.phone));
     }
 
     public static String getPublicUsername(TLRPC.User user, boolean editable) {

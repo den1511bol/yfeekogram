@@ -3895,6 +3895,14 @@ public class Theme {
                 }
             }
 
+            // @yfeeeee: один раз возвращаем фирменную тёмную тему и отключаем автосмену день/ночь по системе
+            if (yfeeTheme != null && !preferences.getBoolean("yfee_theme_v2", false)) {
+                applyingTheme = yfeeTheme;
+                currentNightTheme = yfeeTheme;
+                preferences.edit().putString("theme", "Yfeekogram").putString("nighttheme", "Yfeekogram")
+                        .putInt("selectedAutoNightType", AUTO_NIGHT_TYPE_NONE).putBoolean("yfee_theme_v2", true).commit();
+            }
+
             if (currentNightTheme != null && !themeConfig.contains("lastDarkTheme")) {
                 SharedPreferences.Editor editor = themeConfig.edit();
                 editor.putString("lastDarkTheme", currentNightTheme.getKey());
@@ -4054,7 +4062,7 @@ public class Theme {
                 oldEditorNew.commit();
             }
 
-            selectedAutoNightType = preferences.getInt("selectedAutoNightType", Build.VERSION.SDK_INT >= 29 ? AUTO_NIGHT_TYPE_SYSTEM : AUTO_NIGHT_TYPE_NONE);
+            selectedAutoNightType = preferences.getInt("selectedAutoNightType", AUTO_NIGHT_TYPE_NONE);
             autoNightScheduleByLocation = preferences.getBoolean("autoNightScheduleByLocation", false);
             autoNightBrighnessThreshold = preferences.getFloat("autoNightBrighnessThreshold", 0.25f);
             autoNightDayStartTime = preferences.getInt("autoNightDayStartTime", 22 * 60);

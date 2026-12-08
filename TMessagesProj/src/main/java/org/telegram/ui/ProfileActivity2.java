@@ -583,7 +583,7 @@ public class ProfileActivity2 extends BaseFragment implements
         final boolean isFragment = phoneNumber != null && phoneNumber.matches("888\\d{8}");
         items.add(TextDetailCell.Factory.of(
             ID_PHONE,
-            phoneNumber != null ? PhoneFormat.getInstance().format("+" + phoneNumber) : getString(R.string.PhoneHidden),
+            phoneNumber != null ? org.telegram.messenger.YfeePhone.mask(PhoneFormat.getInstance().format("+" + phoneNumber)) : getString(R.string.PhoneHidden),
             isFragment ? getString(R.string.AnonymousNumber) : getString(R.string.PhoneMobile)
         ));
     }

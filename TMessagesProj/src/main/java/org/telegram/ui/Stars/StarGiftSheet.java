@@ -8011,7 +8011,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         phoneView.setSingleLine();
         phoneView.setEllipsize(TextUtils.TruncateAt.END);
         if (self != null && !TextUtils.isEmpty(self.phone)) {
-            phoneView.setText(PhoneFormat.getInstance().format("+" + self.phone));
+            phoneView.setText(org.telegram.messenger.YfeePhone.mask(PhoneFormat.getInstance().format("+" + self.phone)));
         } else if (self != null && UserObject.getPublicUsername(self) != null) {
             phoneView.setText("@" + UserObject.getPublicUsername(self));
         }
