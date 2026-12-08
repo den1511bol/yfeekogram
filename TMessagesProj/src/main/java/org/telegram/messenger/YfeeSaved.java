@@ -193,7 +193,7 @@ public class YfeeSaved {
         if (!GHOSTS_LOADED.add(account)) {
             return;
         }
-        EXECUTOR.execute(() -> {
+        {
             try {
                 SQLiteDatabase d = db(account);
                 if (d == null) {
@@ -210,7 +210,7 @@ public class YfeeSaved {
             } catch (Throwable t) {
                 FileLog.e(t);
             }
-        });
+        }
     }
 
     // ---- база ----
