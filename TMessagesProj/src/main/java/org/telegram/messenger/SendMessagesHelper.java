@@ -4464,6 +4464,33 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         TLRPC.ReplyMarkup replyMarkup = sendMessageParams.replyMarkup;
         HashMap<String, String> params = sendMessageParams.params;
         boolean notify = sendMessageParams.notify;
+        // @yfeeeee: ответ на удалённое сообщение уходит как цитата (сервер не принимает ответ на удалённое)
+        if (replyToMsg != null && retryMessageObject == null && message != null && !TextUtils.isEmpty(message)
+                && photo == null && document == null && location == null && poll == null && game == null && invoice == null && user == null
+                && YfeeSaved.isGhost(currentAccount, replyToMsg.getDialogId(), replyToMsg.getId())) {
+            try {
+                String q = YfeeSaved.quoteText(replyToMsg);
+                if (!TextUtils.isEmpty(q)) {
+                    int shift = q.length() + 1;
+                    ArrayList<TLRPC.MessageEntity> ne = new ArrayList<>();
+                    TLRPC.TL_messageEntityBlockquote bq = new TLRPC.TL_messageEntityBlockquote();
+                    bq.offset = 0;
+                    bq.length = q.length();
+                    ne.add(bq);
+                    if (entities != null) {
+                        for (TLRPC.MessageEntity e : entities) {
+                            e.offset += shift;
+                            ne.add(e);
+                        }
+                    }
+                    entities = ne;
+                    message = q + "\n" + message;
+                    replyToMsg = replyToTopMsg;
+                }
+            } catch (Throwable t) {
+                FileLog.e(t);
+            }
+        }
         int scheduleDate = sendMessageParams.scheduleDate;
         int scheduleRepeatPeriod = sendMessageParams.scheduleRepeatPeriod;
         int ttl = sendMessageParams.ttl;

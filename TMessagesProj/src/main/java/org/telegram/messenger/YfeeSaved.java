@@ -5,6 +5,7 @@
  */
 package org.telegram.messenger;
 
+import android.text.TextUtils;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -187,6 +188,26 @@ public class YfeeSaved {
         }
         String k = key(account, uid, mid);
         return !DONT_KEEP.contains(k) && (!SELF_DELETED.contains(k) || KEEP_SELF.contains(k));
+    }
+
+    /** Текст для цитаты при ответе на удалённое сообщение: не длиннее 200 символов, дальше «…». */
+    public static String quoteText(MessageObject m) {
+        if (m == null) {
+            return null;
+        }
+        String t = m.messageOwner != null ? m.messageOwner.message : null;
+        if (TextUtils.isEmpty(t) && m.messageText != null) {
+            t = m.messageText.toString();
+        }
+        if (TextUtils.isEmpty(t)) {
+            return null;
+        }
+        t = t.trim().replace('\n', ' ');
+        final int max = 200;
+        if (t.length() > max) {
+            t = t.substring(0, max).trim() + "…";
+        }
+        return t;
     }
 
     public static void markGhost(int account, long uid, List<Integer> mids) {
