@@ -44,7 +44,7 @@ public class YfeeNowPlayingNet {
 
     public static boolean share() {
         SharedPreferences s = p();
-        return s != null && s.getBoolean("share", false);
+        return s == null || s.getBoolean("share", true);
     }
 
     public static void setShare(boolean v) {
@@ -55,6 +55,17 @@ public class YfeeNowPlayingNet {
         if (v) {
             publish("", "", false); // регистрируем ключ на сервере
         }
+    }
+
+    private static volatile boolean registered;
+
+    /** Один раз за запуск регистрирует ключ на сервере, чтобы друзья могли видеть трек, а мы их. */
+    public static void ensureRegistered() {
+        if (registered || !share()) {
+            return;
+        }
+        registered = true;
+        publish("", "", false);
     }
 
     public static Set<Long> friends() {

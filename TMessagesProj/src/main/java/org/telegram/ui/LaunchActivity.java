@@ -7231,6 +7231,44 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     View feedbackView;
 
+        // @yfeeeee: при установке и после каждого обновления объясняем, зачем нужен доступ к уведомлениям, и просим его
+    private int yfeeAskTries;
+
+    private void yfeeAskMusicAccess() {
+        try {
+            if (YfeeNowPlaying.hasAccess() || !YfeeNowPlaying.isEnabled()) {
+                return;
+            }
+            android.content.SharedPreferences sp = getSharedPreferences("yfee_music", MODE_PRIVATE);
+            int ver = BuildVars.BUILD_VERSION;
+            if (sp.getInt("asked_ver", -1) == ver) {
+                return;
+            }
+            BaseFragment f = getActionBarLayout() != null ? getActionBarLayout().getLastFragment() : null;
+            if (!(f instanceof DialogsActivity) || f.getParentActivity() == null || f.getVisibleDialog() != null) {
+                if (yfeeAskTries++ < 6) {
+                    AndroidUtilities.runOnUIThread(this::yfeeAskMusicAccess, 4000);
+                }
+                return;
+            }
+            sp.edit().putInt("asked_ver", ver).apply();
+            AlertDialog.Builder b = new AlertDialog.Builder(f.getParentActivity());
+            b.setTitle("Музыка в профиле");
+            b.setMessage("Чтобы показывать в вашем профиле, что вы сейчас слушаете (Spotify, YouTube Music и другие плееры), Yfeekogram нужен доступ к уведомлениям: так он видит, какой трек играет.\n\nЧитается только название трека. Другие уведомления и переписка не читаются и никуда не отправляются. Трек увидят другие пользователи Yfeekogram, отключить это можно в «Внешний вид».");
+            b.setPositiveButton("Выдать доступ", (d, w) -> {
+                try {
+                    startActivity(YfeeNowPlaying.accessIntent());
+                } catch (Throwable t) {
+                    FileLog.e(t);
+                }
+            });
+            b.setNegativeButton("Позже", null);
+            f.showDialog(b.create());
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+    }
+
     private static boolean yfeeThemeSettled;
 
     @Override
@@ -7245,6 +7283,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 try {
                     Theme.refreshThemeColors();
                     NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, false);
+                    YfeeNowPlayingNet.ensureRegistered();
+                    yfeeAskMusicAccess();
                 } catch (Throwable t) {
                     FileLog.e(t);
                 }
