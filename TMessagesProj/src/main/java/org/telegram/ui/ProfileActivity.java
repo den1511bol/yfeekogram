@@ -669,6 +669,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int infoHeaderRowEmpty;
     private int infoEndRowEmpty;
     private int phoneRow;
+    private int yfeeIdRow = -1; // @yfeeeee
     private int noteRow;
     private int locationRow;
     private int userInfoRow;
@@ -4629,6 +4630,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (cell.hasImage()) {
                     onTextDetailCellImageClicked(cell.getImageView());
                 }
+            } else if (position == yfeeIdRow) {
+                yfeeCopyId();
             } else if (position == noteRow) {
                 editNotes(view, position);
             } else {
@@ -4642,6 +4645,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
             @Override
             public boolean onItemClick(View view, int position) {
+                if (position == yfeeIdRow && position >= 0) {
+                    yfeeCopyId();
+                    return true;
+                }
                 if (position == versionRow) {
                     pressCount++;
                     if (pressCount >= 2 || BuildVars.DEBUG_PRIVATE_VERSION) {
@@ -7436,6 +7443,43 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
         });
         presentFragment(fragment);
+    }
+
+    // @yfeeeee: ID и дата-центр в профиле, копируются нажатием
+    private long yfeeId() {
+        if (userId != 0) return userId;
+        if (chatId != 0) {
+            // у каналов и групп в Bot API ID выглядит как -100…
+            return currentChat != null && ChatObject.isChannel(currentChat) ? -1000000000000L - chatId : -chatId;
+        }
+        return 0;
+    }
+
+    private String yfeeDc() {
+        int dc = 0;
+        try {
+            if (userId != 0) {
+                TLRPC.User u = getMessagesController().getUser(userId);
+                if (u != null && u.photo != null) dc = u.photo.dc_id;
+            } else if (currentChat != null && currentChat.photo != null) {
+                dc = currentChat.photo.dc_id;
+            }
+        } catch (Throwable ignore) {
+        }
+        return dc != 0 ? "DC " + dc : "DC неизвестен";
+    }
+
+    private String yfeeIdText() {
+        return yfeeId() + " · " + yfeeDc();
+    }
+
+    private void yfeeCopyId() {
+        try {
+            AndroidUtilities.addToClipboard(String.valueOf(yfeeId()));
+            BulletinFactory.of(this).createCopyBulletin("ID " + yfeeId() + " скопирован").show();
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
     }
 
     private boolean processOnClickOrPress(final int position, final View view, final float x, final float y) {
@@ -10946,6 +10990,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         infoHeaderRowEmpty = -1;
         infoEndRowEmpty = -1;
         phoneRow = -1;
+        yfeeIdRow = -1;
         noteRow = -1;
         userInfoRow = -1;
         locationRow = -1;
@@ -11167,6 +11212,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (isBot && user != null && user.bot_has_main_app) {
                     botAppRow = rowCount++;
                 }
+                yfeeIdRow = rowCount++;
                 infoEndRow = rowCount - 1;
                 infoSectionRow = rowCount++;
 
@@ -11323,6 +11369,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     notificationsDividerRow = rowCount++;
                 }
                 notificationsRow = rowCount++;
+            }
+            if (!isTopic) {
+                yfeeIdRow = rowCount++;
             }
             if (rowCount > 0) {
                 infoSectionRow = rowCount++;
@@ -13733,6 +13782,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
                             containsGift = !myProfile && today && !getMessagesController().premiumPurchaseBlocked();
                         }
+                    } else if (position == yfeeIdRow) {
+                        detailCell.setTextAndValue(yfeeIdText(), "ID и дата-центр · нажми, чтобы скопировать", false);
                     } else if (position == phoneRow) {
                         String text;
                         TLRPC.User user = getMessagesController().getUser(userId);
@@ -14597,7 +14648,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (position == infoHeaderRow || position == membersHeaderRow || position == settingsSectionRow2 ||
                     position == numberSectionRow || position == helpHeaderRow || position == debugHeaderRow || position == botPermissionsHeader) {
                 return VIEW_TYPE_HEADER;
-            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow) {
+            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow || position == yfeeIdRow) {
                 return VIEW_TYPE_TEXT_DETAIL;
             } else if (position == usernameRow || position == setUsernameRow) {
                 return VIEW_TYPE_TEXT_DETAIL_MULTILINE;
@@ -15966,6 +16017,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             put(++pointer, infoHeaderRowEmpty, sparseIntArray);
             put(++pointer, infoEndRowEmpty, sparseIntArray);
             put(++pointer, phoneRow, sparseIntArray);
+            put(++pointer, yfeeIdRow, sparseIntArray);
             put(++pointer, noteRow, sparseIntArray);
             put(++pointer, locationRow, sparseIntArray);
             put(++pointer, userInfoRow, sparseIntArray);
