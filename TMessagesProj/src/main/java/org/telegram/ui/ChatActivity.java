@@ -21867,6 +21867,26 @@ public class ChatActivity extends BaseFragment implements
             postponedScrollToLastMessageQueryIndex = 0;
         }
         ArrayList<MessageObject> messArr = (ArrayList<MessageObject>) args[2];
+        // @yfeeeee: пустые «призраки» без текста и медиа (удалённые заглушки) в переписке не показываем
+        if (messArr != null && org.telegram.messenger.YfeeSaved.isEnabled()) {
+            ArrayList<MessageObject> clean = null;
+            for (int yi = 0; yi < messArr.size(); yi++) {
+                MessageObject ym = messArr.get(yi);
+                boolean empty = ym != null && ym.messageOwner != null && ym.getId() > 0 && !(ym.messageOwner instanceof TLRPC.TL_messageService)
+                        && TextUtils.isEmpty(ym.messageOwner.message) && (ym.messageOwner.media == null || ym.messageOwner.media instanceof TLRPC.TL_messageMediaEmpty)
+                        && org.telegram.messenger.YfeeSaved.isGhost(currentAccount, ym.getDialogId(), ym.getId());
+                if (empty) {
+                    if (clean == null) {
+                        clean = new ArrayList<>(messArr.subList(0, yi));
+                    }
+                } else if (clean != null) {
+                    clean.add(ym);
+                }
+            }
+            if (clean != null) {
+                messArr = clean;
+            }
+        }
         layOutWidgetsForSideMenu(messArr);
 
         boolean universalNotify = false;

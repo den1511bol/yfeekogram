@@ -187,7 +187,7 @@ public class YfeeSaved {
             return false;
         }
         String k = key(account, uid, mid);
-        return !DONT_KEEP.contains(k) && (!SELF_DELETED.contains(k) || KEEP_SELF.contains(k));
+        return !DONT_KEEP.contains(k) && (!SELF_DELETED.contains(k) || KEEP_SELF.contains(k)) && hasContent(account, uid, mid);
     }
 
     /** Текст для цитаты при ответе на удалённое сообщение: не длиннее 200 символов, дальше «…». */
@@ -208,6 +208,36 @@ public class YfeeSaved {
             t = t.substring(0, max).trim() + "…";
         }
         return t;
+    }
+
+    private static final java.util.concurrent.ConcurrentHashMap<String, Boolean> CONTENT = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** В архиве есть текст или медиа этого сообщения (пустые заглушки в переписке не оставляем). */
+    private static boolean hasContent(int account, long uid, int mid) {
+        String k = key(account, uid, mid);
+        Boolean c = CONTENT.get(k);
+        if (c != null) {
+            return c;
+        }
+        boolean has = true; // при любой ошибке оставляем, как раньше
+        try {
+            SQLiteDatabase d = db(account);
+            if (d != null) {
+                Cursor cur = d.rawQuery("SELECT text, kind FROM saved WHERE uid=? AND mid=?", new String[]{String.valueOf(uid), String.valueOf(mid)});
+                try {
+                    if (cur.moveToFirst()) {
+                        String t = cur.getString(0), kind = cur.getString(1);
+                        has = !TextUtils.isEmpty(t) || !TextUtils.isEmpty(kind);
+                    }
+                } finally {
+                    cur.close();
+                }
+            }
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+        CONTENT.put(k, has);
+        return has;
     }
 
     public static void markGhost(int account, long uid, List<Integer> mids) {
