@@ -25,8 +25,9 @@ public class MsgClockDrawable extends Drawable {
 
     public MsgClockDrawable() {
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(AndroidUtilities.dp(1f));
+        paint.setStrokeCap(Paint.Cap.BUTT);
+        paint.setStrokeJoin(Paint.Join.MITER);
+        paint.setStrokeWidth(AndroidUtilities.dp(1.2f));
         startTime = System.currentTimeMillis();
     }
 
@@ -34,7 +35,16 @@ public class MsgClockDrawable extends Drawable {
     public void draw(Canvas canvas) {
         Rect bounds = getBounds();
         int r = Math.min(bounds.width(), bounds.height());
-        canvas.drawCircle(bounds.centerX(), bounds.centerY(), (r >> 1) - AndroidUtilities.dp(0.5f), paint);
+        float rr = (r >> 1) - AndroidUtilities.dp(0.6f);
+        float cx = bounds.centerX(), cy = bounds.centerY();
+        // @yfeeeee: угловатый ромб вместо круга
+        android.graphics.Path d = new android.graphics.Path();
+        d.moveTo(cx, cy - rr);
+        d.lineTo(cx + rr, cy);
+        d.lineTo(cx, cy + rr);
+        d.lineTo(cx - rr, cy);
+        d.close();
+        canvas.drawPath(d, paint);
 
         long currentTime = System.currentTimeMillis();
         float rotateTime = 1500;
