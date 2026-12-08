@@ -48,6 +48,13 @@ function body(req) {
   });
 }
 
+// чистим память: устаревшие треки и счётчики запросов
+setInterval(() => {
+  const now = Date.now();
+  for (const [k, t] of tracks) if (now - t.ts > FRESH_MS * 3) tracks.delete(k);
+  for (const [k, h] of hits) if (!h.length || now - h[h.length - 1] > 120000) hits.delete(k);
+}, 60000).unref();
+
 const isUid = v => /^\d{1,15}$/.test(String(v));
 const clip = (v, n) => String(v == null ? '' : v).slice(0, n);
 
