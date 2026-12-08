@@ -38,6 +38,39 @@ public class YfeeMedia {
         }
     }
 
+    /** @yfeeeee: одноразовые медиа не сгорают и не удаляются (по умолчанию включено). */
+    public static boolean freeOnce() {
+        try {
+            SharedPreferences s = p();
+            return s == null || s.getBoolean("free_once", true);
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
+    public static void setFreeOnce(boolean v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putBoolean("free_once", v).apply();
+        }
+    }
+
+    /** Входящее одноразовое медиа в обычном (не секретном) чате. */
+    public static boolean isFreeOnce(MessageObject m) {
+        try {
+            if (m == null || m.messageOwner == null || !freeOnce() || m.isOutOwner()) {
+                return false;
+            }
+            if (!(m.messageOwner instanceof org.telegram.tgnet.TLRPC.TL_message)) {
+                return false;
+            }
+            org.telegram.tgnet.TLRPC.MessageMedia media = MessageObject.getMedia(m.messageOwner);
+            return media != null && media.ttl_seconds != 0;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     public static boolean hq(boolean requested) {
         return requested || maxQuality();
     }

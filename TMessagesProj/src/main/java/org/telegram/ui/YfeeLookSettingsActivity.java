@@ -33,7 +33,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
     // строки: 0 заголовок «Наборы», 1 набор, 2 сброс цветов, 3 заголовок «Цвета», [ITEMS], затем заголовок «Прочее»,
     // секунды, полная дата правки, скругление, инфо
-    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
+    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -60,6 +60,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowPlain = r++;
         rowFun = r++;
         rowSeen = r++;
+        rowPhone = r++;
+        rowOnce = r++;
         rowPatList = r++;
         rowPatOther = r++;
         rowBlocks = r++;
@@ -172,6 +174,12 @@ public class YfeeLookSettingsActivity extends BaseFragment {
             });
         } else if (row == rowPatAnim) {
             YfeeLook.setBool("pat_anim", !YfeeLook.getBool("pat_anim", false));
+            adapter.notifyDataSetChanged();
+        } else if (row == rowPhone) {
+            YfeeLook.setBool("hide_phone", !YfeeLook.getBool("hide_phone", true));
+            adapter.notifyDataSetChanged();
+        } else if (row == rowOnce) {
+            org.telegram.messenger.YfeeMedia.setFreeOnce(!org.telegram.messenger.YfeeMedia.freeOnce());
             adapter.notifyDataSetChanged();
         } else if (row == rowSeen) {
             org.telegram.messenger.YfeeSeen.setEnabled(!org.telegram.messenger.YfeeSeen.isEnabled());
@@ -313,6 +321,10 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndCheck("Чаты блоками (карточки)", YfeeLook.listBlocks(), true);
                 } else if (position == rowPatAnim) {
                     c.setTextAndCheck("Плывущий узор (анимация, чуть больше батареи)", YfeeLook.getBool("pat_anim", false), true);
+                } else if (position == rowPhone) {
+                    c.setTextAndCheck("Скрывать номер телефона", YfeeLook.getBool("hide_phone", true), true);
+                } else if (position == rowOnce) {
+                    c.setTextAndCheck("Одноразовые фото и видео не сгорают", org.telegram.messenger.YfeeMedia.freeOnce(), true);
                 } else if (position == rowSeen) {
                     c.setTextAndCheck("Примерное время захода при скрытом статусе", org.telegram.messenger.YfeeSeen.isEnabled(), true);
                 } else if (position == rowFun) {
@@ -366,7 +378,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         @Override
         public int getItemViewType(int p) {
             if (p == 0 || p == rowColorsHeader || p == rowMiscHeader || p == rowPatHeader) return T_HEADER;
-            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
+            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPhone || p == rowOnce || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
             if (p == rowInfo) return T_INFO;
             return T_VALUE;
         }

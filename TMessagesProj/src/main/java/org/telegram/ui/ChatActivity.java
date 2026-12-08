@@ -1252,6 +1252,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_FORWARD = 2;
     public final static int OPTION_COPY = 3;
     public final static int OPTION_SAVE_TO_GALLERY = 4;
+    public final static int OPTION_YFEE_SAVE = 9100;
     public final static int OPTION_APPLY_LOCALIZATION_OR_THEME = 5;
     public final static int OPTION_SHARE = 6;
     public final static int OPTION_SAVE_TO_GALLERY2 = 7;
@@ -16468,6 +16469,9 @@ public class ChatActivity extends BaseFragment implements
     }
 
     private Runnable sendSecretMessageRead(MessageObject messageObject, boolean readNow) {
+        if (org.telegram.messenger.YfeeMedia.isFreeOnce(messageObject)) {
+            return null; // @yfeeeee
+        }
         if (messageObject == null || messageObject.isOut() || !messageObject.isSecretMedia() || messageObject.messageOwner.destroyTime != 0 || messageObject.messageOwner.ttl <= 0) {
             return null;
         }
@@ -16497,6 +16501,9 @@ public class ChatActivity extends BaseFragment implements
     }
 
     private Runnable sendSecretMediaDelete(MessageObject messageObject) {
+        if (org.telegram.messenger.YfeeMedia.isFreeOnce(messageObject)) {
+            return null; // @yfeeeee
+        }
         if (messageObject == null || messageObject.isOut() || !messageObject.isSecretMedia() || messageObject.messageOwner.ttl != 0x7FFFFFFF) {
             return null;
         }
@@ -32685,6 +32692,13 @@ public class ChatActivity extends BaseFragment implements
                 icons.add(R.drawable.msg_calendar2);
             }
 
+            if (selectedObject != null && !options.contains(OPTION_SAVE_TO_GALLERY) && !options.contains(OPTION_SAVE_TO_GALLERY2)
+                    && (selectedObject.isPhoto() || selectedObject.isVideo() || selectedObject.isRoundVideo() || selectedObject.isGif())) { // @yfeeeee
+                items.add("Сохранить в галерею");
+                options.add(OPTION_YFEE_SAVE);
+                icons.add(R.drawable.msg_gallery);
+            }
+
             if (options.isEmpty() && optionsView == null) {
                 return false;
             }
@@ -35126,6 +35140,19 @@ public class ChatActivity extends BaseFragment implements
                     return;
                 }
                 undoView.showWithAction(0, UndoView.ACTION_MESSAGE_COPIED, null);
+                break;
+            }
+            case OPTION_YFEE_SAVE: {
+                // @yfeeeee: сохранить любое медиа (одноразовое, кружок) в галерею
+                final MessageObject yfeeObj = selectedObject;
+                File yfeeFile = FileLoader.getInstance(currentAccount).getPathToMessage(yfeeObj.messageOwner);
+                boolean yfeeHas = !TextUtils.isEmpty(yfeeObj.messageOwner.attachPath) && new File(yfeeObj.messageOwner.attachPath).exists() || yfeeFile != null && yfeeFile.exists();
+                if (!yfeeHas) {
+                    android.widget.Toast.makeText(getParentActivity(), "Сначала откройте медиа, чтобы оно загрузилось", android.widget.Toast.LENGTH_LONG).show();
+                } else {
+                    saveMessageToGallery(yfeeObj);
+                    BulletinFactory.of(this).createDownloadBulletin(yfeeObj.isVideo() || yfeeObj.isRoundVideo() ? BulletinFactory.FileType.VIDEO : BulletinFactory.FileType.PHOTO, themeDelegate).show();
+                }
                 break;
             }
             case OPTION_SAVE_TO_GALLERY: {
