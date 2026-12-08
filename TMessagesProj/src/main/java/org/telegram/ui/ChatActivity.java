@@ -23668,7 +23668,31 @@ public class ChatActivity extends BaseFragment implements
                 scheduleNowDialog.dismiss();
                 scheduleNowDialog = null;
             }
-            processDeletedMessages(markAsDeletedMessages, channelId, sent, !movedToScheduled);
+            ArrayList<Integer> yfeeDeleted = markAsDeletedMessages;
+            if (!scheduled && !update && !movedToScheduled && !sent) {
+                ArrayList<Integer> rest = new ArrayList<>();
+                ArrayList<Integer> kept = new ArrayList<>();
+                for (int mid : markAsDeletedMessages) {
+                    if (messagesDict[0].get(mid) != null && org.telegram.messenger.YfeeSaved.shouldKeepInChat(currentAccount, dialog_id, mid)) {
+                        kept.add(mid);
+                    } else {
+                        rest.add(mid);
+                    }
+                }
+                if (!kept.isEmpty()) {
+                    org.telegram.messenger.YfeeSaved.markGhost(currentAccount, dialog_id, kept);
+                    yfeeDeleted = rest;
+                    if (chatListView != null) {
+                        for (int ci = 0; ci < chatListView.getChildCount(); ci++) {
+                            View cv = chatListView.getChildAt(ci);
+                            if (cv instanceof ChatMessageCell) {
+                                ((ChatMessageCell) cv).yfeeApplyGhost(((ChatMessageCell) cv).getMessageObject());
+                            }
+                        }
+                    }
+                }
+            }
+            processDeletedMessages(yfeeDeleted, channelId, sent, !movedToScheduled);
             if (movedToScheduled && chatMode != ChatActivity.MODE_SCHEDULED) {
                 getMessagesController().forceNoReload(dialog_id, ChatActivity.MODE_SCHEDULED);
                 openScheduledMessages(scheduledMessageId, true);
@@ -23996,7 +24020,12 @@ public class ChatActivity extends BaseFragment implements
                         }
                     }
                     if (chatListView != null) {
-                        chatListView.invalidateViews();
+                        for (int ci = 0; ci < chatListView.getChildCount(); ci++) {
+                            View cv = chatListView.getChildAt(ci);
+                            if (cv instanceof ChatMessageCell) {
+                                ((ChatMessageCell) cv).yfeeApplyGhost(((ChatMessageCell) cv).getMessageObject());
+                            }
+                        }
                     }
                 } else if (chatInfo instanceof TLRPC.TL_channelFull) {
                     hasBotsCommands = false;
@@ -24011,7 +24040,12 @@ public class ChatActivity extends BaseFragment implements
                         botInfo.put(bot.user_id, bot);
                     }
                     if (chatListView != null) {
-                        chatListView.invalidateViews();
+                        for (int ci = 0; ci < chatListView.getChildCount(); ci++) {
+                            View cv = chatListView.getChildAt(ci);
+                            if (cv instanceof ChatMessageCell) {
+                                ((ChatMessageCell) cv).yfeeApplyGhost(((ChatMessageCell) cv).getMessageObject());
+                            }
+                        }
                     }
                     if (!ChatObject.isChannel(currentChat) || currentChat != null && currentChat.megagroup) {
                         if (mentionContainer != null && mentionContainer.getAdapter() != null) {

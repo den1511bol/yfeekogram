@@ -7378,6 +7378,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if ((messages == null || messages.isEmpty()) && taskId == 0) {
             return;
         }
+        YfeeSaved.noteSelfDelete(currentAccount, dialogId, messages); // @yfeeeee
         ArrayList<Integer> toSend = null;
         long channelId;
         if (taskId == 0) {

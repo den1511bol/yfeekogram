@@ -6263,11 +6263,17 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
     public MultiLayoutTypingAnimator botDraftTypingAnimator;
 
+    public void yfeeApplyGhost(MessageObject m) {
+        boolean ghost = m != null && org.telegram.messenger.YfeeSaved.isGhost(currentAccount, m.getDialogId(), m.getId());
+        setAlpha(ghost ? 0.5f : 1f);
+    }
+
     private void setMessageContent(MessageObject messageObject, MessageObject.GroupedMessages groupedMessages, boolean bottomNear, boolean topNear, boolean firstInChat, boolean lastInChatList) {
         if (messageObject.checkLayout() || currentPosition != null && lastHeight != AndroidUtilities.displaySize.y) {
             currentMessageObject = null;
         }
         messageObject.isOutOwnerCached = null;
+        yfeeApplyGhost(messageObject);
         boolean widthChanged = lastWidth != getParentWidth();
         lastHeight = AndroidUtilities.displaySize.y;
         lastWidth = getParentWidth();

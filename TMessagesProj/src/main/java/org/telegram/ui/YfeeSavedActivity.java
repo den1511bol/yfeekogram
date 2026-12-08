@@ -41,7 +41,7 @@ public class YfeeSavedActivity extends BaseFragment {
     private static final int TYPE_HEADER = 0, TYPE_CHECK = 1, TYPE_VALUE = 2, TYPE_INFO = 3, TYPE_ITEM = 4;
 
     private static final int R_HEADER = 0, R_ENABLED = 1, R_MEDIA = 2, R_LIMIT = 3, R_DEL_ALL = 4, R_DEL_SAVE = 5,
-            R_FILTER = 6, R_SEARCH = 7, R_CLEAR = 8, R_INFO = 9, R_LIST_HEADER = 10, R_FIXED = 11;
+            R_FILTER = 6, R_SEARCH = 7, R_CLEAR = 8, R_INFO = 9, R_KEEP = 10, R_LIST_HEADER = 11, R_FIXED = 12;
 
     private static final String[] FILTERS = {"Удалённые и изменённые", "Только удалённые", "Только изменённые"};
     private static final int[] LIMITS = {10, 50, 200, 1000};
@@ -134,6 +134,9 @@ public class YfeeSavedActivity extends BaseFragment {
     private void onRowClicked(int position) {
         if (position == R_ENABLED) {
             YfeeSaved.setEnabled(!YfeeSaved.isEnabled());
+            adapter.notifyDataSetChanged();
+        } else if (position == R_KEEP) {
+            YfeeSaved.setKeepInChat(!YfeeSaved.keepInChat());
             adapter.notifyDataSetChanged();
         } else if (position == R_MEDIA) {
             YfeeSaved.setKeepMedia(!YfeeSaved.keepMedia());
@@ -281,6 +284,8 @@ public class YfeeSavedActivity extends BaseFragment {
                 TextCheckCell cell = (TextCheckCell) holder.itemView;
                 if (position == R_ENABLED) {
                     cell.setTextAndCheck("Сохранять сообщения", YfeeSaved.isEnabled(), true);
+                } else if (position == R_KEEP) {
+                    cell.setTextAndCheck("Удалённые остаются в чате (полупрозрачные)", YfeeSaved.keepInChat(), true);
                 } else if (position == R_DEL_ALL) {
                     cell.setTextAndCheck("При удалении: «удалить у собеседника» включено", YfeeSaved.deleteForAllDefault(), true);
                 } else if (position == R_DEL_SAVE) {
@@ -319,7 +324,7 @@ public class YfeeSavedActivity extends BaseFragment {
         @Override
         public int getItemViewType(int position) {
             if (position == R_HEADER || position == R_LIST_HEADER) return TYPE_HEADER;
-            if (position == R_ENABLED || position == R_MEDIA || position == R_DEL_ALL || position == R_DEL_SAVE) return TYPE_CHECK;
+            if (position == R_ENABLED || position == R_KEEP || position == R_MEDIA || position == R_DEL_ALL || position == R_DEL_SAVE) return TYPE_CHECK;
             if (position == R_INFO) return TYPE_INFO;
             if (position >= R_FIXED) return TYPE_ITEM;
             return TYPE_VALUE;

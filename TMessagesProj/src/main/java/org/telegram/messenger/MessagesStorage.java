@@ -16267,11 +16267,33 @@ public class MessagesStorage extends BaseController {
         executeInStorageQueue(() -> updateDialogsWithDeletedMessagesInternal(dialogId, channelId, messages, additionalDialogsToUpdate));
     }
 
-    public ArrayList<Long> markMessagesAsDeleted(long dialogId, ArrayList<Integer> messages, boolean useQueue, boolean deleteFiles, int mode, int topicId) {
-        if (messages.isEmpty()) {
+    private ArrayList<Integer> yfeeFilterDeleted(long dialogId, ArrayList<Integer> messages, int mode) {
+        if (mode == 0 && YfeeSaved.isEnabled() && YfeeSaved.keepInChat()) { // @yfeeeee: удалённые собеседником остаются в переписке
+            final ArrayList<Integer> keep = new ArrayList<>();
+            for (Integer mid : messages) {
+                if (YfeeSaved.shouldKeepInChat(currentAccount, dialogId, mid)) {
+                    keep.add(mid);
+                }
+            }
+            if (!keep.isEmpty()) {
+                YfeeSaved.markGhost(currentAccount, dialogId, keep);
+                final ArrayList<Integer> rest = new ArrayList<>(messages);
+                rest.removeAll(keep);
+                return rest.isEmpty() ? null : rest;
+            }
+        }
+        return messages;
+    }
+
+    public ArrayList<Long> markMessagesAsDeleted(long dialogId, ArrayList<Integer> messagesArg, boolean useQueue, boolean deleteFiles, int mode, int topicId) {
+        if (messagesArg.isEmpty()) {
             return null;
         }
-        YfeeSaved.onDeleted(currentAccount, dialogId, messages); // @yfeeeee: помечаем удалённые, из архива не убираем
+        YfeeSaved.onDeleted(currentAccount, dialogId, messagesArg); // @yfeeeee: помечаем удалённые, из архива не убираем
+        final ArrayList<Integer> messages = yfeeFilterDeleted(dialogId, messagesArg, mode);
+        if (messages == null) {
+            return null;
+        }
         if (useQueue) {
             storageQueue.postRunnable(() -> markMessagesAsDeletedInternal(dialogId, messages, deleteFiles, mode, topicId));
         } else {

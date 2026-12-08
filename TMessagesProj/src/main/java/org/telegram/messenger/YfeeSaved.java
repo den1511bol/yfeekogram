@@ -139,6 +139,80 @@ public class YfeeSaved {
         }
     }
 
+    // ---- удалённые остаются в переписке полупрозрачными ----
+    private static final java.util.Set<String> GHOSTS = java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
+    private static final java.util.Set<String> SELF_DELETED = java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
+    private static final java.util.Set<Integer> GHOSTS_LOADED = java.util.Collections.synchronizedSet(new java.util.HashSet<Integer>());
+
+    public static boolean keepInChat() {
+        SharedPreferences s = p();
+        return s == null || s.getBoolean("keep_chat", true);
+    }
+
+    public static void setKeepInChat(boolean v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putBoolean("keep_chat", v).apply();
+        }
+    }
+
+    /** Пользователь сам удалил эти сообщения: из переписки они исчезают как обычно (в архиве остаются). */
+    public static void noteSelfDelete(int account, long uid, List<Integer> mids) {
+        if (mids == null) {
+            return;
+        }
+        for (Integer mid : mids) {
+            SELF_DELETED.add(key(account, uid, mid));
+        }
+    }
+
+    /** Удалил собеседник (или чат): оставляем сообщение в переписке полупрозрачным. */
+    public static boolean shouldKeepInChat(int account, long uid, int mid) {
+        if (!isEnabled() || !keepInChat() || mid <= 0) {
+            return false;
+        }
+        String k = key(account, uid, mid);
+        return !DONT_KEEP.contains(k) && !SELF_DELETED.contains(k);
+    }
+
+    public static void markGhost(int account, long uid, List<Integer> mids) {
+        for (Integer mid : mids) {
+            GHOSTS.add(key(account, uid, mid));
+        }
+    }
+
+    public static boolean isGhost(int account, long uid, int mid) {
+        if (GHOSTS.isEmpty() && GHOSTS_LOADED.contains(account)) {
+            return false;
+        }
+        loadGhosts(account);
+        return GHOSTS.contains(key(account, uid, mid));
+    }
+
+    private static void loadGhosts(final int account) {
+        if (!GHOSTS_LOADED.add(account)) {
+            return;
+        }
+        EXECUTOR.execute(() -> {
+            try {
+                SQLiteDatabase d = db(account);
+                if (d == null) {
+                    return;
+                }
+                Cursor c = d.rawQuery("SELECT uid, mid FROM saved WHERE deleted=1", null);
+                try {
+                    while (c.moveToNext()) {
+                        GHOSTS.add(key(account, c.getLong(0), c.getInt(1)));
+                    }
+                } finally {
+                    c.close();
+                }
+            } catch (Throwable t) {
+                FileLog.e(t);
+            }
+        });
+    }
+
     // ---- база ----
     private static SQLiteDatabase db(int account) {
         synchronized (DBS) {
