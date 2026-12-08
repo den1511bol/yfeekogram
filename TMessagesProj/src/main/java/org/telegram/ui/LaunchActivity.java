@@ -7236,12 +7236,12 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     private void yfeeAskMusicAccess() {
         try {
-            if (YfeeNowPlaying.hasAccess() || !YfeeNowPlaying.isEnabled()) {
+            if (org.telegram.messenger.YfeeNowPlaying.hasAccess() || !org.telegram.messenger.YfeeNowPlaying.isEnabled()) {
                 return;
             }
             android.content.SharedPreferences sp = getSharedPreferences("yfee_music", MODE_PRIVATE);
-            int ver = BuildVars.BUILD_VERSION;
-            if (sp.getInt("asked_ver", -1) == ver) {
+            long ver = getPackageManager().getPackageInfo(getPackageName(), 0).lastUpdateTime; // меняется при каждом обновлении APK
+            if (sp.getLong("asked_upd", -1) == ver) {
                 return;
             }
             BaseFragment f = getActionBarLayout() != null ? getActionBarLayout().getLastFragment() : null;
@@ -7251,13 +7251,13 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 }
                 return;
             }
-            sp.edit().putInt("asked_ver", ver).apply();
+            sp.edit().putLong("asked_upd", ver).apply();
             AlertDialog.Builder b = new AlertDialog.Builder(f.getParentActivity());
             b.setTitle("Музыка в профиле");
             b.setMessage("Чтобы показывать в вашем профиле, что вы сейчас слушаете (Spotify, YouTube Music и другие плееры), Yfeekogram нужен доступ к уведомлениям: так он видит, какой трек играет.\n\nЧитается только название трека. Другие уведомления и переписка не читаются и никуда не отправляются. Трек увидят другие пользователи Yfeekogram, отключить это можно в «Внешний вид».");
             b.setPositiveButton("Выдать доступ", (d, w) -> {
                 try {
-                    startActivity(YfeeNowPlaying.accessIntent());
+                    startActivity(org.telegram.messenger.YfeeNowPlaying.accessIntent());
                 } catch (Throwable t) {
                     FileLog.e(t);
                 }
@@ -7283,7 +7283,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 try {
                     Theme.refreshThemeColors();
                     NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, false);
-                    YfeeNowPlayingNet.ensureRegistered();
+                    org.telegram.messenger.YfeeNowPlayingNet.ensureRegistered();
                     yfeeAskMusicAccess();
                 } catch (Throwable t) {
                     FileLog.e(t);
