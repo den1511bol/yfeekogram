@@ -11211,6 +11211,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     unofficialSecurityRiskDividerRow = rowCount++;
                 }
 
+                if (yfeeMusicShown()) {
+                    yfeeMusicRow = rowCount++; // @yfeeeee: карточка «сейчас играет» над блоком канала
+                }
                 if (userInfo != null && (userInfo.flags2 & 64) != 0 && (profileChannelMessageFetcher == null || !profileChannelMessageFetcher.loaded || !profileChannelMessageFetcher.messageObjects.isEmpty())) {
                     final TLRPC.Chat channel = getMessagesController().getChat(userInfo.personal_channel_id);
                     if (channel != null && (ChatObject.isPublic(channel) || !ChatObject.isNotInChat(channel))) {
@@ -11247,9 +11250,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (isBot && user != null && user.bot_has_main_app) {
                     botAppRow = rowCount++;
-                }
-                if (yfeeMusicShown()) {
-                    yfeeMusicRow = rowCount++;
                 }
                 yfeeIdRow = rowCount++;
                 infoEndRow = rowCount - 1;
@@ -11889,7 +11889,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (userInfo != null && userInfo.stars_rating != null && userInfo.stars_rating.stars < 0) {
                         newString2 = getString(R.string.StarRatingLevelNegative).toLowerCase(Locale.ROOT);
                     } else {
-                        newString2 = org.telegram.messenger.YfeeNowPlaying.statusOr(LocaleController.getString(R.string.Online));
+                        newString2 = LocaleController.getString(R.string.Online);
                     }
                 }
             } else if (user.id == UserObject.VERIFY) {
@@ -12045,7 +12045,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (userInfo != null && userInfo.stars_rating != null && userInfo.stars_rating.stars < 0) {
                         newString2 = getString(R.string.StarRatingLevelNegative).toLowerCase(Locale.ROOT);
                     } else {
-                        newString2 = org.telegram.messenger.YfeeNowPlaying.statusOr(LocaleController.getString(R.string.Online));
+                        newString2 = LocaleController.getString(R.string.Online);
                     }
                 }
                 photoDescriptionText = LocaleController.getString(R.string.FallbackTooltip);
