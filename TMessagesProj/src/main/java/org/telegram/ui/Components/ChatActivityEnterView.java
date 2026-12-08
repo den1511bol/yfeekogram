@@ -8809,11 +8809,12 @@ public class ChatActivityEnterView extends FrameLayout implements
         }
         final boolean show = (show_ || richDraftActive) && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()); // [DICTATION] the styles island replaces it
 
-        if (shownAiButton == show) return;
+        if (shownAiButton == show) { updateEmojiButtonParams(); return; }
         if (show) {
             MessagesController.getInstance(currentAccount).getTonesController().load();
         }
         shownAiButton = show;
+        updateEmojiButtonParams();
         aiButton.setVisibility(View.VISIBLE);
         aiButton.animate()
             .alpha(show ? 1.0f : 0.0f)
@@ -19770,7 +19771,8 @@ public class ChatActivityEnterView extends FrameLayout implements
         final float dictScale = emojiHidden > 0f ? lerp(1f, .6f, emojiHidden) : 1f; // ✕ ↔ smiley cross-morph: from 60 %
         emojiButton.setScaleX(emojiButtonPaddingScale * emojiButtonScale * dictScale);
         emojiButton.setScaleY(emojiButtonPaddingScale * emojiButtonScale * dictScale);
-        emojiButton.setAlpha(emojiButtonPaddingAlpha * emojiButtonAlpha * (1f - emojiHidden));
+        final boolean yfeeAiOver = shownAiButton && messageEditText != null && messageEditText.getLineCount() <= 2; // @yfeeeee: ИИ и смайл не накладываются в одну строку
+        emojiButton.setAlpha(emojiButtonPaddingAlpha * emojiButtonAlpha * (1f - emojiHidden) * (yfeeAiOver ? 0f : 1f));
     }
 
     public void setOverrideHint(CharSequence overrideHint) {
