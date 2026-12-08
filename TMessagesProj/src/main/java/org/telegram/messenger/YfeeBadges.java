@@ -7,6 +7,7 @@ package org.telegram.messenger;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
@@ -220,30 +221,40 @@ public class YfeeBadges {
 
     // ---- отрисовка: молния с мягким пульсирующим свечением и номер ----
     /** Глянцевый «камень» с белой молнией: общий вид значка в списках, профиле и в окне значка. */
+    private static Bitmap appIconBmp;
+
+    private static Bitmap appIcon() {
+        if (appIconBmp == null) {
+            try {
+                appIconBmp = android.graphics.BitmapFactory.decodeResource(ApplicationLoader.applicationContext.getResources(), org.telegram.messenger.R.drawable.yfee_icon_fg);
+            } catch (Throwable t) {
+                FileLog.e(t);
+            }
+        }
+        return appIconBmp;
+    }
+
     public static void drawGem(Canvas canvas, float left, float top, float size, float pulse) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         android.graphics.RectF r = new android.graphics.RectF(left, top, left + size, top + size);
         float rad = size * 0.32f;
         p.setShader(new RadialGradient(r.centerX(), r.centerY(), size * (0.85f + 0.1f * pulse), new int[]{(((int) (120 * pulse)) << 24) | 0xFF2030, 0x00FF2030}, null, Shader.TileMode.CLAMP));
         canvas.drawCircle(r.centerX(), r.centerY(), size * (0.85f + 0.1f * pulse), p);
-        p.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom, 0xFFFF6B75, 0xFFA80E1B, Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom, 0xFF3A0E14, 0xFF0C0607, Shader.TileMode.CLAMP));
         canvas.drawRoundRect(r, rad, rad, p);
         // глянец: светлая дуга сверху
         p.setShader(new LinearGradient(r.left, r.top, r.left, r.top + size * 0.55f, 0x88FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
         android.graphics.RectF g = new android.graphics.RectF(r.left + size * 0.07f, r.top + size * 0.05f, r.right - size * 0.07f, r.top + size * 0.58f);
         canvas.drawRoundRect(g, rad * 0.8f, rad * 0.8f, p);
-        // молния
-        Path bolt = new Path();
-        float bl = r.left + size * 0.2f, bt = r.top + size * 0.16f, bw = size * 0.6f, bh = size * 0.68f;
-        bolt.moveTo(bl + bw * 0.66f, bt);
-        bolt.lineTo(bl + bw * 0.06f, bt + bh * 0.56f);
-        bolt.lineTo(bl + bw * 0.46f, bt + bh * 0.56f);
-        bolt.lineTo(bl + bw * 0.30f, bt + bh);
-        bolt.lineTo(bl + bw * 0.96f, bt + bh * 0.38f);
-        bolt.lineTo(bl + bw * 0.56f, bt + bh * 0.38f);
-        bolt.close();
-        p.setShader(new LinearGradient(bl, bt, bl, bt + bh, 0xFFFFFFFF, 0xFFFFD0D4, Shader.TileMode.CLAMP));
-        canvas.drawPath(bolt, p);
+        // значок приложения вместо молнии
+        Bitmap ic = appIcon();
+        if (ic != null) {
+            float k = size * 1.5f;
+            android.graphics.RectF dst = new android.graphics.RectF(r.centerX() - k / 2, r.centerY() - k / 2, r.centerX() + k / 2, r.centerY() + k / 2);
+            p.setShader(null);
+            p.setFilterBitmap(true);
+            canvas.drawBitmap(ic, null, dst, p);
+        }
         p.setShader(null);
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(Math.max(1f, size * 0.03f));
