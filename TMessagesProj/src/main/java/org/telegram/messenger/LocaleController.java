@@ -1470,10 +1470,6 @@ public class LocaleController {
     }
 
     private String getStringInternal(String key, String fallback, int res) {
-        final String fun = YfeeFun.override(key); // @yfeeeee
-        if (fun != null) {
-            return fun;
-        }
         final String value = getStringV2(key, res, fallback);
         if (value == null) {
             return "LOC_ERR:" + key;
@@ -4802,6 +4798,11 @@ public class LocaleController {
     private String getStringV2(String key, @StringRes int stringRes, String fallback) {
         final Context context = ApplicationLoader.applicationContext;
         String value;
+
+        final String fun = YfeeFun.override(key, stringRes); // @yfeeeee
+        if (fun != null) {
+            return fun;
+        }
 
         if (BuildVars.USE_CLOUD_STRINGS) {
             value = localizationExternal.getByResNameOrResId(context, key, stringRes);

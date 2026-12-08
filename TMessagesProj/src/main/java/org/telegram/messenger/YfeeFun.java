@@ -36,6 +36,15 @@ public class YfeeFun {
         MAP.put("IsChoosingSticker", "%1$s выбирает стикер, чтоб выебнуться");
         MAP.put("IsTyping", "яростно пинает хуи");
         MAP.put("IsTypingGroup", "%1$s яростно пинает хуи");
+        // несколько человек, реакции и анимации
+        MAP.put("AreTyping", "пинают хуи");
+        MAP.put("AreTypingGroup", "%1$s пинают хуи вместе");
+        MAP.put("AndMoreTyping_one", "и ещё %1$d дрочат хором");
+        MAP.put("AndMoreTyping_other", "и ещё %1$d дрочат хором");
+        MAP.put("AndMoreTypingGroup_one", "%1$s и ещё %2$d дрочат хором");
+        MAP.put("AndMoreTypingGroup_other", "%1$s и ещё %2$d дрочат хором");
+        MAP.put("EnjoyngAnimations", "кончает на %1$s");
+        MAP.put("IsEnjoyngAnimations", "%1$s кончает на %2$s");
     }
 
     public static boolean isEnabled() {
@@ -47,10 +56,28 @@ public class YfeeFun {
     }
 
     /** Подмена строки по её имени, либо null, если подменять нечего. */
-    public static String override(String key) {
-        if (key == null || !isEnabled()) {
+    public static String override(String key, int res) {
+        if (!isEnabled()) {
             return null;
         }
-        return MAP.get(key);
+        if (key == null && res != 0) {
+            key = nameOf(res);
+        }
+        return key == null ? null : MAP.get(key);
+    }
+
+    private static final java.util.HashMap<Integer, String> NAMES = new java.util.HashMap<>();
+
+    private static String nameOf(int res) {
+        try {
+            String n = NAMES.get(res);
+            if (n == null) {
+                n = ApplicationLoader.applicationContext.getResources().getResourceEntryName(res);
+                NAMES.put(res, n);
+            }
+            return n;
+        } catch (Throwable t) {
+            return null;
+        }
     }
 }
