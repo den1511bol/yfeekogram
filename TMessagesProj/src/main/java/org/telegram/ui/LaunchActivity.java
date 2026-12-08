@@ -7269,6 +7269,44 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
     }
 
+    private int yfeeBatTries;
+
+    // @yfeeeee: без исключения из экономии батареи система убивает фоновое соединение и уведомления теряются
+    private void yfeeAskBattery() {
+        try {
+            android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
+            if (android.os.Build.VERSION.SDK_INT < 23 || pm == null || pm.isIgnoringBatteryOptimizations(getPackageName())) {
+                return;
+            }
+            android.content.SharedPreferences sp = getSharedPreferences("yfee_music", MODE_PRIVATE);
+            if (sp.getBoolean("asked_battery", false)) {
+                return;
+            }
+            BaseFragment f = getActionBarLayout() != null ? getActionBarLayout().getLastFragment() : null;
+            if (!(f instanceof DialogsActivity) || f.getParentActivity() == null || f.getVisibleDialog() != null) {
+                if (yfeeBatTries++ < 8) {
+                    AndroidUtilities.runOnUIThread(this::yfeeAskBattery, 5000);
+                }
+                return;
+            }
+            sp.edit().putBoolean("asked_battery", true).apply();
+            AlertDialog.Builder b = new AlertDialog.Builder(f.getParentActivity());
+            b.setTitle("Уведомления всегда");
+            b.setMessage("Чтобы сообщения приходили сразу, даже когда приложение закрыто, разреши Yfeekogram работать без ограничений батареи. Иначе система может усыпить соединение.");
+            b.setPositiveButton("Разрешить", (d, w) -> {
+                try {
+                    startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.net.Uri.parse("package:" + getPackageName())));
+                } catch (Throwable t) {
+                    FileLog.e(t);
+                }
+            });
+            b.setNegativeButton("Позже", null);
+            f.showDialog(b.create());
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+    }
+
     private static boolean yfeeThemeSettled;
 
     @Override
@@ -7286,6 +7324,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     org.telegram.messenger.YfeeNowPlayingNet.ensureRegistered();
                     org.telegram.messenger.YfeeNowPlaying.startInternal();
                     yfeeAskMusicAccess();
+                    AndroidUtilities.runOnUIThread(this::yfeeAskBattery, 9000);
                 } catch (Throwable t) {
                     FileLog.e(t);
                 }
