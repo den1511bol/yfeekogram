@@ -118,6 +118,24 @@ public class YfeeLook {
         refresh();
     }
 
+    private static android.graphics.drawable.ColorDrawable plainDrawable;
+
+    /** Обои Telegram по умолчанию заменяем однотонным фоном: узор рисуем сами. null — не трогать. */
+    public static android.graphics.drawable.Drawable plainWallpaper() {
+        try {
+            if (!getBool("wall_plain", true) || !"d".equals(Theme.getSelectedBackgroundSlug())) {
+                return null;
+            }
+            int c = Theme.getColor(Theme.key_chat_wallpaper);
+            if (plainDrawable == null || plainDrawable.getColor() != c) {
+                plainDrawable = new android.graphics.drawable.ColorDrawable(c);
+            }
+            return plainDrawable;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     public static void resetColors() {
         for (Item it : ITEMS) {
             setColor(it.id, "");

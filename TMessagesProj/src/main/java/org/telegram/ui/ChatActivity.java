@@ -19923,7 +19923,8 @@ public class ChatActivity extends BaseFragment implements
                 return getCompactBackground();
             }
             Drawable drawable = themeDelegate.getWallpaperDrawable();
-            return drawable != null ? drawable : super.getNewDrawable();
+            Drawable plain = drawable != null && themeDelegate.getCurrentTheme() == null ? org.telegram.messenger.YfeeLook.plainWallpaper() : null;
+            return plain != null ? plain : drawable != null ? drawable : super.getNewDrawable();
         }
 
         private ColorDrawable compactBackground;

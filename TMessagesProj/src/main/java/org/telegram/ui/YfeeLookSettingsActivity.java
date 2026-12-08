@@ -33,7 +33,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
     // строки: 0 заголовок «Наборы», 1 набор, 2 сброс цветов, 3 заголовок «Цвета», [ITEMS], затем заголовок «Прочее»,
     // секунды, полная дата правки, скругление, инфо
-    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
+    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -57,6 +57,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowPatAlpha = r++;
         rowPatColor = r++;
         rowPatChat = r++;
+        rowPlain = r++;
         rowPatList = r++;
         rowPatOther = r++;
         rowBlocks = r++;
@@ -170,6 +171,10 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         } else if (row == rowPatAnim) {
             YfeeLook.setBool("pat_anim", !YfeeLook.getBool("pat_anim", false));
             adapter.notifyDataSetChanged();
+        } else if (row == rowPlain) {
+            YfeeLook.setBool("wall_plain", !YfeeLook.getBool("wall_plain", true));
+            adapter.notifyDataSetChanged();
+            YfeeLook.refresh();
         } else if (row == rowPatChat) {
             YfeeLook.setBool("pat_chat", !YfeeLook.getBool("pat_chat", true));
             adapter.notifyDataSetChanged();
@@ -300,6 +305,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndCheck("Чаты блоками (карточки)", YfeeLook.listBlocks(), true);
                 } else if (position == rowPatAnim) {
                     c.setTextAndCheck("Плывущий узор (анимация, чуть больше батареи)", YfeeLook.getBool("pat_anim", false), true);
+                } else if (position == rowPlain) {
+                    c.setTextAndCheck("Однотонный фон вместо обоев Telegram (только мой узор)", YfeeLook.getBool("wall_plain", true), true);
                 } else if (position == rowPatChat) {
                     c.setTextAndCheck("Узор на обоях переписки (под сообщениями)", YfeeLook.getBool("pat_chat", true), true);
                 } else if (position == rowSeconds) {
@@ -347,7 +354,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         @Override
         public int getItemViewType(int p) {
             if (p == 0 || p == rowColorsHeader || p == rowMiscHeader || p == rowPatHeader) return T_HEADER;
-            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
+            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
             if (p == rowInfo) return T_INFO;
             return T_VALUE;
         }

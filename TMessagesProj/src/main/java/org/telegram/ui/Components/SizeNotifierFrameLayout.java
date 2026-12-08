@@ -772,7 +772,8 @@ public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colora
     }
 
     protected Drawable getNewDrawable() {
-        return Theme.getCachedWallpaperNonBlocking();
+        android.graphics.drawable.Drawable plain = org.telegram.messenger.YfeeLook.plainWallpaper(); // @yfeeeee
+        return plain != null ? plain : Theme.getCachedWallpaperNonBlocking();
     }
 
     protected boolean getNewDrawableMotion() {
