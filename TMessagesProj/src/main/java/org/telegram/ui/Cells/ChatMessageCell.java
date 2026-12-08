@@ -6263,9 +6263,43 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
     public MultiLayoutTypingAnimator botDraftTypingAnimator;
 
+    private boolean yfeeGhostOn;
+    private android.graphics.Paint yfeePillPaint;
+    private android.graphics.Paint yfeePillText;
+
     public void yfeeApplyGhost(MessageObject m) {
         boolean ghost = m != null && org.telegram.messenger.YfeeSaved.isGhost(currentAccount, m.getDialogId(), m.getId());
-        setAlpha(ghost ? 0.5f : 1f);
+        yfeeGhostOn = ghost;
+        setAlpha(1f); // setAlpha сам умножает на 0.5 для удалённых: анимации чата не сбрасывают прозрачность
+    }
+
+    /** Метка «удалено» на стикерах и медиа без пузыря, чтобы было видно, что сообщение удалили. */
+    private void yfeeDrawGhostPill(Canvas canvas) {
+        if (!yfeeGhostOn || currentMessageObject == null) {
+            return;
+        }
+        try {
+            boolean media = currentMessageObject.isAnyKindOfSticker() || currentMessageObject.isRoundVideo() || currentMessageObject.isAnimatedEmoji();
+            if (!media || photoImage == null) {
+                return;
+            }
+            if (yfeePillPaint == null) {
+                yfeePillPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                yfeePillPaint.setColor(0xE6E0192B);
+                yfeePillText = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                yfeePillText.setColor(0xFFFFFFFF);
+                yfeePillText.setTextSize(dp(11));
+                yfeePillText.setTypeface(AndroidUtilities.bold());
+            }
+            String t = "удалено";
+            float tw = yfeePillText.measureText(t);
+            float w = tw + dp(14), h = dp(20);
+            float x = photoImage.getImageX() + (photoImage.getImageWidth() - w) / 2f;
+            float y = photoImage.getImageY() + photoImage.getImageHeight() - h - dp(4);
+            canvas.drawRoundRect(x, y, x + w, y + h, h / 2f, h / 2f, yfeePillPaint);
+            canvas.drawText(t, x + dp(7), y + h / 2f + dp(4), yfeePillText);
+        } catch (Throwable ignore) {
+        }
     }
 
     private void setMessageContent(MessageObject messageObject, MessageObject.GroupedMessages groupedMessages, boolean bottomNear, boolean topNear, boolean firstInChat, boolean lastInChatList) {
@@ -17574,6 +17608,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     @Override
     protected void onDraw(Canvas canvas) {
         drawInternal(canvas);
+        yfeeDrawGhostPill(canvas);
     }
     public void drawInternal(Canvas canvas) {
         if (currentMessageObject == null) {
@@ -24082,6 +24117,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
     @Override
     public void setAlpha(float alpha) {
+        if (yfeeGhostOn) {
+            alpha *= 0.5f; // @yfeeeee: удалённые всегда полупрозрачные
+        }
         if ((alpha == 1f) != (getAlpha() == 1)) {
             invalidate();
         }
