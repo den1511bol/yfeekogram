@@ -21,6 +21,27 @@ public class YfeeMedia {
         return r;
     }
 
+    /** @yfeeeee: всегда отправлять фото и видео в максимальном качестве (по умолчанию включено). */
+    public static boolean maxQuality() {
+        try {
+            SharedPreferences s = p();
+            return s == null || s.getBoolean("max_quality", true);
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
+    public static void setMaxQuality(boolean v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putBoolean("max_quality", v).apply();
+        }
+    }
+
+    public static boolean hq(boolean requested) {
+        return requested || maxQuality();
+    }
+
     /** В этом чате автозагрузка медиа отключена. */
     public static boolean noAuto(long dialogId) {
         try {

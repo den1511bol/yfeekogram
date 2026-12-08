@@ -459,6 +459,9 @@ public class DownloadController extends BaseController implements NotificationCe
     }
 
     public int getMaxVideoBitrate() {
+        if (YfeeMedia.maxQuality()) {
+            return 100; // @yfeeeee
+        }
         int networkType = ApplicationLoader.getAutodownloadNetworkType();
         if (networkType == StatsController.TYPE_WIFI) {
             return getCurrentWiFiPreset().maxVideoBitrate;

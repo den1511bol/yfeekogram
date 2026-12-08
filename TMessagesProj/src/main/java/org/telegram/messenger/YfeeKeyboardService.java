@@ -206,10 +206,10 @@ public class YfeeKeyboardService extends InputMethodService {
                 addChars(r3, ".,?!'");
                 r3.add(new Key("⌫", DEL, 1.5f));
             } else if (lang == 0) {
-                addChars(r1, "йцукенгшщзх");
+                addChars(r1, "йцукенгшщзхъ");
                 addChars(r2, "фывапролджэ");
                 r3.add(new Key("⇧", SHIFT, 1.4f));
-                addChars(r3, "ячсмитьбю");
+                addChars(r3, "ячсмитьбюё");
                 r3.add(new Key("⌫", DEL, 1.4f));
             } else {
                 addChars(r1, "qwertyuiop");
