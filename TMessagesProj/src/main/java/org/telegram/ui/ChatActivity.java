@@ -32692,7 +32692,7 @@ public class ChatActivity extends BaseFragment implements
                 icons.add(R.drawable.msg_calendar2);
             }
 
-            if (selectedObject != null && !options.contains(OPTION_SAVE_TO_GALLERY) && !options.contains(OPTION_SAVE_TO_GALLERY2)
+            if (selectedObject != null && !noforwardsOrPaidMedia && !options.contains(OPTION_SAVE_TO_GALLERY) && !options.contains(OPTION_SAVE_TO_GALLERY2)
                     && (selectedObject.isPhoto() || selectedObject.isVideo() || selectedObject.isRoundVideo() || selectedObject.isGif())) { // @yfeeeee
                 items.add("Сохранить в галерею");
                 options.add(OPTION_YFEE_SAVE);
