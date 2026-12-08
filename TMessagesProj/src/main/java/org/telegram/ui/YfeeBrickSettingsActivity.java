@@ -84,7 +84,7 @@ public class YfeeBrickSettingsActivity extends BaseFragment {
                 adapter.notifyDataSetChanged();
                 break;
             case R_FLY:
-                choose("Вид полёта", YfeeBrickTyping.FLY_MODES, "fly_mode", 0);
+                choose("Вид полёта", YfeeBrickTyping.FLY_MODES, "fly_mode", 2);
                 break;
             case R_THEME:
                 choose("Цветовая тема", YfeeBrickTyping.themeNames(), "theme", 0);
@@ -172,7 +172,7 @@ public class YfeeBrickSettingsActivity extends BaseFragment {
                 TextSettingsCell cell = (TextSettingsCell) holder.itemView;
                 switch (position) {
                     case R_FLY:
-                        cell.setTextAndValue("Вид полёта", pick(YfeeBrickTyping.FLY_MODES, YfeeBrickTyping.getInt("fly_mode", 0)), true);
+                        cell.setTextAndValue("Вид полёта", pick(YfeeBrickTyping.FLY_MODES, YfeeBrickTyping.getInt("fly_mode", 2)), true);
                         break;
                     case R_THEME:
                         cell.setTextAndValue("Цветовая тема", pick(YfeeBrickTyping.themeNames(), YfeeBrickTyping.getInt("theme", 0)), true);

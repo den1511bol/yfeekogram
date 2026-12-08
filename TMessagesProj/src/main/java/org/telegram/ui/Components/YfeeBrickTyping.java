@@ -33,7 +33,7 @@ import java.util.Random;
 public class YfeeBrickTyping {
 
     // ---- настройки ----
-    public static final String[] FLY_MODES = {"Рой", "Сканер"};
+    public static final String[] FLY_MODES = {"Рой (кирпичики)", "Сканер (кирпичики)", "Целые буквы летят с клавиатуры"};
     public static final String[] SPEED_NAMES = {"Медленно", "Нормально", "Быстро"};
     public static final String[] SIZE_NAMES = {"Мелкие (красивее)", "Средние", "Крупные (легче для телефона)"};
     public static final String[] ERASE_NAMES = {"Осыпать", "Вверх", "Взрыв"};
@@ -234,6 +234,17 @@ public class YfeeBrickTyping {
         View view;
     }
 
+    private static class Flyer {
+        EditText view;
+        Editable text;
+        ForegroundColorSpan span;
+        android.widget.TextView tv;
+        double t0;
+        float dur, sx, sy, ex, ey, dir, baseline, w;
+        int offset;
+        boolean fall;
+    }
+
     private static class Letter {
         EditText view;
         Editable text;
@@ -296,6 +307,127 @@ public class YfeeBrickTyping {
         private float density = 3f;
 
         private final Runnable tickRunnable = this::tick;
+        private final ArrayList<Flyer> flyers = new ArrayList<>();
+
+        private float[] pointAt(EditText v, int off) {
+            Layout lay = v.getLayout();
+            if (lay == null) {
+                return null;
+            }
+            off = Math.max(0, Math.min(off, v.length()));
+            int line = lay.getLineForOffset(off);
+            float x = lay.getPrimaryHorizontal(off) + v.getCompoundPaddingLeft() - v.getScrollX();
+            float y = lay.getLineBaseline(line) + v.getExtendedPaddingTop() - v.getScrollY();
+            int[] a = new int[2], b = new int[2];
+            v.getLocationOnScreen(a);
+            overlay.getLocationOnScreen(b);
+            return new float[]{a[0] - b[0] + x, a[1] - b[1] + y};
+        }
+
+        private void spawnFlyer(EditText view, Editable text, int offset, String ch, float xAdv, boolean fall) {
+            try {
+                Flyer f = new Flyer();
+                f.view = view;
+                f.text = text;
+                f.offset = offset;
+                f.fall = fall;
+                f.dir = random.nextBoolean() ? 1f : -1f;
+                float speed = SPEEDS[Math.floorMod(getInt("speed", 1), 3)];
+                f.dur = (fall ? 0.7f : 0.32f) / speed;
+                f.t0 = SystemClock.uptimeMillis() / 1000.0;
+                android.widget.TextView tv = new android.widget.TextView(view.getContext());
+                tv.setText(ch);
+                tv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, view.getTextSize());
+                tv.setTypeface(view.getTypeface());
+                tv.setTextColor(view.getCurrentTextColor());
+                tv.setIncludeFontPadding(false);
+                tv.setAlpha(0f);
+                overlay.addView(tv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                tv.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+                tv.setPivotX(tv.getMeasuredWidth() / 2f);
+                tv.setPivotY(tv.getMeasuredHeight() / 2f);
+                f.tv = tv;
+                f.baseline = tv.getBaseline();
+                f.w = tv.getMeasuredWidth();
+                if (fall) {
+                    float[] o = pointAt(view, offset);
+                    if (o == null) {
+                        overlay.removeView(tv);
+                        return;
+                    }
+                    f.ex = o[0] + xAdv;
+                    f.ey = o[1];
+                } else {
+                    float[] kp = keyboardPoint(ch);
+                    f.sx = kp[0] - f.w / 2f;
+                    f.sy = kp[1];
+                    if (getHideReal()) {
+                        f.span = new ForegroundColorSpan(0);
+                        text.setSpan(f.span, offset, offset + 1, 33);
+                    }
+                }
+                flyers.add(f);
+            } catch (Throwable t) {
+                FileLog.e(t);
+            }
+        }
+
+        private void removeFlyer(Flyer f) {
+            try {
+                if (f.tv != null && f.tv.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) f.tv.getParent()).removeView(f.tv);
+                }
+                if (f.span != null && f.text != null) {
+                    f.text.removeSpan(f.span);
+                }
+            } catch (Throwable t) {
+                FileLog.e(t);
+            }
+        }
+
+        private boolean stepFlyer(Flyer f, double now) {
+            float t = (float) ((now - f.t0) / f.dur);
+            if (t < 0) {
+                return true;
+            }
+            if (t >= 1f) {
+                removeFlyer(f);
+                return false;
+            }
+            if (f.fall) {
+                float p = t;
+                f.tv.setTranslationX(f.ex + f.dir * dp(18) * p);
+                f.tv.setTranslationY(f.ey - f.baseline + dp(54) * p * p);
+                f.tv.setRotation(f.dir * 60f * p);
+                f.tv.setAlpha(1f - p);
+                f.tv.setScaleX(1f - 0.3f * p);
+                f.tv.setScaleY(1f - 0.3f * p);
+                return true;
+            }
+            int off = f.offset;
+            if (f.span != null && f.text != null) {
+                int s = f.text.getSpanStart(f.span);
+                if (s >= 0) {
+                    off = s;
+                }
+            }
+            float[] o = pointAt(f.view, off);
+            if (o == null) {
+                removeFlyer(f);
+                return false;
+            }
+            float e = easeOut(t);
+            float x = f.sx + (o[0] - f.sx) * e;
+            float y = f.sy + (o[1] - f.sy) * e - (float) Math.sin(Math.PI * t) * dp(34);
+            f.tv.setTranslationX(x);
+            f.tv.setTranslationY(y - f.baseline);
+            float sc = 1.5f - 0.5f * e;
+            f.tv.setScaleX(sc);
+            f.tv.setScaleY(sc);
+            f.tv.setRotation((1f - e) * f.dir * 24f);
+            f.tv.setAlpha(Math.min(1f, 0.25f + t * 1.6f));
+            return true;
+        }
 
         private float dp(float v) {
             return v * density;
@@ -457,6 +589,30 @@ public class YfeeBrickTyping {
                 return;
             }
             ensureOverlay(view);
+            if (Math.floorMod(getInt("fly_mode", 2), 3) == 2) { // @yfeeeee: целые буквы летят с клавиатуры
+                if (!removed.isEmpty() && inserted.isEmpty()) {
+                    float xAdv = 0;
+                    for (int k = 0; k < removed.length() && flyers.size() < 24; k++) {
+                        String ch = String.valueOf(removed.charAt(k));
+                        float w = view.getPaint().measureText(ch);
+                        if (!ch.trim().isEmpty()) {
+                            spawnFlyer(view, text, pfx, ch, xAdv, true);
+                        }
+                        xAdv += w;
+                    }
+                }
+                for (int k = 0; k < inserted.length() && flyers.size() < 40; k++) {
+                    String ch = String.valueOf(inserted.charAt(k));
+                    if (!ch.trim().isEmpty()) {
+                        spawnFlyer(view, text, pfx + k, ch, 0, false);
+                    }
+                }
+                if (!flyers.isEmpty() && !ticking) {
+                    ticking = true;
+                    AndroidUtilities.runOnUIThread(tickRunnable, 16);
+                }
+                return;
+            }
             Theme theme = currentTheme();
             float speed = SPEEDS[Math.floorMod(getInt("speed", 1), 3)];
             float cell = dp(CELL_DP[Math.floorMod(getInt("size", 1), 3)]);
@@ -503,7 +659,7 @@ public class YfeeBrickTyping {
             L.offset = offset;
             L.t0 = t0;
             L.speed = speed;
-            L.mode = Math.floorMod(getInt("fly_mode", 0), 2);
+            L.mode = Math.floorMod(getInt("fly_mode", 2), 3) % 2;
             L.settleCol = theme.settle;
             float[] kp = keyboardPoint(ch);
             L.kx = kp[0];
@@ -634,6 +790,16 @@ public class YfeeBrickTyping {
                 }
                 letters.clear();
                 letters.addAll(alive);
+                if (!flyers.isEmpty()) {
+                    ArrayList<Flyer> keep = new ArrayList<>();
+                    for (Flyer f : flyers) {
+                        if (stepFlyer(f, now)) {
+                            keep.add(f);
+                        }
+                    }
+                    flyers.clear();
+                    flyers.addAll(keep);
+                }
                 errors = 0;
             } catch (Throwable t) {
                 errors++;
@@ -643,7 +809,7 @@ public class YfeeBrickTyping {
                     return;
                 }
             }
-            if (!letters.isEmpty()) {
+            if (!letters.isEmpty() || !flyers.isEmpty()) {
                 AndroidUtilities.runOnUIThread(tickRunnable, 16);
             } else {
                 ticking = false;
@@ -789,6 +955,10 @@ public class YfeeBrickTyping {
                 finish(L);
             }
             letters.clear();
+            for (Flyer f : flyers) {
+                removeFlyer(f);
+            }
+            flyers.clear();
             ticking = false;
             dropOverlay();
             setEnabled(false);
