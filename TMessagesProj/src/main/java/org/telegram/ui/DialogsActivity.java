@@ -11211,6 +11211,31 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     private ArrayList<TLRPC.Dialog> botShareDialogs;
 
     @NonNull
+    private ArrayList<TLRPC.Dialog> yfeeSrc, yfeeOut;
+    private int yfeeSrcSize = -1;
+
+    // @yfeeeee: список без строки «Архив» (копия кешируется, пока исходный список не изменился)
+    private ArrayList<TLRPC.Dialog> yfeeWithoutArchive(ArrayList<TLRPC.Dialog> src) {
+        boolean has = false;
+        for (int i = 0, n = Math.min(src.size(), 3); i < n; i++) {
+            if (src.get(i) instanceof TLRPC.TL_dialogFolder) {
+                has = true;
+                break;
+            }
+        }
+        if (!has) {
+            return src;
+        }
+        ArrayList<TLRPC.Dialog> out = new ArrayList<>(src.size());
+        for (int i = 0; i < src.size(); i++) {
+            TLRPC.Dialog d = src.get(i);
+            if (!(d instanceof TLRPC.TL_dialogFolder)) {
+                out.add(d);
+            }
+        }
+        return out;
+    }
+
     public ArrayList<TLRPC.Dialog> getDialogsArray(int currentAccount, int dialogsType, int folderId, boolean frozen) {
         if (frozen && frozenDialogsList != null) {
             return frozenDialogsList;
@@ -11219,6 +11244,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (dialogsType == DIALOGS_TYPE_DEFAULT) {
             if (folderId == 0 && isAllChatsUnreadOnlyList()) {
                 return messagesController.dialogsUnreadOnly;
+            }
+            if (folderId == 0 && org.telegram.messenger.YfeeLook.hideArchive()) {
+                return yfeeWithoutArchive(messagesController.getDialogs(0));
             }
             return messagesController.getDialogs(folderId);
         } else if (dialogsType == DIALOGS_TYPE_WIDGET || dialogsType == DIALOGS_TYPE_IMPORT_HISTORY) {

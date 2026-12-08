@@ -6270,6 +6270,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     public void yfeeApplyGhost(MessageObject m) {
         boolean ghost = m != null && org.telegram.messenger.YfeeSaved.isGhost(currentAccount, m.getDialogId(), m.getId());
         yfeeGhostOn = ghost;
+        int tilt = org.telegram.messenger.YfeeLook.tilt();
+        float want = tilt == 0 || m == null ? 0f : (m.isOutOwner() ? tilt : -tilt) * 0.35f;
+        if (getRotation() != want) {
+            setRotation(want);
+        }
         setAlpha(1f); // setAlpha сам умножает на 0.5 для удалённых: анимации чата не сбрасывают прозрачность
     }
 

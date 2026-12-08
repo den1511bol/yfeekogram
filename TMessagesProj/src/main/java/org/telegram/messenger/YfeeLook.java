@@ -138,6 +138,32 @@ public class YfeeLook {
         }
     }
 
+    // ---- расположение и формы ----
+    public static boolean hideArchive() {
+        return getBool("hide_archive", false);
+    }
+
+    /** 0 — круг, 1 — мягкий квадрат, 2 — почти квадрат. */
+    public static int avatarShape() {
+        return Math.max(0, Math.min(2, getInt("avatar_shape", 0)));
+    }
+
+    public static int shapedRadius(int round) {
+        switch (avatarShape()) {
+            case 1:
+                return round * 55 / 100;
+            case 2:
+                return round * 22 / 100;
+            default:
+                return round;
+        }
+    }
+
+    /** Наклон сообщений в градусах (0..6): свои вправо, чужие влево. */
+    public static int tilt() {
+        return Math.max(0, Math.min(6, getInt("msg_tilt", 0)));
+    }
+
     public static void resetColors() {
         for (Item it : ITEMS) {
             setColor(it.id, "");
