@@ -189,6 +189,21 @@ public class YfeeSaved {
         return GHOSTS.contains(key(account, uid, mid));
     }
 
+    /** Читаем список удалённых заранее, в фоне, чтобы переписка не ждала базу. */
+    public static void preloadAll() {
+        try {
+            EXECUTOR.execute(() -> {
+                for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+                    if (UserConfig.getInstance(a).isClientActivated()) {
+                        loadGhosts(a);
+                    }
+                }
+            });
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+    }
+
     private static void loadGhosts(final int account) {
         if (!GHOSTS_LOADED.add(account)) {
             return;

@@ -56,16 +56,27 @@ public class YfeeMedia {
     }
 
     /** @yfeeeee: игнорировать запрет копирования и пересылки (защита контента) в чужих чатах. */
+    private static volatile int protectCache = -1;
+
     public static boolean ignoreProtect() {
+        int c = protectCache;
+        if (c >= 0) {
+            return c == 1;
+        }
         try {
             SharedPreferences s = p();
-            return s == null || s.getBoolean("ignore_protect", true);
+            boolean v = s == null || s.getBoolean("ignore_protect", true);
+            if (s != null) {
+                protectCache = v ? 1 : 0;
+            }
+            return v;
         } catch (Throwable t) {
             return true;
         }
     }
 
     public static void setIgnoreProtect(boolean v) {
+        protectCache = v ? 1 : 0;
         SharedPreferences s = p();
         if (s != null) {
             s.edit().putBoolean("ignore_protect", v).apply();

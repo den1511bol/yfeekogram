@@ -1,0 +1,180 @@
+/*
+ * «Сейчас играет»: берём трек из активной медиасессии телефона (Spotify, YouTube Music, любой плеер)
+ * и показываем в своём профиле. Ничего никуда не отправляется. Разработчик: @yfeeeee
+ */
+package org.telegram.messenger;
+
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSessionManager;
+import android.media.session.PlaybackState;
+import android.provider.Settings;
+import android.text.TextUtils;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class YfeeNowPlaying {
+    private static volatile String text;
+    private static final CopyOnWriteArrayList<Runnable> listeners = new CopyOnWriteArrayList<>();
+    private static final ArrayList<MediaController> controllers = new ArrayList<>();
+    private static final ArrayList<MediaController.Callback> callbacks = new ArrayList<>();
+    private static MediaSessionManager manager;
+    private static MediaSessionManager.OnActiveSessionsChangedListener sessionsListener;
+    private static ComponentName component;
+    private static SharedPreferences prefs;
+
+    private static SharedPreferences p() {
+        if (prefs == null && ApplicationLoader.applicationContext != null) {
+            prefs = ApplicationLoader.applicationContext.getSharedPreferences("yfee_music", Context.MODE_PRIVATE);
+        }
+        return prefs;
+    }
+
+    public static boolean isEnabled() {
+        SharedPreferences s = p();
+        return s == null || s.getBoolean("enabled", true);
+    }
+
+    public static void setEnabled(boolean v) {
+        SharedPreferences s = p();
+        if (s != null) {
+            s.edit().putBoolean("enabled", v).apply();
+        }
+        notifyChanged();
+    }
+
+    public static boolean hasAccess() {
+        try {
+            Context c = ApplicationLoader.applicationContext;
+            String flat = Settings.Secure.getString(c.getContentResolver(), "enabled_notification_listeners");
+            return flat != null && flat.contains(c.getPackageName());
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    public static android.content.Intent accessIntent() {
+        return new android.content.Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+    }
+
+    /** Строка «Исполнитель — Трек», если что-то играет сейчас, иначе null. */
+    public static String current() {
+        return isEnabled() ? text : null;
+    }
+
+    /** Для строки статуса в своём профиле: «♫ трек» вместо «в сети», если играет музыка. */
+    public static String statusOr(String fallback) {
+        String t = current();
+        return TextUtils.isEmpty(t) ? fallback : "♫ " + t;
+    }
+
+    public static void addListener(Runnable r) {
+        listeners.addIfAbsent(r);
+    }
+
+    public static void removeListener(Runnable r) {
+        listeners.remove(r);
+    }
+
+    private static void notifyChanged() {
+        for (Runnable r : listeners) {
+            AndroidUtilities.runOnUIThread(r);
+        }
+    }
+
+    static synchronized void attach(Context ctx) {
+        try {
+            manager = (MediaSessionManager) ctx.getSystemService(Context.MEDIA_SESSION_SERVICE);
+            component = new ComponentName(ctx, YfeeNowPlayingService.class);
+            sessionsListener = list -> rebuild(list);
+            manager.addOnActiveSessionsChangedListener(sessionsListener, component);
+            rebuild(manager.getActiveSessions(component));
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+    }
+
+    static synchronized void detach() {
+        try {
+            if (manager != null && sessionsListener != null) {
+                manager.removeOnActiveSessionsChangedListener(sessionsListener);
+            }
+            clearControllers();
+            text = null;
+            notifyChanged();
+        } catch (Throwable t) {
+            FileLog.e(t);
+        }
+    }
+
+    private static void clearControllers() {
+        for (int i = 0; i < controllers.size(); i++) {
+            try {
+                controllers.get(i).unregisterCallback(callbacks.get(i));
+            } catch (Throwable ignore) {
+            }
+        }
+        controllers.clear();
+        callbacks.clear();
+    }
+
+    private static synchronized void rebuild(List<MediaController> list) {
+        clearControllers();
+        if (list != null) {
+            for (MediaController c : list) {
+                MediaController.Callback cb = new MediaController.Callback() {
+                    @Override
+                    public void onMetadataChanged(MediaMetadata metadata) {
+                        recompute();
+                    }
+
+                    @Override
+                    public void onPlaybackStateChanged(PlaybackState state) {
+                        recompute();
+                    }
+                };
+                try {
+                    c.registerCallback(cb);
+                    controllers.add(c);
+                    callbacks.add(cb);
+                } catch (Throwable t) {
+                    FileLog.e(t);
+                }
+            }
+        }
+        recompute();
+    }
+
+    private static synchronized void recompute() {
+        String found = null;
+        for (MediaController c : controllers) {
+            try {
+                PlaybackState st = c.getPlaybackState();
+                if (st == null || st.getState() != PlaybackState.STATE_PLAYING) {
+                    continue;
+                }
+                MediaMetadata md = c.getMetadata();
+                if (md == null) {
+                    continue;
+                }
+                String title = md.getString(MediaMetadata.METADATA_KEY_TITLE);
+                String artist = md.getString(MediaMetadata.METADATA_KEY_ARTIST);
+                if (TextUtils.isEmpty(title)) {
+                    continue;
+                }
+                found = TextUtils.isEmpty(artist) ? title : artist + " — " + title;
+                break;
+            } catch (Throwable ignore) {
+            }
+        }
+        if (!TextUtils.equals(found, text)) {
+            text = found;
+            notifyChanged();
+        }
+    }
+}

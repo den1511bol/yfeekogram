@@ -65,9 +65,17 @@ public class YfeeFun {
         put("Updating", "обновляется, как хуй по утрам...", "накачивается данными...");
     }
 
+    private static volatile long enabledAt;
+    private static volatile boolean enabledCached = true;
+
     public static boolean isEnabled() {
         try {
-            return YfeeLook.getBool("fun_status", true);
+            long now = android.os.SystemClock.uptimeMillis();
+            if (now - enabledAt > 2000) {
+                enabledCached = YfeeLook.getBool("fun_status", true);
+                enabledAt = now;
+            }
+            return enabledCached;
         } catch (Throwable t) {
             return false;
         }
@@ -75,9 +83,6 @@ public class YfeeFun {
 
     /** Подмена строки по её имени (или номеру ресурса), либо null, если подменять нечего. */
     public static String override(String key, int res) {
-        if (!isEnabled()) {
-            return null;
-        }
         if (key == null && res != 0) {
             key = nameOf(res);
         }
@@ -85,14 +90,14 @@ public class YfeeFun {
             return null;
         }
         String[] v = MAP.get(key);
-        if (v == null || v.length == 0) {
+        if (v == null || v.length == 0 || !isEnabled()) {
             return null;
         }
         int i = (int) (((System.currentTimeMillis() / 20000L) + (key.replace("Is", "").hashCode() & 0x7fffffff)) % v.length);
         return v[i];
     }
 
-    private static final HashMap<Integer, String> NAMES = new HashMap<>();
+    private static final java.util.concurrent.ConcurrentHashMap<Integer, String> NAMES = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static String nameOf(int res) {
         try {

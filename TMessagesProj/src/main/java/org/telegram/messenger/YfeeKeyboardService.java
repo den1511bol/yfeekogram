@@ -29,7 +29,7 @@ public class YfeeKeyboardService extends InputMethodService {
     public static final String[] THEME_NAMES = {"Красная ночь", "Чёрная", "Светлая"};
     public static final String[] HEIGHT_NAMES = {"Компактная", "Обычная", "Высокая"};
     public static final String[] LANG_NAMES = {"Русский", "English"};
-    private static final float[] HEIGHT_DP = {44f, 50f, 58f};
+    private static final float[] HEIGHT_DP = {48f, 54f, 62f};
     // фон, клавиша, нажатая, служебная, текст, акцент
     private static final int[][] COLORS = {
             {0xFF150507, 0xFF2D0B0E, 0xFF4A1218, 0xFF220809, 0xFFDBABAF, 0xFFD92B3A},
@@ -270,13 +270,52 @@ public class YfeeKeyboardService extends InputMethodService {
 
         private float lift;
         private int bottomInset;
+        private boolean lpFired;
+
+        /** Долгое нажатие: ё на «е», ъ на «ь». */
+        private String altFor(Key k) {
+            if (k == null || syms || lang != 0 || k.code <= 0) {
+                return null;
+            }
+            if (k.label.equals("е")) {
+                return "ё";
+            }
+            if (k.label.equals("ь")) {
+                return "ъ";
+            }
+            return null;
+        }
+
+        private final Runnable longPress = new Runnable() {
+            @Override
+            public void run() {
+                String alt = altFor(pressed);
+                InputConnection ic = ime.getCurrentInputConnection();
+                if (alt == null || ic == null) {
+                    return;
+                }
+                lpFired = true;
+                if ((shift || caps) && !syms) {
+                    alt = alt.toUpperCase();
+                }
+                ic.commitText(alt, 1);
+                if (shift && !caps) {
+                    shift = false;
+                }
+                if (getBool("vibrate", true)) {
+                    performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                }
+                invalidate();
+                ime.updateSuggestions();
+            }
+        };
 
         KbView(YfeeKeyboardService ime) {
             super(ime);
             this.ime = ime;
             float d = getResources().getDisplayMetrics().density;
-            gap = 5 * d;
-            pad = 4 * d;
+            gap = 4 * d;
+            pad = 3 * d;
             lift = 6 * d;
             // @yfeeeee: клавиатура не должна уходить под кнопки навигации
             try {
@@ -333,10 +372,10 @@ public class YfeeKeyboardService extends InputMethodService {
                 addChars(r3, ".,?!'");
                 r3.add(new Key("⌫", DEL, 1.5f));
             } else if (lang == 0) {
-                addChars(r1, "йцукенгшщзхъ");
+                addChars(r1, "йцукенгшщзх");
                 addChars(r2, "фывапролджэ");
                 r3.add(new Key("⇧", SHIFT, 1.4f));
-                addChars(r3, "ячсмитьбюё");
+                addChars(r3, "ячсмитьбю");
                 r3.add(new Key("⌫", DEL, 1.4f));
             } else {
                 addChars(r1, "qwertyuiop");
@@ -347,12 +386,12 @@ public class YfeeKeyboardService extends InputMethodService {
                 addChars(r3, "zxcvbnm");
                 r3.add(new Key("⌫", DEL, 1.5f));
             }
-            r4.add(new Key(syms ? (lang == 0 ? "АБВ" : "ABC") : "?123", SYMS, 1.4f));
-            r4.add(new Key(lang == 0 ? "RU" : "EN", LANG, 1.1f));
-            r4.add(new Key(",", ',', 1f));
-            r4.add(new Key("", SPACE, 4.2f));
-            r4.add(new Key(".", '.', 1f));
-            r4.add(new Key("↵", ENTER, 1.6f));
+            r4.add(new Key(syms ? (lang == 0 ? "АБВ" : "ABC") : "?123", SYMS, 1.7f));
+            r4.add(new Key(lang == 0 ? "RU" : "EN", LANG, 1.4f));
+            r4.add(new Key(",", ',', 1.2f));
+            r4.add(new Key("", SPACE, 3.6f));
+            r4.add(new Key(".", '.', 1.2f));
+            r4.add(new Key("↵", ENTER, 1.8f));
             rows.add(r1);
             rows.add(r2);
             rows.add(r3);
@@ -418,6 +457,15 @@ public class YfeeKeyboardService extends InputMethodService {
                     text.setColor(k.code == ENTER ? 0xFFFFFFFF : c[4]);
                     float ty = k.rect.centerY() - (text.descent() + text.ascent()) / 2f;
                     canvas.drawText(label, k.rect.centerX(), ty, text);
+                    String alt = altFor(k);
+                    if (alt != null) {
+                        float sz = text.getTextSize();
+                        text.setTextSize(sz * 0.5f);
+                        text.setAlpha(150);
+                        canvas.drawText(alt, k.rect.right - k.rect.width() * 0.2f, k.rect.top + sz * 0.5f, text);
+                        text.setTextSize(sz);
+                        text.setAlpha(255);
+                    }
                 }
             }
         }
@@ -447,6 +495,10 @@ public class YfeeKeyboardService extends InputMethodService {
                             ime.updateSuggestions();
                             handler.postDelayed(repeat, 380);
                         }
+                        lpFired = false;
+                        if (altFor(pressed) != null) {
+                            handler.postDelayed(longPress, 380);
+                        }
                     }
                     invalidate();
                     return true;
@@ -454,6 +506,7 @@ public class YfeeKeyboardService extends InputMethodService {
                 case MotionEvent.ACTION_MOVE: {
                     if (pressed != null && !pressed.rect.contains(e.getX(), e.getY())) {
                         handler.removeCallbacks(repeat);
+                        handler.removeCallbacks(longPress);
                         pressed = null;
                         invalidate();
                     }
@@ -461,10 +514,11 @@ public class YfeeKeyboardService extends InputMethodService {
                 }
                 case MotionEvent.ACTION_UP: {
                     handler.removeCallbacks(repeat);
+                    handler.removeCallbacks(longPress);
                     Key k = pressed;
                     pressed = null;
                     invalidate();
-                    if (k != null && k.code != DEL) {
+                    if (k != null && k.code != DEL && !lpFired) {
                         try {
                             handle(k);
                         } catch (Throwable t) {
@@ -476,6 +530,7 @@ public class YfeeKeyboardService extends InputMethodService {
                 }
                 case MotionEvent.ACTION_CANCEL: {
                     handler.removeCallbacks(repeat);
+                    handler.removeCallbacks(longPress);
                     pressed = null;
                     invalidate();
                     return true;

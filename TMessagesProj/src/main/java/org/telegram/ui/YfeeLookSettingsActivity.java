@@ -33,7 +33,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
     // строки: 0 заголовок «Наборы», 1 набор, 2 сброс цветов, 3 заголовок «Цвета», [ITEMS], затем заголовок «Прочее»,
     // секунды, полная дата правки, скругление, инфо
-    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
+    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowMusic, rowMusicAccess, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -63,6 +63,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowPhone = r++;
         rowOnce = r++;
         rowProtect = r++;
+        rowMusic = r++;
+        rowMusicAccess = r++;
         rowPatList = r++;
         rowPatOther = r++;
         rowBlocks = r++;
@@ -179,6 +181,15 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         } else if (row == rowPhone) {
             YfeeLook.setBool("hide_phone", !YfeeLook.getBool("hide_phone", true));
             adapter.notifyDataSetChanged();
+        } else if (row == rowMusic) {
+            org.telegram.messenger.YfeeNowPlaying.setEnabled(!org.telegram.messenger.YfeeNowPlaying.isEnabled());
+            adapter.notifyDataSetChanged();
+        } else if (row == rowMusicAccess) {
+            try {
+                getParentActivity().startActivity(org.telegram.messenger.YfeeNowPlaying.accessIntent());
+            } catch (Throwable t) {
+                android.widget.Toast.makeText(getParentActivity(), "Откройте: Настройки → Уведомления → Доступ к уведомлениям → Yfeekogram", android.widget.Toast.LENGTH_LONG).show();
+            }
         } else if (row == rowProtect) {
             org.telegram.messenger.YfeeMedia.setIgnoreProtect(!org.telegram.messenger.YfeeMedia.ignoreProtect());
             adapter.notifyDataSetChanged();
@@ -327,6 +338,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndCheck("Плывущий узор (анимация, чуть больше батареи)", YfeeLook.getBool("pat_anim", false), true);
                 } else if (position == rowPhone) {
                     c.setTextAndCheck("Скрывать номер телефона", YfeeLook.getBool("hide_phone", true), true);
+                } else if (position == rowMusic) {
+                    c.setTextAndCheck("Показывать играющую музыку в своём профиле", org.telegram.messenger.YfeeNowPlaying.isEnabled(), true);
                 } else if (position == rowProtect) {
                     c.setTextAndCheck("Игнорировать запрет копирования и пересылки", org.telegram.messenger.YfeeMedia.ignoreProtect(), true);
                 } else if (position == rowOnce) {
@@ -350,6 +363,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndValue("Применить готовый набор", "", true);
                 } else if (position == rowReset) {
                     c.setTextAndValue("Сбросить все цвета", "", true);
+                } else if (position == rowMusicAccess) {
+                    c.setTextAndValue("Доступ для «сейчас играет»", org.telegram.messenger.YfeeNowPlaying.hasAccess() ? "выдан" : "не выдан, нажми", true);
                 } else if (position == rowWallPreset) {
                     c.setTextAndValue("Обои Yfeekogram (одно нажатие)", "значок в родных цветах", true);
                 } else if (position == rowPatType) {
@@ -384,7 +399,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         @Override
         public int getItemViewType(int p) {
             if (p == 0 || p == rowColorsHeader || p == rowMiscHeader || p == rowPatHeader) return T_HEADER;
-            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPhone || p == rowOnce || p == rowProtect || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
+            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPhone || p == rowOnce || p == rowProtect || p == rowMusic || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
             if (p == rowInfo) return T_INFO;
             return T_VALUE;
         }

@@ -9828,9 +9828,19 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    private final Runnable yfeeMusicUpdate = () -> {
+        try {
+            if (userId == getUserConfig().getClientUserId()) {
+                updateProfileData(false);
+            }
+        } catch (Throwable ignore) {
+        }
+    };
+
     @Override
     public void onResume() {
         super.onResume();
+        org.telegram.messenger.YfeeNowPlaying.addListener(yfeeMusicUpdate); // @yfeeeee
         if (sharedMediaLayout != null) {
             sharedMediaLayout.onResume();
         }
@@ -9880,6 +9890,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onPause() {
         super.onPause();
+        org.telegram.messenger.YfeeNowPlaying.removeListener(yfeeMusicUpdate);
         if (undoView != null) {
             undoView.hide(true, 0);
         }
@@ -11790,7 +11801,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (userInfo != null && userInfo.stars_rating != null && userInfo.stars_rating.stars < 0) {
                         newString2 = getString(R.string.StarRatingLevelNegative).toLowerCase(Locale.ROOT);
                     } else {
-                        newString2 = LocaleController.getString(R.string.Online);
+                        newString2 = org.telegram.messenger.YfeeNowPlaying.statusOr(LocaleController.getString(R.string.Online));
                     }
                 }
             } else if (user.id == UserObject.VERIFY) {
@@ -11946,7 +11957,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (userInfo != null && userInfo.stars_rating != null && userInfo.stars_rating.stars < 0) {
                         newString2 = getString(R.string.StarRatingLevelNegative).toLowerCase(Locale.ROOT);
                     } else {
-                        newString2 = LocaleController.getString(R.string.Online);
+                        newString2 = org.telegram.messenger.YfeeNowPlaying.statusOr(LocaleController.getString(R.string.Online));
                     }
                 }
                 photoDescriptionText = LocaleController.getString(R.string.FallbackTooltip);
