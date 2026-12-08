@@ -36862,40 +36862,7 @@ public class ChatActivity extends BaseFragment implements
             return;
         }
         final long did = getDialogId();
-        final String[] names = {"Прочитано", "Печатает", "Голосовые и кружки"};
-        final int[] kinds = {YfeeGhost.READ, YfeeGhost.TYPING, YfeeGhost.CONTENTS};
-        final CharSequence[] items = new CharSequence[2 + kinds.length];
-        items[0] = "Призрак: " + (YfeeGhost.isEnabled() ? "включён (нажми, чтобы выключить)" : "выключен (нажми, чтобы включить)");
-        for (int i = 0; i < kinds.length; i++) {
-            int o = YfeeGhost.getOverride(kinds[i], did);
-            String state = o == YfeeGhost.HIDE ? "скрывать здесь" : o == YfeeGhost.SHOW ? "показывать здесь" : "как в общих";
-            items[i + 1] = names[i] + ": " + state;
-        }
-        String gid = YfeeGhost.getGroupOf(did);
-        String gname = "нет";
-        for (YfeeGhost.Group g : YfeeGhost.getGroups()) {
-            if (g.id.equals(gid)) {
-                gname = g.name;
-            }
-        }
-        items[1 + kinds.length] = "Группа: " + gname;
-        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-        builder.setTitle("Призрак в этом чате");
-        builder.setItems(items, (dialog, which) -> {
-            if (which == 0) {
-                YfeeGhost.setEnabled(!YfeeGhost.isEnabled());
-            } else if (which == 1 + kinds.length) {
-                showYfeeGroupChooser(did);
-                return;
-            } else {
-                int k = kinds[which - 1];
-                int next = (YfeeGhost.getOverride(k, did) + 1) % 3; // по умолчанию, скрывать, показывать
-                YfeeGhost.setOverride(k, did, next);
-            }
-            showYfeeGhostDialog();
-        });
-        builder.setNegativeButton("Готово", null);
-        showDialog(builder.create());
+        org.telegram.ui.Components.YfeeGhostSheet.show(this, did, () -> showYfeeGroupChooser(did));
     }
 
     private void showYfeeGroupChooser(long did) {
