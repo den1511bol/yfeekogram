@@ -231,7 +231,7 @@ public class YfeeNowPlayingNet {
                 KeyPairHolder k = keys();
                 long ts = System.currentTimeMillis();
                 String sig = k.sign("get:v1:" + me + ":" + uid + ":" + ts);
-                String u = server() + "/v1/np/" + uid + "?viewer=" + me + "&ts=" + ts + "&sig=" + URLEncoder.encode(sig, "UTF-8");
+                String u = server() + "/v1/np/" + uid + "?viewer=" + me + "&ts=" + ts + "&sig=" + URLEncoder.encode(sig, "UTF-8") + "&pk=" + URLEncoder.encode(k.pub, "UTF-8");
                 HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
                 c.setConnectTimeout(8000);
                 c.setReadTimeout(8000);

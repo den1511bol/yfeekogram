@@ -86,7 +86,9 @@ http.createServer(async (req, res) => {
     if (req.method === 'GET' && m) {
       const uid = m[1], viewer = url.searchParams.get('viewer'), ts = Number(url.searchParams.get('ts')), sig = url.searchParams.get('sig') || '';
       if (!isUid(viewer) || !Number.isFinite(ts) || Math.abs(Date.now() - ts) > SKEW_MS) return send(res, 400, { error: 'bad' });
-      const vk = keys[viewer];
+      let vk = keys[viewer];
+      const vpk = url.searchParams.get('pk');
+      if (!vk && vpk && verify(vpk, `get:v1:${viewer}:${uid}:${ts}`, sig)) { vk = vpk; keys[viewer] = vpk; saveKeys(); }
       if (!vk || !verify(vk, `get:v1:${viewer}:${uid}:${ts}`, sig)) return send(res, 403, { error: 'sig' });
       const t = tracks.get(uid);
       if (!t || Date.now() - t.ts > FRESH_MS || !t.playing) return send(res, 200, { playing: 0 });
