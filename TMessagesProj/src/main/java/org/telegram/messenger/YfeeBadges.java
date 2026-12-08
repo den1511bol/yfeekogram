@@ -205,7 +205,7 @@ public class YfeeBadges {
             SpannableStringBuilder sb = new SpannableStringBuilder(name);
             sb.append(' ');
             int start = sb.length();
-            sb.append(showNumber() ? "⚡#" + String.format(Locale.US, "%03d", n) : "⚡");
+            sb.append(showNumber() ? "#" + String.format(Locale.US, "%03d", n) : "#"); // без эмодзи, иначе Telegram подменит его своим
             sb.setSpan(new BadgeSpan(n, animateView), start, sb.length(), 33);
             return sb;
         } catch (Throwable t) {

@@ -361,6 +361,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         return openedDialogId;
     }
 
+    private ActionBarMenuItem yfeeGhostItem;
+
     public class ViewPage extends FrameLayout {
         public int pageAdditionalOffset;
         public DialogsRecyclerView listView;
@@ -3384,6 +3386,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         fragmentSearchFieldWatcher.setDoNotCloseAfterFieldEmpty();
 
         if (initialDialogsType == DIALOGS_TYPE_DEFAULT) {
+            yfeeGhostItem = menu.addItem(9101, R.drawable.msg_secret);
+            yfeeGhostItem.setAlpha(org.telegram.messenger.YfeeGhost.isEnabled() ? 1f : 0.4f);
+            yfeeGhostItem.setContentDescription("Режим призрака");
             optionsItem = menu.addItem(4, R.drawable.ic_ab_other);
             optionsItem.setContentDescription(LocaleController.getString(R.string.AccDescrMoreOptions));
             optionsItem.setOnClickListener(v -> {
@@ -3856,6 +3861,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     } else if (onlySelect || folderId != 0 || communityId != 0) {
                         finishFragment();
                     }
+                } else if (id == 9101) {
+                    boolean on = !org.telegram.messenger.YfeeGhost.isEnabled();
+                    org.telegram.messenger.YfeeGhost.setEnabled(on);
+                    if (yfeeGhostItem != null) {
+                        yfeeGhostItem.setAlpha(on ? 1f : 0.4f);
+                    }
+                    android.widget.Toast.makeText(getParentActivity(), on ? "Призрак включён" : "Призрак выключен", android.widget.Toast.LENGTH_SHORT).show();
                 } else if (id == 1) {
                     if (getParentActivity() == null) {
                         return;
