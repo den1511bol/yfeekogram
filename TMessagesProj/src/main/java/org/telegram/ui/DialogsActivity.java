@@ -4030,9 +4030,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             viewPage.addView(viewPage.progressView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER));
 
             viewPage.listView = new DialogsRecyclerView(context, viewPage);
-            if (org.telegram.messenger.YfeeLook.getBool("pat_list", true) && org.telegram.messenger.YfeeLook.patternType() != 0) {
-                viewPage.listView.setBackground(org.telegram.ui.Components.YfeePattern.asBackground(Theme.getColor(Theme.key_windowBackgroundWhite)));
-            }
+            viewPage.listView.setBackground(org.telegram.ui.Components.YfeePattern.asBackground(Theme.getColor(Theme.key_windowBackgroundWhite)));
             glassEngine.addScrolledView(viewPage.listView);
             viewPage.scroller = new RecyclerListViewScroller(viewPage.listView);
             viewPage.listView.setAllowStopHeaveOperations(true);

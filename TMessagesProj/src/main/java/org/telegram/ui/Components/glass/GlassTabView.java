@@ -129,6 +129,9 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
     }
 
     private static final RectF tmpRectF = new RectF();
+    private android.graphics.LinearGradient yfeeSelection;
+    private final android.graphics.Matrix yfeeSelectionMatrix = new android.graphics.Matrix();
+    private int yfeeSelectionColor;
 
     private boolean hasGestureSelectedOverride;
     private float gestureSelectedOverride;
@@ -154,13 +157,29 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
         if (selectedFactor > 0 && !skipDrawSelector) {
             final float alpha = AnimatorUtils.DECELERATE_INTERPOLATOR.getInterpolation(selectedFactor);
 
+            paintCounterBackground.setShader(null);
             paintCounterBackground.setColor(Theme.multAlpha(colorSelected, 0.09f * alpha));
+            if (org.telegram.messenger.YfeeLook.panelsEnabled() && getHeight() > 0) {
+                if (yfeeSelection == null || yfeeSelectionColor != colorSelected) {
+                    yfeeSelectionColor = colorSelected;
+                    yfeeSelection = new android.graphics.LinearGradient(0,0,0,1,
+                        new int[]{ColorUtils.setAlphaComponent(ColorUtils.blendARGB(colorSelected,0xFFFFFFFF,.25f),115),
+                            ColorUtils.setAlphaComponent(colorSelected,45),ColorUtils.setAlphaComponent(colorSelected,80)},
+                        new float[]{0f,.53f,1f}, android.graphics.Shader.TileMode.CLAMP);
+                }
+                yfeeSelectionMatrix.setScale(1,getHeight());
+                yfeeSelection.setLocalMatrix(yfeeSelectionMatrix);
+                paintCounterBackground.setColor(0xFFFFFFFF);
+                paintCounterBackground.setAlpha(Math.round(255*alpha*org.telegram.messenger.YfeeLook.effect("cosmic_depth",65)));
+                paintCounterBackground.setShader(yfeeSelection);
+            }
             tmpRectF.set(0, 0, viewWidth, getHeight());
             final float r = Math.min(tmpRectF.width(), tmpRectF.height()) / 2f;
             final float s = lerp(0.6f, 1, selectedFactor) * MathUtils.clamp(attachScale, 0, 1);
             canvas.save();
             canvas.scale(s, s, tmpRectF.centerX(), tmpRectF.centerY());
             canvas.drawRoundRect(tmpRectF, r, r, paintCounterBackground);
+            paintCounterBackground.setShader(null);
             canvas.restore();
         }
 

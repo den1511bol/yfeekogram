@@ -6266,6 +6266,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     private boolean yfeeGhostOn;
     private android.graphics.Paint yfeePillPaint;
     private android.graphics.Paint yfeePillText;
+    private final android.graphics.Paint yfeeQuotePaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
 
     public void yfeeApplyGhost(MessageObject m) {
         boolean ghost = m != null && org.telegram.messenger.YfeeSaved.isGhost(currentAccount, m.getDialogId(), m.getId());
@@ -6330,9 +6331,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     return;
                 }
                 x = b.right - w - dp(8);
-                y = b.top - h / 2f;
+                y = Math.max(dp(2), b.top + dp(2));
+                x = Math.max(b.left + dp(5), x);
             }
-            canvas.drawRoundRect(x, y, x + w, y + h, dp(4), dp(4), yfeePillPaint); // угловатая плашка
+            y = Math.max(dp(2), Math.min(y, getHeight() - h - dp(2)));
+            x = Math.max(dp(2), Math.min(x, getWidth() - w - dp(2)));
+            canvas.drawRoundRect(x, y, x + w, y + h, dp(7), dp(7), yfeePillPaint); // угловатая плашка
             yfeeDrawTrash(canvas, x + dp(10), y + h / 2f, dp(12), 0xFFFFFFFF);
             canvas.drawText(t, x + dp(19), y + h / 2f + dp(4), yfeePillText);
         } catch (Throwable ignore) {
@@ -20405,6 +20409,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 // draw reply background
                 leftRad = bottomRad; // line redesign
                 replyLine.setLoading(loading);
+                if (!currentMessageObject.shouldDrawWithoutBackground() && org.telegram.messenger.YfeeBubbleSkin.active() && replySelectorRect.width() > 0 && replySelectorRect.height() > 0) {
+                    int surface = currentMessageObject.isOutOwner() ? 0xFF240D16 : 0xFF0D0F18;
+                    yfeeQuotePaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(surface,
+                        Math.round(255 * org.telegram.messenger.YfeeLook.effect("cosmic_quote", 85) * alpha)));
+                    canvas.drawRoundRect(replySelectorRect, dp(5), dp(5), yfeeQuotePaint);
+                }
                 replyLine.drawBackground(canvas, replySelectorRect, leftRad, rightRad, bottomRad, alpha, isReplyQuote, currentMessageObject.shouldDrawWithoutBackground());
 
                 if (replySelector == null) {

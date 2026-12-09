@@ -95,6 +95,7 @@ public class YfeeLook {
         SharedPreferences s = p();
         if (s != null) {
             s.edit().putBoolean(key, v).apply();
+            patVersion++;
         }
     }
 
@@ -113,9 +114,10 @@ public class YfeeLook {
         setStr("pat_c2", "#e0192b");
         setInt("pat_type", 14);
         setInt("pat_alpha", 14);
-        // Keep the existing animation preference when applying a wallpaper preset.
+        // Respect explicit opt-out; otherwise the animation is enabled by default. @yfeeeee
         setBool("pat_chat", true);
         setBool("pat_list", true);
+        setBool("pat_other", true);
         refresh();
     }
 
@@ -126,7 +128,7 @@ public class YfeeLook {
         try {
             String slug = Theme.getSelectedBackgroundSlug();
             // «d» — обои Telegram по умолчанию, «t» — обои, вшитые в тему (у Yfeekogram они есть): оба заменяем
-            if (!getBool("wall_plain", true) || !(Theme.DEFAULT_BACKGROUND_SLUG.equals(slug) || Theme.THEME_BACKGROUND_SLUG.equals(slug))) {
+            if (!cosmicEnabled() || !getBool("wall_plain", true) || !(Theme.DEFAULT_BACKGROUND_SLUG.equals(slug) || Theme.THEME_BACKGROUND_SLUG.equals(slug))) {
                 return null;
             }
             int c = Theme.getColor(Theme.key_chat_wallpaper);
@@ -250,12 +252,33 @@ public class YfeeLook {
         return accentHsv;
     }
 
+    // Cosmetic controls only; explicit preferences are retained when classic mode is enabled. @yfeeeee
+    public static boolean cosmicEnabled() { return getBool("cosmic_enabled", true); }
+    public static boolean panelsEnabled() { return cosmicEnabled() && getBool("cosmic_panels", true); }
+    public static boolean showPeerProfile() { return getBool("cosmic_peer_profile", true); }
+    /** Switch appearance without deleting custom cosmetic preferences. @yfeeeee */
+    public static void applyInterfaceStyle(int mode) {
+        Theme.ThemeInfo target = Theme.getTheme(mode == 0 ? "Yfeekogram" : mode == 1 ? "Night" : "Blue");
+        if (target == null) return;
+        setBool("cosmic_enabled", mode == 0);
+        Theme.applyTheme(target);
+    }
+    public static float effect(String key, int fallback) {
+        return Math.max(0, Math.min(100, getInt(key, fallback))) / 100f;
+    }
+    public static boolean otherPatterns() { return cosmicEnabled() && getBool("pat_other", true); }
+    public static int readableSecondary(int color, int foreground) {
+        if (!cosmicEnabled()) return color;
+        return androidx.core.graphics.ColorUtils.blendARGB(color, foreground, effect("cosmic_contrast", 60) * .55f);
+    }
+
     public static boolean hasAccent() {
-        return accent() != null;
+        return cosmicEnabled() && accent() != null;
     }
 
     /** Синие цвета интерфейса перекрашиваются в тон акцента (яркость и насыщенность сохраняются). */
     public static int shiftBlue(int color) {
+        if (!cosmicEnabled()) return color;
         float[] a = accent();
         if (a == null) {
             return color;
@@ -277,6 +300,7 @@ public class YfeeLook {
             return;
         }
         ensureInit(s);
+        if (!cosmicEnabled()) return;
         for (Item it : ITEMS) {
             String hex = s.getString("c_" + it.id, "");
             if (hex.isEmpty()) {
@@ -290,6 +314,15 @@ public class YfeeLook {
             for (int k : it.keys) {
                 colors.put(k, c);
             }
+        }
+        // Keep semantic colors intact; increase the readability of secondary labels.
+        int fg = colors.get(Theme.key_windowBackgroundWhiteBlackText, Theme.getDefaultColor(Theme.key_windowBackgroundWhiteBlackText));
+        int[] labels = {Theme.key_windowBackgroundWhiteGrayText, Theme.key_windowBackgroundWhiteGrayText2,
+                Theme.key_windowBackgroundWhiteGrayText3, Theme.key_windowBackgroundWhiteGrayText4,
+                Theme.key_dialogTextGray2, Theme.key_chats_date, Theme.key_chats_message,
+                Theme.key_actionBarDefaultSubtitle};
+        for (int key : labels) {
+            colors.put(key, readableSecondary(colors.get(key, Theme.getDefaultColor(key)), fg));
         }
     }
 
@@ -327,7 +360,18 @@ public class YfeeLook {
     }
 
     public static int patternType() {
-        return getInt("pat_type", 14);
+        if (!cosmicEnabled()) return 0;
+        SharedPreferences s = p();
+        if (s != null && !s.getBoolean("cosmic_pattern_migrated", false)) {
+            SharedPreferences.Editor e = s.edit();
+            // The previous stock halftone survived app updates. Keep other selected patterns.
+            if (s.getInt("pat_type", 14) == 13) {
+                e.putInt("pat_type", 14).putBoolean("pat_other", true);
+            }
+            e.putBoolean("cosmic_pattern_migrated", true).apply();
+            patVersion++;
+        }
+        return Math.max(0, Math.min(14, getInt("pat_type", 14)));
     }
 
     public static int patternScale() {
@@ -361,7 +405,7 @@ public class YfeeLook {
     }
 
     public static boolean listBlocks() {
-        return getBool("list_blocks", true);
+        return cosmicEnabled() && getBool("list_blocks", true);
     }
 
     public static int patternColor() {

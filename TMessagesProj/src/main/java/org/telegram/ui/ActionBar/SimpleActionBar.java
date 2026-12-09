@@ -1043,7 +1043,7 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
     /* Back button */
 
     public void setBackButtonImage(int resId) {
-        setBackButtonDrawable(resId != 0 ? ContextCompat.getDrawable(getContext(), resId).mutate() : null);
+        setBackButtonDrawable(resId != 0 ? ContextCompat.getDrawable(getContext(), org.telegram.ui.Components.YfeeIcons.resolve(resId)).mutate() : null);
     }
 
     public void setBackButtonDrawable(@Nullable Drawable drawable) {
@@ -1054,7 +1054,7 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
 
     /** Changes the icon of the back button with a shrink/grow animation; the glass circle stays in place. */
     public void setBackButtonImageAnimated(int resId) {
-        final Drawable drawable = ContextCompat.getDrawable(getContext(), resId).mutate();
+        final Drawable drawable = ContextCompat.getDrawable(getContext(), org.telegram.ui.Components.YfeeIcons.resolve(resId)).mutate();
         final boolean hadBack = hasBackButton();
         backButton.replaceDrawable(drawable);
         if (!hadBack) {

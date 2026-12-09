@@ -245,6 +245,11 @@ public final class ProfileButtonsGlass {
         private final GlassSource simpleSource;
 
         private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint yfeeGloss = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Matrix yfeeGlossMatrix = new android.graphics.Matrix();
+        private final android.graphics.LinearGradient yfeeGlossGradient = new android.graphics.LinearGradient(0,0,0,1,
+                new int[]{0x55FFFFFF,0x0BFFFFFF,0x00000000,0x30000000},
+                new float[]{0f,.26f,.62f,1f}, Shader.TileMode.CLAMP);
         private final Paint dimPaint = new Paint();
         private RadialGradient gradient;
         private int gradientColor;
@@ -375,6 +380,14 @@ public final class ProfileButtonsGlass {
                 fillPaint.setShader(null);
                 fillPaint.setColor(Theme.multAlpha(buttonColor, alpha));
                 canvas.drawRect(left - outset, top - outset, right + outset, bottom + outset, fillPaint);
+            }
+            if (org.telegram.messenger.YfeeLook.panelsEnabled() && bottom > top) {
+                yfeeGlossMatrix.setScale(1, bottom-top+outset*2);
+                yfeeGlossMatrix.postTranslate(0,top-outset);
+                yfeeGlossGradient.setLocalMatrix(yfeeGlossMatrix);
+                yfeeGloss.setShader(yfeeGlossGradient);
+                yfeeGloss.setAlpha(Math.round(255 * alpha * org.telegram.messenger.YfeeLook.effect("cosmic_depth",65)));
+                canvas.drawRect(left-outset,top-outset,right+outset,bottom+outset,yfeeGloss);
             }
         }
     }

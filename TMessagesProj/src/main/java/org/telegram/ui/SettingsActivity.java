@@ -839,17 +839,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader("Yfeekogram"));
-        items.add(SettingCell.Factory.of(90, 0xFF8E5CF7, 0xFF6B3FD4, R.drawable.yfee_ui_ghost, "Режим призрака"));
-        items.add(SettingCell.Factory.of(91, 0xFFE0242F, 0xFF9A1520, R.drawable.yfee_ui_plugin, "Плагин: Кирпичный набор"));
-        items.add(SettingCell.Factory.of(92, 0xFF3D3D3D, 0xFF161616, R.drawable.yfee_ui_keyboard, "Клавиатура Yfeekogram"));
-        items.add(SettingCell.Factory.of(93, 0xFFB01E2A, 0xFF6B1018, R.drawable.yfee_ui_history, "Удалённые и изменённые"));
-        items.add(SettingCell.Factory.of(94, 0xFF5A5A5A, 0xFF2A2A2A, R.drawable.yfee_ui_key, "Дополнительные настройки клиента"));
-        items.add(SettingCell.Factory.of(95, 0xFFE0242F, 0xFFA3141F, R.drawable.yfee_ui_badge, "Значки Yfeekogram"));
-        items.add(SettingCell.Factory.of(96, 0xFFF0A030, 0xFFC27810, R.drawable.yfee_ui_heart, "Избранные реакции"));
-        items.add(SettingCell.Factory.of(97, 0xFFE0192B, 0xFF8A1220, R.drawable.yfee_ui_palette, "Внешний вид (цвета, время)"));
-        items.add(SettingCell.Factory.of(98, 0xFF30B060, 0xFF1C8040, R.drawable.yfee_ui_update, "Обновление приложения"));
-
-
+        items.add(SettingCell.Factory.of(99, 0xFFE62B49, 0xFF80132D, R.drawable.yfee_ui_palette,
+                "Настройки Yfeekogram", "Оформление, плагины, поддержка"));
         items.add(UItem.asShadow(null));
         items.add(UItem.asHeader(getString(R.string.SettingsHelp)));
         items.add(SettingCell.Factory.of(17, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.settings_ask, getString(R.string.AskAQuestion)));
@@ -1008,6 +999,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             }
             case 24: {
                 presentFragment(new RoundVideoSettingsActivity());
+                break;
+            }
+            case 99: {
+                presentFragment(new YfeeClientSettingsActivity());
                 break;
             }
             case 96: {
@@ -1410,7 +1405,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             titleView.setTranslationX(icon == 0 ? dp(2) : 0);
             subtitleView.setTranslationX(icon == 0 ? dp(2) : 0);
 
-            if (hasBackground) {
+            if (hasBackground && org.telegram.messenger.YfeeLook.panelsEnabled()) {
                 int accent = Theme.getColor(Theme.key_chats_actionBackground, resourcesProvider);
                 int surface = Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider);
                 iconBackground.setColor(androidx.core.graphics.ColorUtils.blendARGB(surface, accent, .52f),
@@ -1418,7 +1413,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             } else {
                 iconBackground.setColor(iconColorTop, iconColorBottom);
             }
-            iconView.setImageResource(icon);
+            iconView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(icon));
             titleView.setText(title);
             subtitleView.setVisibility((twoLines = !TextUtils.isEmpty(subtitle)) ? View.VISIBLE : View.GONE);
             subtitleView.setText(subtitle);
@@ -1453,7 +1448,11 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             }
 
             public void setColor(int topColor, int bottomColor) {
-                gradient = new LinearGradient(0, 0, 0, dp(28), new int[] { topColor, bottomColor }, new float[] { 0, 1 }, Shader.TileMode.CLAMP);
+                float depth = org.telegram.messenger.YfeeLook.panelsEnabled() ? org.telegram.messenger.YfeeLook.effect("cosmic_depth", 65) : 0;
+                gradient = new LinearGradient(0, 0, 0, dp(28), new int[] {
+                    androidx.core.graphics.ColorUtils.blendARGB(topColor, 0xFFFFFFFF, .33f * depth),
+                    topColor, bottomColor, androidx.core.graphics.ColorUtils.blendARGB(bottomColor, topColor, .20f * depth)
+                }, new float[] { 0, .23f, .76f, 1 }, Shader.TileMode.CLAMP);
                 paint.setShader(gradient);
             }
 
@@ -1463,11 +1462,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             }
 
             private void buildShell(float l, float t, float r, float b) {
-                float c = Math.min(dp(5), Math.min(r-l, b-t) * .23f);
+                float c = Math.min(dp(9), Math.min(r-l, b-t) * .34f);
                 shell.reset();
-                shell.moveTo(l+c,t); shell.lineTo(r-c,t); shell.lineTo(r,t+c);
-                shell.lineTo(r,b-c); shell.lineTo(r-c,b); shell.lineTo(l+c,b);
-                shell.lineTo(l,b-c); shell.lineTo(l,t+c); shell.close();
+                shell.addRoundRect(l,t,r,b,c,c,android.graphics.Path.Direction.CW);
             }
 
             @Override

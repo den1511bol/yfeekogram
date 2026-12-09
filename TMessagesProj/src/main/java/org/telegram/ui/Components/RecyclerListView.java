@@ -3835,9 +3835,30 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
     private final static Paint sectionBackgroundStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final static Path sectionBackgroundPath = new Path();
     private final static float[] radii = new float[8];
+    private static android.graphics.LinearGradient yfeePanelGradient;
+    private static final android.graphics.Matrix yfeePanelMatrix = new android.graphics.Matrix();
+    private static int yfeePanelBase, yfeePanelAccent;
+    private static float yfeePanelDepth;
     public static void drawBackgroundRect(Canvas canvas, RectF rect, float topRadius, float bottomRadius, float alpha, Theme.ResourcesProvider resourcesProvider) {
         sectionBackgroundPaint.setShadowLayer(0, 0, 0, 0);
-        sectionBackgroundPaint.setColor(multAlpha(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), alpha));
+        int base = Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider);
+        sectionBackgroundPaint.setShader(null);
+        sectionBackgroundPaint.setColor(multAlpha(base, alpha));
+        if (org.telegram.messenger.YfeeLook.panelsEnabled() && (resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark()) && rect.height() > 0) {
+            int accent = Theme.getColor(Theme.key_chats_actionBackground, resourcesProvider);
+            float depth = org.telegram.messenger.YfeeLook.effect("cosmic_depth", 65);
+            if (yfeePanelGradient == null || yfeePanelBase != base || yfeePanelAccent != accent || yfeePanelDepth != depth) {
+                yfeePanelBase = base; yfeePanelAccent = accent; yfeePanelDepth = depth;
+                yfeePanelGradient = new android.graphics.LinearGradient(0, 0, 1, 1, new int[]{
+                    androidx.core.graphics.ColorUtils.blendARGB(base, accent, .20f * depth),
+                    base, androidx.core.graphics.ColorUtils.blendARGB(base, accent, .09f * depth)},
+                    new float[]{0f,.52f,1f}, android.graphics.Shader.TileMode.CLAMP);
+            }
+            yfeePanelMatrix.setScale(Math.max(1f,rect.width()), Math.max(1f,rect.height()));
+            yfeePanelMatrix.postTranslate(rect.left,rect.top);
+            yfeePanelGradient.setLocalMatrix(yfeePanelMatrix);
+            sectionBackgroundPaint.setShader(yfeePanelGradient);
+        }
         if (topRadius <= 0 && bottomRadius <= 0) {
             canvas.drawRect(rect, sectionBackgroundPaint);
         } else if (topRadius == bottomRadius) {
@@ -3849,6 +3870,7 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
             sectionBackgroundPath.addRoundRect(rect, radii, Path.Direction.CW);
             canvas.drawPath(sectionBackgroundPath, sectionBackgroundPaint);
         }
+        sectionBackgroundPaint.setShader(null);
     }
     public void drawBackgroundRect(Canvas canvas, RectF rect, float topRadius, float bottomRadius, float alpha) {
         drawBackgroundRect(canvas, rect, topRadius, bottomRadius, alpha, resourcesProvider);

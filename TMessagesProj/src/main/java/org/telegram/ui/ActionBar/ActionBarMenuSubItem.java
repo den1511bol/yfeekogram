@@ -224,7 +224,7 @@ public class ActionBarMenuSubItem extends FrameLayout implements Theme.Colorable
                 imageView.setImageDrawable(iconDrawable);
             } else {
                 iconResId = icon;
-                imageView.setImageResource(icon);
+                imageView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(icon));
             }
             imageView.setVisibility(VISIBLE);
             textView.setPadding(checkViewLeft ? (checkView != null ? dp(43) : 0) : dp(icon != 0 || iconDrawable != null ? 43 : 0), 0, checkViewLeft ? dp(icon != 0 || iconDrawable != null ? 43 : 0) : (checkView != null ? dp(43) : 0), 0);
@@ -348,7 +348,8 @@ public class ActionBarMenuSubItem extends FrameLayout implements Theme.Colorable
     }
 
     public void setIcon(int resId) {
-        imageView.setImageResource(iconResId = resId);
+        iconResId = resId;
+        imageView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
     }
 
     public void setIcon(Drawable drawable) {

@@ -3866,6 +3866,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     private int archiveFadeGradientDrawableColor;
 
     private android.graphics.Paint yfeeBlockPaint;
+    private android.graphics.LinearGradient yfeeCardShader;
+    private int yfeeCardColor, yfeeCardAccent, yfeeCardHeight;
+    private float yfeeCardDepth;
 
     @SuppressLint("DrawAllocation")
     @Override
@@ -3884,12 +3887,21 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             int bg = Theme.getColor(Theme.key_windowBackgroundWhite);
             int accent = Theme.getColor(Theme.key_chats_actionBackground);
             yfeeBlockPaint.setStyle(android.graphics.Paint.Style.FILL);
-            yfeeBlockPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(
-                    androidx.core.graphics.ColorUtils.blendARGB(bg, accent, 0.075f), 224));
+            float depth = org.telegram.messenger.YfeeLook.effect("cosmic_depth", 65);
+            if (yfeeCardShader == null || yfeeCardColor != bg || yfeeCardAccent != accent || yfeeCardHeight != getMeasuredHeight() || yfeeCardDepth != depth) {
+                yfeeCardColor = bg; yfeeCardAccent = accent; yfeeCardHeight = getMeasuredHeight(); yfeeCardDepth = depth;
+                yfeeCardShader = new android.graphics.LinearGradient(0, 0, 0, Math.max(1,getMeasuredHeight()),
+                        new int[]{androidx.core.graphics.ColorUtils.blendARGB(bg, accent, .24f * depth),
+                                androidx.core.graphics.ColorUtils.blendARGB(bg, accent, .08f * depth), bg},
+                        new float[]{0f,.35f,1f}, android.graphics.Shader.TileMode.CLAMP);
+            }
+            yfeeBlockPaint.setColor(0xE8FFFFFF);
+            yfeeBlockPaint.setShader(yfeeCardShader);
             canvas.drawRoundRect(dp(6), dp(2), getMeasuredWidth() - dp(6), getMeasuredHeight() - dp(2), dp(14), dp(14), yfeeBlockPaint);
+            yfeeBlockPaint.setShader(null);
             yfeeBlockPaint.setStyle(android.graphics.Paint.Style.STROKE);
             yfeeBlockPaint.setStrokeWidth(Math.max(1f, org.telegram.messenger.AndroidUtilities.dpf2(.65f)));
-            yfeeBlockPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 38));
+            yfeeBlockPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(accent, Math.round(100 * org.telegram.messenger.YfeeLook.effect("cosmic_border", 75))));
             canvas.drawRoundRect(dp(6), dp(2), getMeasuredWidth() - dp(6), getMeasuredHeight() - dp(2), dp(14), dp(14), yfeeBlockPaint);
             // Small illuminated panel seams, outside all avatar and text bounds.
             if (getMeasuredWidth() > dp(90) && getMeasuredHeight() > dp(34)) {
@@ -4917,7 +4929,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             canvas.restore();
         }
 
-        if (useSeparator) {
+        if (useSeparator && !org.telegram.messenger.YfeeLook.listBlocks()) {
             int left;
             if (fullSeparator || currentDialogFolderId != 0 && archiveHidden && !fullSeparator2 || fullSeparator2 && !archiveHidden) {
                 left = 0;

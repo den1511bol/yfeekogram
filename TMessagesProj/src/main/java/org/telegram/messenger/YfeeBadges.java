@@ -370,7 +370,8 @@ public class YfeeBadges {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         android.graphics.RectF r = new android.graphics.RectF(left, top, left + size, top + size);
         float rad = size * 0.32f;
-        p.setShader(new RadialGradient(r.centerX(), r.centerY(), size * (0.85f + 0.1f * pulse), new int[]{(((int) (120 * pulse)) << 24) | (dev ? 0xFFC83C : 0xFF2030), dev ? 0x00FFC83C : 0x00FF2030}, null, Shader.TileMode.CLAMP));
+        float intensity = YfeeLook.cosmicEnabled() ? YfeeLook.effect("cosmic_glow", 70) : 0f;
+        p.setShader(new RadialGradient(r.centerX(), r.centerY(), size * (0.85f + 0.1f * pulse), new int[]{(((int) (120 * pulse * intensity)) << 24) | (dev ? 0xFFC83C : 0xFF2030), dev ? 0x00FFC83C : 0x00FF2030}, null, Shader.TileMode.CLAMP));
         canvas.drawCircle(r.centerX(), r.centerY(), size * (0.85f + 0.1f * pulse), p);
         p.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom, dev ? 0xFF5A430F : 0xFF3A0E14, dev ? 0xFF140E03 : 0xFF0C0607, Shader.TileMode.CLAMP));
         canvas.drawRoundRect(r, rad, rad, p);
@@ -430,13 +431,13 @@ public class YfeeBadges {
             float w = h;
             float baseTop = y - h * 0.86f;
             float left = x + h * 0.05f;
-            boolean anim = animate() && LiteMode.isEnabled(LiteMode.FLAG_PARTICLES)
+            boolean anim = YfeeLook.cosmicEnabled() && YfeeLook.effect("cosmic_motion", 50) > 0 && animate() && LiteMode.isEnabled(LiteMode.FLAG_PARTICLES)
                     && (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled());
-            double phase = anim ? (SystemClock.uptimeMillis() % 1800) / 1800.0 * Math.PI * 2 : 0;
+            double phase = anim ? (SystemClock.uptimeMillis() * (double)YfeeLook.effect("cosmic_motion", 50) * 2 % 1800) / 1800.0 * Math.PI * 2 : 0;
             float pulse = anim ? (float) (0.55 + 0.45 * Math.sin(phase)) : 0.7f;
             // свечение
             float cx = left + w * 0.5f, cy = baseTop + h * 0.5f, r = h * (0.75f + 0.12f * pulse);
-            glow.setShader(new RadialGradient(cx, cy, r, new int[]{(((int) (110 * pulse)) << 24) | (number < 0 ? 0xFFC83C : 0xFF2030), number < 0 ? 0x00FFC83C : 0x00FF2030}, null, Shader.TileMode.CLAMP));
+            glow.setShader(new RadialGradient(cx, cy, r, new int[]{(((int) (110 * pulse * (YfeeLook.cosmicEnabled() ? YfeeLook.effect("cosmic_glow", 70) : 0))) << 24) | (number < 0 ? 0xFFC83C : 0xFF2030), number < 0 ? 0x00FFC83C : 0x00FF2030}, null, Shader.TileMode.CLAMP));
             canvas.drawCircle(cx, cy, r, glow);
             drawGem(canvas, left, baseTop, h, pulse, number < 0);
             // номер
