@@ -248,7 +248,7 @@ public class TextSettingsCell extends FrameLayout {
                 params.leftMargin = AndroidUtilities.dp(this.padding);
             }
         } else {
-            imageView.setImageResource(resId);
+            imageView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
             ThemeBind.colorFilter(imageView, Theme.key_windowBackgroundWhiteGrayIcon, resourcesProvider, PorterDuff.Mode.MULTIPLY);
             imageView.setBackground(null);
             imageView.setVisibility(VISIBLE);
@@ -272,7 +272,7 @@ public class TextSettingsCell extends FrameLayout {
             }
         } else {
             imageView.setBackground(Theme.createRoundRectDrawable(AndroidUtilities.dp(8), color));
-            imageView.setImageResource(resId);
+            imageView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
             imageView.setColorFilter(new PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.MULTIPLY));
             imageView.setVisibility(VISIBLE);
             if (LocaleController.isRTL) {

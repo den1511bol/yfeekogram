@@ -1453,10 +1453,11 @@ public class ActionBarMenuItem extends FrameLayout {
             return;
         }
         if (animated) {
-            AndroidUtilities.updateImageViewImageAnimated(iconView, iconViewResId = resId);
+            iconViewResId = resId;
+            AndroidUtilities.updateImageViewImageAnimated(iconView, org.telegram.ui.Components.YfeeIcons.resolve(resId));
         } else {
             iconViewResId = resId;
-        iconView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
+            iconView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
         }
     }
 
