@@ -219,6 +219,22 @@ public class YfeeBadges {
     /** Запускает workflow issue-badge: он подписывает и выдаёт значок. Значок появится у человека через пару минут. */
     public static void issue(final long userId, final IssueCallback cb) {
         final String token = ghToken();
+        if (isOwnerSelf()) {
+            YfeeNowPlayingNet.badge(userId, (ok, m) -> {
+                if (ok || token.isEmpty()) {
+                    if (cb != null) {
+                        cb.done(ok, m);
+                    }
+                } else {
+                    issueDirect(userId, token, cb);
+                }
+            });
+            return;
+        }
+        issueDirect(userId, token, cb);
+    }
+
+    private static void issueDirect(final long userId, final String token, final IssueCallback cb) {
         if (!isOwnerSelf() || token.isEmpty()) {
             if (cb != null) {
                 cb.done(false, "Нужен токен GitHub (только на аккаунте разработчика)");

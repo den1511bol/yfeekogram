@@ -156,6 +156,43 @@ public class YfeeNowPlayingNet {
         return null;
     }
 
+    /** Выдача значка через сервер (только разработчик): токен GitHub лежит на сервере, не в приложении. */
+    public static void badge(final long target, final YfeeBadges.IssueCallback cb) {
+        IO.execute(() -> {
+            boolean ok = false;
+            String msg;
+            try {
+                long ts = System.currentTimeMillis();
+                KeyPairHolder k = keys();
+                JSONObject o = new JSONObject();
+                o.put("target", String.valueOf(target));
+                o.put("ts", ts);
+                o.put("sig", k.sign("badge:v1:" + ts + ":" + target));
+                Object[] r = request("/v1/badge", true, o.toString().getBytes("UTF-8"));
+                if (r == null) {
+                    msg = "Нет связи с сервером";
+                } else if ((Integer) r[0] == 200) {
+                    ok = true;
+                    msg = "Значок выдаётся, появится через 1–2 минуты";
+                } else {
+                    int code = (Integer) r[0];
+                    msg = code == 503 ? "На сервере не задан GH_TOKEN"
+                            : code == 403 ? "Сервер не знает ваш ключ: включите показ трека и проиграйте музыку, потом повторите"
+                            : "Сервер ответил " + code;
+                }
+            } catch (Throwable t) {
+                msg = "Ошибка: " + t.getClass().getSimpleName();
+            }
+            final boolean fo = ok;
+            final String fm = msg;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (cb != null) {
+                    cb.done(fo, fm);
+                }
+            });
+        });
+    }
+
     private static String server() {
         SharedPreferences s = p();
         String v = s == null ? "" : s.getString("server", "");
