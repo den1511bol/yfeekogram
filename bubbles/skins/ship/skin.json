@@ -4,67 +4,65 @@
   "out": {
     "fill": {
       "colors": [
-        "#64182b",
-        "#3b111c",
-        "#49141f"
+        "#481020",
+        "#1d0912"
       ],
-      "angle": 115
+      "angle": 80
+    },
+    "image": {
+      "file": "out.png",
+      "mode": "cover",
+      "alpha": 0.92
     },
     "border": {
       "width": 1,
       "colors": [
-        "#d75b6c",
-        "#51202f",
-        "#a8394e"
+        "#ff5a72b0",
+        "#732134a0",
+        "#e3445d90"
       ],
-      "angle": 35
+      "angle": 40
     },
     "glow": {
-      "width": 2,
-      "color": "#e0192b24"
+      "width": 1,
+      "color": "#ff254330"
     },
     "radius": {
       "big": 5,
-      "near": 1
+      "near": 2
     },
-    "selectedOverlay": "#ffffff18",
-    "image": {
-      "file": "out.png",
-      "mode": "cover",
-      "alpha": 0.3
-    }
+    "selectedOverlay": "#ffffff14"
   },
   "in": {
     "fill": {
       "colors": [
-        "#29313c",
-        "#161c26",
-        "#202731"
+        "#242b3a",
+        "#11151e"
       ],
-      "angle": 115
+      "angle": 80
     },
-    "border": {
-      "width": 0.8,
-      "colors": [
-        "#8592a4",
-        "#394651",
-        "#556579"
-      ],
-      "angle": 35
-    },
-    "glow": {
-      "width": 1,
-      "color": "#748ca21a"
-    },
-    "radius": {
-      "big": 5,
-      "near": 1
-    },
-    "selectedOverlay": "#ffffff18",
     "image": {
       "file": "in.png",
       "mode": "cover",
-      "alpha": 0.3
-    }
+      "alpha": 0.92
+    },
+    "border": {
+      "width": 0.75,
+      "colors": [
+        "#8b91b078",
+        "#373e5380",
+        "#6f73926a"
+      ],
+      "angle": 40
+    },
+    "glow": {
+      "width": 1,
+      "color": "#787cbb16"
+    },
+    "radius": {
+      "big": 5,
+      "near": 2
+    },
+    "selectedOverlay": "#ffffff14"
   }
 }

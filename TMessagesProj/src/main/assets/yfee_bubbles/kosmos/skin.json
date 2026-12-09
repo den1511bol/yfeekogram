@@ -1,56 +1,68 @@
 {
   "name": "Crimson Cosmos",
-  "author": "Yfeekogram",
+  "author": "@yfeeeee",
   "out": {
     "fill": {
       "colors": [
-        "#852239",
-        "#46111f"
+        "#481020",
+        "#1d0912"
       ],
-      "angle": 65
+      "angle": 80
+    },
+    "image": {
+      "file": "out.png",
+      "mode": "cover",
+      "alpha": 0.92
     },
     "border": {
-      "width": 0.8,
+      "width": 1,
       "colors": [
-        "#ff6a8455",
-        "#a7253b88"
+        "#ff5a72b0",
+        "#732134a0",
+        "#e3445d90"
       ],
-      "angle": 45
+      "angle": 40
     },
     "glow": {
       "width": 2,
-      "color": "#eb29432a"
+      "color": "#ff254330"
     },
     "radius": {
-      "big": 12,
-      "near": 5
+      "big": 8,
+      "near": 2
     },
-    "selectedOverlay": "#33ffffff"
+    "selectedOverlay": "#ffffff14"
   },
   "in": {
     "fill": {
       "colors": [
-        "#2c1e25",
-        "#1b1319"
+        "#242b3a",
+        "#11151e"
       ],
-      "angle": 90
+      "angle": 80
+    },
+    "image": {
+      "file": "in.png",
+      "mode": "cover",
+      "alpha": 0.92
     },
     "border": {
-      "width": 0.7,
+      "width": 0.75,
       "colors": [
-        "#aa728649",
-        "#6a3a5155"
+        "#8b91b078",
+        "#373e5380",
+        "#6f73926a"
       ],
-      "angle": 120
+      "angle": 40
     },
     "glow": {
-      "width": 1.5,
-      "color": "#b9698030"
+      "width": 2,
+      "color": "#787cbb16"
     },
     "radius": {
-      "big": 12,
-      "near": 5
+      "big": 8,
+      "near": 2
     },
-    "selectedOverlay": "#33ffffff"
+    "selectedOverlay": "#ffffff14"
   }
 }
