@@ -51,32 +51,64 @@ public class YfeeBadgeSheet {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path shape = new Path(), rim = new Path();
         private final int tone, base;
-        Crescent(int tone) {
+        private final Paint texturePaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        private final RectF textureBounds = new RectF();
+        private android.graphics.Bitmap texture;
+        private LinearGradient surface, fade;
+        Crescent(Context context, int tone) {
             this.tone = tone;
             base = Theme.getColor(Theme.key_dialogBackground);
+            if (Theme.isCurrentThemeDark()) {
+                try (java.io.InputStream in = context.getAssets().open("yfee_bubbles/kosmos/out.png")) {
+                    texture = android.graphics.BitmapFactory.decodeStream(in);
+                } catch (java.io.IOException ignored) {}
+            }
+            texturePaint.setAlpha(175);
         }
         @Override protected void onBoundsChange(android.graphics.Rect b) {
             float l = b.left, t = b.top, r = b.right, bottom = b.bottom;
-            float w = b.width(), rise = Math.min(dp(52), w * .17f);
-            float shoulder = Math.min(dp(28), w * .10f);
+            if (b.isEmpty()) return;
+            float w = b.width(), shoulder = Math.min(dp(72), w * .21f);
+            float dip = Math.min(dp(27), w * .075f);
             rim.reset();
-            rim.moveTo(l, t + rise + shoulder);
-            rim.cubicTo(l, t + rise * .28f, l + w * .24f, t + dp(1), l + w * .5f, t + dp(1));
-            rim.cubicTo(r - w * .24f, t + dp(1), r, t + rise * .28f, r, t + rise + shoulder);
+            rim.moveTo(l, t + shoulder);
+            rim.cubicTo(l, t + shoulder * .20f, l + w * .10f, t + dp(1), l + w * .22f, t + dp(1));
+            rim.cubicTo(l + w * .35f, t + dp(1), l + w * .40f, t + dip, l + w * .50f, t + dip);
+            rim.cubicTo(l + w * .60f, t + dip, l + w * .65f, t + dp(1), l + w * .78f, t + dp(1));
+            rim.cubicTo(l + w * .90f, t + dp(1), r, t + shoulder * .20f, r, t + shoulder);
             shape.set(rim);
             shape.lineTo(r, bottom); shape.lineTo(l, bottom); shape.close();
+            surface = new LinearGradient(l, t, r, bottom,
+                    ColorUtils.blendARGB(base, tone, .14f), base, Shader.TileMode.CLAMP);
+            float textureHeight = Math.min(b.height(), Math.max(dp(235), w * .5f));
+            textureBounds.set(l, t, r, t + textureHeight);
+            fade = new LinearGradient(l, t, l, t + textureHeight,
+                    new int[]{ColorUtils.setAlphaComponent(base, 0), ColorUtils.setAlphaComponent(base, 35), base},
+                    new float[]{0f, .48f, 1f}, Shader.TileMode.CLAMP);
         }
         @Override public void draw(Canvas c) {
             android.graphics.Rect b = getBounds();
             if (b.isEmpty()) return;
             p.setStyle(Paint.Style.FILL);
-            p.setShader(new LinearGradient(b.left, b.top, b.right, b.bottom,
-                    ColorUtils.blendARGB(base, tone, .13f), base, Shader.TileMode.CLAMP));
+            p.setShader(surface);
             c.drawPath(shape, p);
             p.setShader(null);
+            if (texture != null) {
+                c.save();
+                c.clipPath(shape);
+                c.drawBitmap(texture, null, textureBounds, texturePaint);
+                p.setShader(fade);
+                c.drawRect(textureBounds, p);
+                p.setShader(null);
+                c.restore();
+            }
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(Math.max(1f, AndroidUtilities.dpf2(.8f)));
-            p.setColor(ColorUtils.setAlphaComponent(tone, 105));
+            p.setColor(ColorUtils.setAlphaComponent(tone, 45));
+            p.setStrokeWidth(AndroidUtilities.dpf2(3.2f));
+            c.drawPath(rim, p);
+            p.setColor(ColorUtils.setAlphaComponent(tone, 185));
+            p.setStrokeWidth(AndroidUtilities.dpf2(.9f));
             c.drawPath(rim, p);
             p.setStyle(Paint.Style.FILL);
         }
@@ -88,18 +120,22 @@ public class YfeeBadgeSheet {
     private static class BadgeBottomSheet extends BottomSheet {
         BadgeBottomSheet(Context c, int number) {
             super(c, false);
-            shadowDrawable = new Crescent(accent(number));
+            shadowDrawable = new Crescent(c, accent(number));
             backgroundPaddingLeft = 0;
-            backgroundPaddingTop = dp(38);
+            backgroundPaddingTop = dp(44);
             setApplyTopPadding(false);
         }
     }
 
     private static class Big extends View {
         private final int number;
-        private final float[][] stars = new float[26][4];
+        private final float[][] stars = new float[48][4];
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF orbit = new RectF();
+        private final RectF secondOrbit = new RectF();
+        private android.graphics.RadialGradient halo;
+        private float haloX, haloY, haloSize;
+        private int haloColor;
         private final long start = SystemClock.uptimeMillis();
 
         Big(Context c, int number) {
@@ -125,10 +161,28 @@ public class YfeeBadgeSheet {
             float size = Math.min(dp(130), w * .48f);
             float pulse = (float) (.62 + .18 * Math.sin(t * 1.65));
             p.setStyle(Paint.Style.FILL);
+            if (halo == null || haloX != cx || haloY != cy || haloSize != size || haloColor != color) {
+                haloX = cx; haloY = cy; haloSize = size; haloColor = color;
+                halo = new android.graphics.RadialGradient(cx, cy, size * 1.05f,
+                        new int[]{ColorUtils.setAlphaComponent(color, 80), ColorUtils.setAlphaComponent(color, 28), ColorUtils.setAlphaComponent(color, 0)},
+                        new float[]{0f, .55f, 1f}, Shader.TileMode.CLAMP);
+            }
+            p.setColor(0xFFFFFFFF);
+            p.setShader(halo);
+            p.setAlpha((int)(210 * pulse));
+            canvas.drawCircle(cx, cy, size * 1.05f, p);
+            p.setShader(null);
             for (float[] s : stars) {
                 float a = (float) (.35 + .25 * Math.sin(t * s[2] + s[3]));
                 p.setColor(ColorUtils.setAlphaComponent(color, (int) (135 * a)));
-                canvas.drawCircle(s[0] * w, s[1] * h, Math.max(1f, dp(1) * s[2]), p);
+                float x = s[0] * w, y = s[1] * h;
+                canvas.drawCircle(x, y, Math.max(.65f, AndroidUtilities.dpf2(.7f) * s[2]), p);
+                if (s[2] > 1.25f) {
+                    p.setStrokeWidth(AndroidUtilities.dpf2(.65f));
+                    float arm = AndroidUtilities.dpf2(2.4f);
+                    canvas.drawLine(x-arm, y, x+arm, y, p);
+                    canvas.drawLine(x, y-arm, x, y+arm, p);
+                }
             }
 
             // The orbit rotates independently; the original emblem never rotates.
@@ -141,6 +195,10 @@ public class YfeeBadgeSheet {
             p.setStrokeWidth(AndroidUtilities.dpf2(1));
             p.setColor(ColorUtils.setAlphaComponent(color, 82));
             canvas.drawOval(orbit, p);
+            secondOrbit.set(cx-rx*.88f, cy-ry*1.35f, cx+rx*.88f, cy+ry*1.35f);
+            p.setColor(ColorUtils.setAlphaComponent(color, 49));
+            p.setStrokeWidth(AndroidUtilities.dpf2(.7f));
+            canvas.drawArc(secondOrbit, 35, 290, false, p);
             p.setColor(ColorUtils.setAlphaComponent(color, 210));
             p.setStrokeWidth(AndroidUtilities.dpf2(1.7f));
             canvas.drawArc(orbit, (float)(t * 31 % 360), 62f, false, p);
@@ -172,8 +230,8 @@ public class YfeeBadgeSheet {
     private static Drawable closeBackground(int number) {
         int tone = accent(number);
         GradientDrawable fill = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{ColorUtils.blendARGB(tone, 0xFFFFFFFF, .13f),
-                        ColorUtils.blendARGB(tone, 0xFF16060B, .29f)});
+                new int[]{ColorUtils.blendARGB(tone, 0xFFFFFFFF, .25f),
+                        tone, ColorUtils.blendARGB(tone, 0xFF16060B, .44f)});
         fill.setCornerRadius(dp(26));
         fill.setStroke(Math.max(1, dp(1)), ColorUtils.setAlphaComponent(0xFFFFFFFF, 58));
         return new RippleDrawable(ColorStateList.valueOf(0x25FFFFFF), fill, null);

@@ -1441,6 +1441,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             private LinearGradient gradient, strokeGradient;
             private final Matrix matrix = new Matrix();
+            private final android.graphics.Path shell = new android.graphics.Path();
 
             public Background() {
                 strokePaint.setStyle(Paint.Style.STROKE);
@@ -1458,21 +1459,29 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 this.border = drawBorder;
             }
 
+            private void buildShell(float l, float t, float r, float b) {
+                float c = Math.min(dp(5), Math.min(r-l, b-t) * .23f);
+                shell.reset();
+                shell.moveTo(l+c,t); shell.lineTo(r-c,t); shell.lineTo(r,t+c);
+                shell.lineTo(r,b-c); shell.lineTo(r-c,b); shell.lineTo(l+c,b);
+                shell.lineTo(l,b-c); shell.lineTo(l,t+c); shell.close();
+            }
+
             @Override
             public void draw(@NonNull Canvas canvas) {
-                final float r = dp(8);
-                AndroidUtilities.rectTmp.set(getBounds());
+                android.graphics.Rect bounds = getBounds();
+                if (bounds.isEmpty()) return;
                 matrix.reset();
-                matrix.postTranslate(AndroidUtilities.rectTmp.left, AndroidUtilities.rectTmp.top);
-                canvas.drawRoundRect(AndroidUtilities.rectTmp, r, r, paint);
-
+                matrix.setTranslate(bounds.left, bounds.top);
+                if (gradient != null) gradient.setLocalMatrix(matrix);
+                if (strokeGradient != null) strokeGradient.setLocalMatrix(matrix);
+                buildShell(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                canvas.drawPath(shell, paint);
                 if (border) {
-                    final float sw = dp(1);
+                    float sw = Math.max(1f, AndroidUtilities.dpf2(.8f));
                     strokePaint.setStrokeWidth(sw);
-                    matrix.reset();
-                    matrix.postTranslate(AndroidUtilities.rectTmp.left, AndroidUtilities.rectTmp.top);
-                    AndroidUtilities.rectTmp.inset(sw / 2.0f, sw / 2.0f);
-                    canvas.drawRoundRect(AndroidUtilities.rectTmp, r, r, strokePaint);
+                    buildShell(bounds.left+sw/2, bounds.top+sw/2, bounds.right-sw/2, bounds.bottom-sw/2);
+                    canvas.drawPath(shell, strokePaint);
                 }
             }
 
