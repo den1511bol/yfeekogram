@@ -1164,8 +1164,8 @@ public class ProfileActionsView extends View {
             } else {
                 drawableAnimated = null;
             }
-            drawableFilled = filledRes != 0 ? getResources().getDrawable(filledRes).mutate() : null;
-            drawableOutline = outlineRes != 0 ? getResources().getDrawable(outlineRes).mutate() : null;
+            drawableFilled = filledRes != 0 ? getResources().getDrawable(YfeeIcons.resolve(filledRes)).mutate() : null;
+            drawableOutline = outlineRes != 0 ? getResources().getDrawable(YfeeIcons.resolve(outlineRes)).mutate() : null;
 
             checkBounds();
         }

@@ -114,9 +114,10 @@ public class YfeeLook {
         setStr("pat_c2", "#e0192b");
         setInt("pat_type", 14);
         setInt("pat_alpha", 14);
-        // Keep the existing animation preference when applying a wallpaper preset.
+        // Respect explicit opt-out; otherwise the animation is enabled by default. @yfeeeee
         setBool("pat_chat", true);
         setBool("pat_list", true);
+        setBool("pat_other", true);
         refresh();
     }
 

@@ -1,0 +1,97 @@
+/* Разработчик: @yfeeeee. Раздельные маски для классического и фирменного оформления. */
+package org.telegram.ui.Components;
+import org.telegram.messenger.R;
+import org.telegram.messenger.YfeeLook;
+public final class YfeeIcons {
+    private YfeeIcons() {}
+    public static int resolve(int id) {
+        if (!YfeeLook.cosmicEnabled() || !YfeeLook.getBool("cosmic_icons", true)) return id;
+        switch (id) {
+            case R.drawable.settings_account: return R.drawable.yfee_smooth_settings_account;
+            case R.drawable.settings_chat: return R.drawable.yfee_smooth_settings_chat;
+            case R.drawable.settings_privacy: return R.drawable.yfee_smooth_settings_privacy;
+            case R.drawable.settings_sounds: return R.drawable.yfee_smooth_settings_sounds;
+            case R.drawable.settings_data: return R.drawable.yfee_smooth_settings_data;
+            case R.drawable.settings_folders: return R.drawable.yfee_smooth_settings_folders;
+            case R.drawable.settings_devices: return R.drawable.yfee_smooth_settings_devices;
+            case R.drawable.settings_power: return R.drawable.yfee_smooth_settings_power;
+            case R.drawable.settings_language: return R.drawable.yfee_smooth_settings_language;
+            case R.drawable.settings_premium: return R.drawable.yfee_smooth_settings_premium;
+            case R.drawable.settings_stars: return R.drawable.yfee_smooth_settings_stars;
+            case R.drawable.settings_business: return R.drawable.yfee_smooth_settings_business;
+            case R.drawable.settings_gift: return R.drawable.yfee_smooth_settings_gift;
+            case R.drawable.settings_wallet: return R.drawable.yfee_smooth_settings_wallet;
+            case R.drawable.settings_wallet_dark: return R.drawable.yfee_smooth_settings_wallet_dark;
+            case R.drawable.settings_ask: return R.drawable.yfee_smooth_settings_ask;
+            case R.drawable.settings_faq: return R.drawable.yfee_smooth_settings_faq;
+            case R.drawable.settings_features: return R.drawable.yfee_smooth_settings_features;
+            case R.drawable.settings_policy: return R.drawable.yfee_smooth_settings_policy;
+            case R.drawable.filled_gram_earnings: return R.drawable.yfee_smooth_filled_gram_earnings;
+            case R.drawable.settings_calls: return R.drawable.yfee_smooth_settings_calls;
+            case R.drawable.settings_channel: return R.drawable.yfee_smooth_settings_channel;
+            case R.drawable.settings_group: return R.drawable.yfee_smooth_settings_group;
+            case R.drawable.settings_invite: return R.drawable.yfee_smooth_settings_invite;
+            case R.drawable.settings_gram_24: return R.drawable.yfee_smooth_settings_gram_24;
+            case R.drawable.yfee_ui_ghost: return R.drawable.yfee_smooth_yfee_ui_ghost;
+            case R.drawable.yfee_ui_plugin: return R.drawable.yfee_smooth_yfee_ui_plugin;
+            case R.drawable.yfee_ui_keyboard: return R.drawable.yfee_smooth_yfee_ui_keyboard;
+            case R.drawable.yfee_ui_history: return R.drawable.yfee_smooth_yfee_ui_history;
+            case R.drawable.yfee_ui_key: return R.drawable.yfee_smooth_yfee_ui_key;
+            case R.drawable.yfee_ui_badge: return R.drawable.yfee_smooth_yfee_ui_badge;
+            case R.drawable.yfee_ui_heart: return R.drawable.yfee_smooth_yfee_ui_heart;
+            case R.drawable.yfee_ui_palette: return R.drawable.yfee_smooth_yfee_ui_palette;
+            case R.drawable.yfee_ui_update: return R.drawable.yfee_smooth_yfee_ui_update;
+            case R.drawable.outline_header_search: return R.drawable.yfee_smooth_outline_header_search;
+            case R.drawable.outline_header_lock_24: return R.drawable.yfee_smooth_outline_header_lock_24;
+            case R.drawable.outline_header_qr_24: return R.drawable.yfee_smooth_outline_header_qr_24;
+            case R.drawable.ic_ab_back: return R.drawable.yfee_smooth_ic_ab_back;
+            case R.drawable.ic_ab_other: return R.drawable.yfee_smooth_ic_ab_other;
+            case R.drawable.ic_ab_done: return R.drawable.yfee_smooth_ic_ab_done;
+            case R.drawable.input_attach: return R.drawable.yfee_smooth_input_attach;
+            case R.drawable.input_mic: return R.drawable.yfee_smooth_input_mic;
+            case R.drawable.input_mic_pressed: return R.drawable.yfee_smooth_input_mic_pressed;
+            case R.drawable.input_smile: return R.drawable.yfee_smooth_input_smile;
+            case R.drawable.input_video: return R.drawable.yfee_smooth_input_video;
+            case R.drawable.input_video_pressed: return R.drawable.yfee_smooth_input_video_pressed;
+            case R.drawable.msg_input_attach2: return R.drawable.yfee_smooth_msg_input_attach2;
+            case R.drawable.profile_phone: return R.drawable.yfee_smooth_profile_phone;
+            case R.drawable.profile_newmsg: return R.drawable.yfee_smooth_profile_newmsg;
+            case R.drawable.profile_video: return R.drawable.yfee_smooth_profile_video;
+            case R.drawable.filled_premium_camera: return R.drawable.yfee_smooth_filled_premium_camera;
+            case R.drawable.msg_copy: return R.drawable.yfee_smooth_msg_copy;
+            case R.drawable.msg_delete: return R.drawable.yfee_smooth_msg_delete;
+            case R.drawable.msg_edit: return R.drawable.yfee_smooth_msg_edit;
+            case R.drawable.msg_forward: return R.drawable.yfee_smooth_msg_forward;
+            case R.drawable.msg_search: return R.drawable.yfee_smooth_msg_search;
+            case R.drawable.msg_round_play_m: return R.drawable.yfee_smooth_msg_round_play_m;
+            case R.drawable.msg_round_pause_m: return R.drawable.yfee_smooth_msg_round_pause_m;
+            case R.drawable.msg_background: return R.drawable.yfee_smooth_msg_background;
+            case R.drawable.msg_palette: return R.drawable.yfee_smooth_msg_palette;
+            case R.drawable.msg_theme: return R.drawable.yfee_smooth_msg_theme;
+            case R.drawable.msg_colors: return R.drawable.yfee_smooth_msg_colors;
+            case R.drawable.filled_profile_message_24: return R.drawable.yfee_smooth_filled_profile_message_24;
+            case R.drawable.outline_profile_message_24: return R.drawable.yfee_smooth_outline_profile_message_24;
+            case R.drawable.filled_profile_mute_24: return R.drawable.yfee_smooth_filled_profile_mute_24;
+            case R.drawable.outline_profile_mute_24: return R.drawable.yfee_smooth_outline_profile_mute_24;
+            case R.drawable.filled_profile_unmute_24: return R.drawable.yfee_smooth_filled_profile_unmute_24;
+            case R.drawable.outline_profile_unmute_24: return R.drawable.yfee_smooth_outline_profile_unmute_24;
+            case R.drawable.filled_profile_call_24: return R.drawable.yfee_smooth_filled_profile_call_24;
+            case R.drawable.outline_profile_call_24: return R.drawable.yfee_smooth_outline_profile_call_24;
+            case R.drawable.filled_profile_video_24: return R.drawable.yfee_smooth_filled_profile_video_24;
+            case R.drawable.outline_profile_video_24: return R.drawable.yfee_smooth_outline_profile_video_24;
+            case R.drawable.filled_profile_member_24: return R.drawable.yfee_smooth_filled_profile_member_24;
+            case R.drawable.outline_profile_member_24: return R.drawable.yfee_smooth_outline_profile_member_24;
+            case R.drawable.filled_profile_story: return R.drawable.yfee_smooth_filled_profile_story;
+            case R.drawable.outline_profile_story: return R.drawable.yfee_smooth_outline_profile_story;
+            case R.drawable.filled_profile_stop_24: return R.drawable.yfee_smooth_filled_profile_stop_24;
+            case R.drawable.outline_profile_stop_24: return R.drawable.yfee_smooth_outline_profile_stop_24;
+            case R.drawable.filled_profile_photo: return R.drawable.yfee_smooth_filled_profile_photo;
+            case R.drawable.outline_profile_photo: return R.drawable.yfee_smooth_outline_profile_photo;
+            case R.drawable.filled_profile_edit_24: return R.drawable.yfee_smooth_filled_profile_edit_24;
+            case R.drawable.outline_profile_edit_24: return R.drawable.yfee_smooth_outline_profile_edit_24;
+            case R.drawable.filled_profile_settings: return R.drawable.yfee_smooth_filled_profile_settings;
+            case R.drawable.outline_profile_settings: return R.drawable.yfee_smooth_outline_profile_settings;
+            default: return id;
+        }
+    }
+}

@@ -1444,7 +1444,8 @@ public class ActionBarMenuItem extends FrameLayout {
         if (iconView == null) {
             return;
         }
-        iconView.setImageResource(iconViewResId = resId);
+        iconViewResId = resId;
+        iconView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
     }
 
     public void setIcon(int resId, boolean animated) {
@@ -1454,7 +1455,8 @@ public class ActionBarMenuItem extends FrameLayout {
         if (animated) {
             AndroidUtilities.updateImageViewImageAnimated(iconView, iconViewResId = resId);
         } else {
-            iconView.setImageResource(iconViewResId = resId);
+            iconViewResId = resId;
+        iconView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
         }
     }
 

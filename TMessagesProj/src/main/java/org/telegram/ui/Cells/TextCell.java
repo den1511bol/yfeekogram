@@ -408,7 +408,7 @@ public class TextCell extends FrameLayout implements Theme.Colorable {
         textView.setText(text);
         textView.setRightDrawable(null);
         valueTextView.setText(valueText = null, false);
-        imageView.setImageResource(resId);
+        imageView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
         imageView.setVisibility(VISIBLE);
         valueTextView.setVisibility(GONE);
         valueSpoilersTextView.setVisibility(GONE);
@@ -578,7 +578,7 @@ public class TextCell extends FrameLayout implements Theme.Colorable {
         imageView.setTranslationX(0);
         imageView.setTranslationY(0);
         imageView.setPadding(0, dp(7), 0, 0);
-        imageView.setImageResource(resId);
+        imageView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
         needDivider = divider;
         setWillNotDraw(!needDivider);
         if (checkBox != null) {
@@ -631,7 +631,7 @@ public class TextCell extends FrameLayout implements Theme.Colorable {
         imageView.setTranslationX(0);
         imageView.setTranslationY(0);
         imageView.setPadding(0, dp(7), 0, 0);
-        imageView.setImageResource(resId);
+        imageView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
         needDivider = divider;
         setWillNotDraw(!needDivider);
         if (checkBox != null) {
@@ -669,7 +669,7 @@ public class TextCell extends FrameLayout implements Theme.Colorable {
         imageView.setVisibility(VISIBLE);
         imageView.setPadding(dp(2), dp(2), dp(2), dp(2));
         imageView.setTranslationX(dp(LocaleController.isRTL ? 0 : -3));
-        imageView.setImageResource(resId);
+        imageView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
         iconKeyColors = false;
         imageView.setColorFilter(new PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN));
 
@@ -712,7 +712,7 @@ public class TextCell extends FrameLayout implements Theme.Colorable {
         }
         imageView.setVisibility(VISIBLE);
         imageView.setPadding(0, dp(7), 0, 0);
-        imageView.setImageResource(resId);
+        imageView.setImageResource(org.telegram.ui.Components.YfeeIcons.resolve(resId));
         needDivider = divider;
         setWillNotDraw(!needDivider);
         if (emojiDrawable != null) {

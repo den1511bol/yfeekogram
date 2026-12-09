@@ -35,7 +35,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
     // секунды, полная дата правки, скругление, инфо
     private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowMusic, rowMusicAccess, rowShare, rowFriends, rowBadgeIssue, rowBadgeToken, rowHideArchive, rowAvatarShape, rowBubbleSkin, rowTilt, rowAiBtn, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
-    private int rowCosmicHeader, rowCosmicMaster, rowCosmicPanels, rowCosmicPeer, rowCosmicStyle, rowFirstEffect;
+    private int rowCosmicHeader, rowCosmicMaster, rowCosmicPanels, rowCosmicPeer, rowCosmicStyle, rowCosmicIcons, rowFirstEffect;
     private static final String[] EFFECT_KEYS = {"cosmic_contrast", "cosmic_texture", "cosmic_glow", "cosmic_border", "cosmic_quote", "cosmic_depth", "cosmic_motion", "pat_alpha", "cosmic_in_dark", "cosmic_out_texture", "cosmic_in_texture"};
     private static final String[] EFFECT_NAMES = {"Контраст второстепенного текста", "Текстуры пузырьков", "Свечение пузырьков и значков", "Яркость контуров", "Чистота цитат", "Объём карточек и глянец", "Скорость декоративных анимаций", "Интенсивность космического фона", "Затемнение входящих пузырьков", "Текстура моих сообщений", "Текстура сообщений собеседника"};
     private static final int[] EFFECT_DEFAULTS = {60, 85, 70, 75, 85, 65, 50, 14, 35, 100, 100};
@@ -51,6 +51,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowCosmicMaster = r++;
         rowCosmicStyle = r++;
         rowCosmicPanels = r++;
+        rowCosmicIcons = r++;
         rowCosmicPeer = r++;
         rowFirstEffect = r;
         r += EFFECT_KEYS.length;
@@ -110,7 +111,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         buildRows();
         setHasOwnBackground(true);
         simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        simpleActionBar.setTitle("Внешний вид");
+        simpleActionBar.setTitle("Оформление Yfeekogram");
         simpleActionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(int id) {
@@ -145,6 +146,10 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 listView.invalidate();
             });
             showDialog(b.create());
+        } else if (row == rowCosmicIcons) {
+            YfeeLook.setBool("cosmic_icons", !YfeeLook.getBool("cosmic_icons", true));
+            YfeeLook.refresh();
+            adapter.notifyDataSetChanged();
         } else if (row == rowCosmicMaster || row == rowCosmicPanels || row == rowCosmicPeer) {
             String key = row == rowCosmicMaster ? "cosmic_enabled" : row == rowCosmicPanels ? "cosmic_panels" : "cosmic_peer_profile";
             YfeeLook.setBool(key, !YfeeLook.getBool(key, true));
@@ -251,7 +256,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 adapter.notifyDataSetChanged();
             });
         } else if (row == rowPatAnim) {
-            YfeeLook.setBool("pat_anim", !YfeeLook.getBool("pat_anim", false));
+            YfeeLook.setBool("pat_anim", !YfeeLook.getBool("pat_anim", true));
             adapter.notifyDataSetChanged();
         } else if (row == rowPhone) {
             YfeeLook.setBool("hide_phone", !YfeeLook.getBool("hide_phone", true));
@@ -466,6 +471,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 TextCheckCell c = (TextCheckCell) holder.itemView;
                 if (position == rowCosmicMaster) {
                     c.setTextAndCheck("Космическое оформление", YfeeLook.getBool("cosmic_enabled", true), true);
+                } else if (position == rowCosmicIcons) {
+                    c.setTextAndCheck("Плавные фирменные иконки", YfeeLook.getBool("cosmic_icons", true), true);
                 } else if (position == rowCosmicPanels) {
                     c.setTextAndCheck("Глянцевые карточки интерфейса", YfeeLook.getBool("cosmic_panels", true), true);
                 } else if (position == rowCosmicPeer) {
@@ -477,7 +484,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 } else if (position == rowBlocks) {
                     c.setTextAndCheck("Чаты блоками (карточки)", YfeeLook.listBlocks(), true);
                 } else if (position == rowPatAnim) {
-                    c.setTextAndCheck("Мягкая анимация фона", YfeeLook.getBool("pat_anim", false), true);
+                    c.setTextAndCheck("Мягкая анимация фона", YfeeLook.getBool("pat_anim", true), true);
                 } else if (position == rowPhone) {
                     c.setTextAndCheck("Скрывать номер телефона", YfeeLook.getBool("hide_phone", true), true);
                 } else if (position == rowMusic) {
@@ -565,7 +572,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         @Override
         public int getItemViewType(int p) {
             if (p == rowCosmicHeader || p == 0 || p == rowColorsHeader || p == rowMiscHeader || p == rowPatHeader) return T_HEADER;
-            if (p == rowCosmicMaster || p == rowCosmicPanels || p == rowCosmicPeer || p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPhone || p == rowOnce || p == rowProtect || p == rowMusic || p == rowShare || p == rowHideArchive || p == rowAiBtn || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
+            if (p == rowCosmicIcons || p == rowCosmicMaster || p == rowCosmicPanels || p == rowCosmicPeer || p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPhone || p == rowOnce || p == rowProtect || p == rowMusic || p == rowShare || p == rowHideArchive || p == rowAiBtn || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
             if (p == rowInfo) return T_INFO;
             return T_VALUE;
         }
