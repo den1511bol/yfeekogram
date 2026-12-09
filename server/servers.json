@@ -1,4 +1,6 @@
 {
   "servers": [],
-  "proxies": []
+  "proxies": [
+    {"server": "shinkansen.proxy.rlwy.net", "port": 30157, "secret": "ee668697db57984188dde0396ea202aa257777772e676f6f676c652e636f6d"}
+  ]
 }
