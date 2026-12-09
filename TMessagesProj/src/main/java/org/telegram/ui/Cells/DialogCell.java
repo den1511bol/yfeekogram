@@ -3882,8 +3882,16 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 yfeeBlockPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
             }
             int bg = Theme.getColor(Theme.key_windowBackgroundWhite);
-            yfeeBlockPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(androidx.core.graphics.ColorUtils.blendARGB(bg, 0xFFFFFFFF, 0.07f), 238));
-            canvas.drawRoundRect(dp(6), dp(2), getMeasuredWidth() - dp(6), getMeasuredHeight() - dp(2), dp(16), dp(16), yfeeBlockPaint);
+            int accent = Theme.getColor(Theme.key_chats_actionBackground);
+            yfeeBlockPaint.setStyle(android.graphics.Paint.Style.FILL);
+            yfeeBlockPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(
+                    androidx.core.graphics.ColorUtils.blendARGB(bg, accent, 0.075f), 224));
+            canvas.drawRoundRect(dp(6), dp(2), getMeasuredWidth() - dp(6), getMeasuredHeight() - dp(2), dp(14), dp(14), yfeeBlockPaint);
+            yfeeBlockPaint.setStyle(android.graphics.Paint.Style.STROKE);
+            yfeeBlockPaint.setStrokeWidth(Math.max(1f, org.telegram.messenger.AndroidUtilities.dpf2(.65f)));
+            yfeeBlockPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 38));
+            canvas.drawRoundRect(dp(6), dp(2), getMeasuredWidth() - dp(6), getMeasuredHeight() - dp(2), dp(14), dp(14), yfeeBlockPaint);
+            yfeeBlockPaint.setStyle(android.graphics.Paint.Style.FILL);
         }
 
         boolean needInvalidate = false;
