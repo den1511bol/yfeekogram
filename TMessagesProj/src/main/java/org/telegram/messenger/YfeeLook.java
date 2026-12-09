@@ -51,7 +51,7 @@ public class YfeeLook {
     /** Готовые наборы: порядок значений как в ITEMS (пусто = не менять). */
     public static final String[] PRESET_NAMES = {"Yfee красный", "Тёмный кармин", "Закат", "Неон-фиолет", "Изумруд", "Лёд"};
     private static final String[][] PRESETS = {
-            {"#e0192b", "#b8101f", "#1a0a0c", "#ffd9dc", "#120809", "#0b0405", "#f2dcdc", "#9a7a7e", "#8a1c45", "#3d1250", "#241315", "#ffffff", "#e6d6d8", "#ffd9dc", "#ff6b78", "#1a0d0f", "#f2dcdc", "#0c0607"},
+            {"#e72b43", "#ae182d", "#180a0e", "#ffe4e8", "#10080b", "#090508", "#f7e9ed", "#bca4ad", "#852239", "#46111f", "#28191f", "#fff4f6", "#f3e5e9", "#ffd9e0", "#ff8397", "#1c1016", "#f7e9ed", "#0b0609"},
             {"#c2102a", "#8e0c1f", "#14070a", "#f5d4d8", "#0e0607", "#070303", "#ecd0d3", "#8c6e72", "#6e0e1c", "#440811", "#1c1012", "#ffffff", "#e0cacc", "#ffd9dc", "#ff5a6c", "#150a0c", "#ecd0d3", ""},
             {"#ff6a2b", "#d94f17", "#1c0d08", "#ffe3d2", "#150a06", "#0d0604", "#f6e1d6", "#a58472", "#a8431a", "#682910", "#2a1710", "#ffffff", "#ecd9cd", "#ffe3d2", "#ffa070", "#1c0f0a", "#f6e1d6", ""},
             {"#a020f0", "#7d14c0", "#10081a", "#ecd0ff", "#0c0612", "#07030c", "#e8d6f6", "#8a76a0", "#60109a", "#3b095f", "#1a1026", "#ffffff", "#e0cdf0", "#ecd0ff", "#c88aff", "#120a1c", "#e8d6f6", ""},
@@ -111,8 +111,9 @@ public class YfeeLook {
         setColor("wall", "#0c0607");
         setStr("pat_c1", "#f2f2f2");
         setStr("pat_c2", "#e0192b");
-        setInt("pat_type", 13);
-        setInt("pat_alpha", 16);
+        setInt("pat_type", 14);
+        setInt("pat_alpha", 14);
+        setBool("pat_anim", true);
         setBool("pat_chat", true);
         setBool("pat_list", true);
         refresh();
@@ -216,6 +217,14 @@ public class YfeeLook {
             }
             e.putBoolean("pal2", true).apply();
         }
+        // Refresh only the exact old stock pair; never overwrite custom colours.
+        if (!s.contains("crimson_pal1")) {
+            SharedPreferences.Editor e = s.edit();
+            if ("#8a1c45".equalsIgnoreCase(s.getString("c_out", "")) && "#3d1250".equalsIgnoreCase(s.getString("c_out2", ""))) {
+                e.putString("c_out", PRESETS[0][8]).putString("c_out2", PRESETS[0][9]);
+            }
+            e.putBoolean("crimson_pal1", true).apply();
+        }
     }
 
     private static float[] accent() {
@@ -318,7 +327,7 @@ public class YfeeLook {
     }
 
     public static int patternType() {
-        return getInt("pat_type", 13);
+        return getInt("pat_type", 14);
     }
 
     public static int patternScale() {

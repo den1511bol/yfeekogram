@@ -379,6 +379,12 @@ public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colora
                 }
             }
             org.telegram.ui.Components.YfeePattern.drawWallpaper(canvas, getMeasuredWidth(), getMeasuredHeight()); // @yfeeeee
+            if (org.telegram.ui.Components.YfeePattern.animatedCosmos()
+                    && org.telegram.messenger.YfeeLook.getBool("pat_chat", true)
+                    && backgroundView.isShown() && backgroundView.isAttachedToWindow()
+                    && backgroundView.getWindowVisibility() == View.VISIBLE) {
+                backgroundView.postInvalidateDelayed(50);
+            }
             if (themeAnimationValue != 1f) {
                 backgroundView.invalidate();
             }

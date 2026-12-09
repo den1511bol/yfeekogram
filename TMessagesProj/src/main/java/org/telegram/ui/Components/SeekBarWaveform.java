@@ -432,6 +432,9 @@ public class SeekBarWaveform {
         }
     }
 
+    private LinearGradient yfeeWaveGradient;
+    private int yfeeWaveColor, yfeeWaveWidth;
+
     private void drawFill(Canvas canvas, float alpha) {
         final float strokeWidth = AndroidUtilities.dpf2(2);
 
@@ -448,7 +451,18 @@ public class SeekBarWaveform {
 
         canvas.drawRect(0, 0, width + strokeWidth, height, paintInner);
         if (loadingT < 1f) {
+            if (width > 0) {
+                if (yfeeWaveGradient == null || yfeeWaveColor != outerColor || yfeeWaveWidth != width) {
+                    yfeeWaveWidth = width;
+                    yfeeWaveColor = outerColor;
+                    yfeeWaveGradient = new LinearGradient(0, 0, width, 0,
+                            new int[]{outerColor, ColorUtils.blendARGB(outerColor, 0xFFFFFFFF, .35f), outerColor},
+                            new float[]{0f, .72f, 1f}, Shader.TileMode.CLAMP);
+                }
+                paintOuter.setShader(yfeeWaveGradient);
+            }
             canvas.drawRect(0, 0, (this.progress * (width + strokeWidth)) * (1f - loadingT), height, paintOuter);
+            paintOuter.setShader(null);
         }
 
         if (loadingT > 0f) {
@@ -485,7 +499,16 @@ public class SeekBarWaveform {
             x + AndroidUtilities.dpf2(1) + strokeWidth / 2f,
             y + dp(7) + (h + strokeWidth / 2f)
         );
-        path.addRoundRect(AndroidUtilities.rectTmp, strokeWidth, strokeWidth, Path.Direction.CW);
+        // Faceted waveform bars; amplitudes and seek hit testing stay untouched.
+        android.graphics.RectF r = AndroidUtilities.rectTmp;
+        float cut = Math.min(r.width() * .28f, r.height() * .25f);
+        path.moveTo(r.left, r.top + cut);
+        path.lineTo(r.right - cut, r.top);
+        path.lineTo(r.right, r.top + cut);
+        path.lineTo(r.right, r.bottom - cut);
+        path.lineTo(r.left + cut, r.bottom);
+        path.lineTo(r.left, r.bottom - cut);
+        path.close();
     }
 
     public void setWaveScaling(float waveScaling) {

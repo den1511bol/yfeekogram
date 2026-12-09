@@ -189,7 +189,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 adapter.notifyDataSetChanged();
             });
         } else if (row == rowPatAnim) {
-            YfeeLook.setBool("pat_anim", !YfeeLook.getBool("pat_anim", false));
+            YfeeLook.setBool("pat_anim", !YfeeLook.getBool("pat_anim", true));
             adapter.notifyDataSetChanged();
         } else if (row == rowPhone) {
             YfeeLook.setBool("hide_phone", !YfeeLook.getBool("hide_phone", true));
@@ -409,7 +409,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 } else if (position == rowBlocks) {
                     c.setTextAndCheck("Чаты блоками (карточки)", YfeeLook.listBlocks(), true);
                 } else if (position == rowPatAnim) {
-                    c.setTextAndCheck("Плывущий узор (анимация, чуть больше батареи)", YfeeLook.getBool("pat_anim", false), true);
+                    c.setTextAndCheck("Мягкая анимация фона", YfeeLook.getBool("pat_anim", true), true);
                 } else if (position == rowPhone) {
                     c.setTextAndCheck("Скрывать номер телефона", YfeeLook.getBool("hide_phone", true), true);
                 } else if (position == rowMusic) {
@@ -459,7 +459,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 } else if (position == rowMusicAccess) {
                     c.setTextAndValue("Доступ для «сейчас играет»", org.telegram.messenger.YfeeNowPlaying.hasAccess() ? "выдан" : "не выдан, нажми", true);
                 } else if (position == rowWallPreset) {
-                    c.setTextAndValue("Обои Yfeekogram (одно нажатие)", "значок в родных цветах", true);
+                    c.setTextAndValue("Обои Yfeekogram (одно нажатие)", "космическая туманность", true);
                 } else if (position == rowPatType) {
                     c.setTextAndValue("Узор", org.telegram.ui.Components.YfeePattern.NAMES[Math.floorMod(YfeeLook.patternType(), org.telegram.ui.Components.YfeePattern.NAMES.length)], true);
                 } else if (position == rowPatScale) {

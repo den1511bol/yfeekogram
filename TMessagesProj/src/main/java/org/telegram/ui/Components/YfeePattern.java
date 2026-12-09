@@ -19,7 +19,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.YfeeLook;
 
 public class YfeePattern extends Drawable {
-    public static final String[] NAMES = {"Без узора", "Ромбы", "Точки", "Сетка", "Соты", "Кресты", "Волны", "Зигзаг", "Звёзды", "Чешуя", "Молнии", "Значок приложения", "Своя картинка", "Полутон (точки в углах)"};
+    public static final String[] NAMES = {"Без узора", "Ромбы", "Точки", "Сетка", "Соты", "Кресты", "Волны", "Зигзаг", "Звёзды", "Чешуя", "Молнии", "Значок приложения", "Своя картинка", "Полутон (точки в углах)", "Космос · туманность"};
     public static final String[] SCALES = {"Мелкий", "Средний", "Крупный"};
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -68,7 +68,7 @@ public class YfeePattern extends Drawable {
         if (!on) {
             return;
         }
-        if (type == 13) {
+        if (type == 13 || type == 14) {
             shader = null;
             halfBmp = null;
             return;
@@ -258,6 +258,53 @@ public class YfeePattern extends Drawable {
         }
     }
 
+    private final Paint cosmicPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final android.graphics.Matrix cosmicMatrix = new android.graphics.Matrix();
+    private android.graphics.RadialGradient nebula;
+    private int nebulaColor, nebulaAlpha;
+    private float nebulaRadius;
+    public static boolean animatedCosmos() {
+        return YfeeLook.patternType() == 14 && YfeeLook.getBool("pat_anim", true)
+                && org.telegram.messenger.LiteMode.isEnabled(org.telegram.messenger.LiteMode.FLAG_CHAT_BACKGROUND)
+                && (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled());
+    }
+    private void drawCosmos(Canvas c) {
+        android.graphics.Rect b = getBounds();
+        float w = b.width(), h = b.height();
+        if (w <= 0 || h <= 0) return;
+        int color = YfeeLook.patternColor();
+        int strength = Math.max(0, Math.min(100, YfeeLook.patternAlpha()));
+        float radius = Math.max(w, h) * .68f;
+        boolean moving = animatedCosmos();
+        double t = moving ? android.os.SystemClock.uptimeMillis() / 12000.0 : 0;
+        if (nebula == null || nebulaColor != color || nebulaAlpha != strength || nebulaRadius != radius) {
+            nebulaColor = color; nebulaAlpha = strength; nebulaRadius = radius;
+            nebula = new android.graphics.RadialGradient(0, 0, radius,
+                    new int[]{(Math.min(110, strength * 4) << 24) | (color & 0xFFFFFF), color & 0xFFFFFF},
+                    null, Shader.TileMode.CLAMP);
+        }
+        cosmicPaint.setShader(nebula);
+        cosmicPaint.setAlpha(255);
+        cosmicMatrix.setTranslate(b.left + w * (.12f + .07f * (float)Math.sin(t)), b.top + h * .22f);
+        nebula.setLocalMatrix(cosmicMatrix);
+        c.drawRect(b, cosmicPaint);
+        cosmicMatrix.setTranslate(b.left + w * (.83f + .06f * (float)Math.cos(t)), b.top + h * .86f);
+        nebula.setLocalMatrix(cosmicMatrix);
+        c.drawRect(b, cosmicPaint);
+        cosmicPaint.setShader(null);
+        for (int i = 0; i < 38; i++) {
+            float x = b.left + w * (((i * 73 + 19) % 101) / 101f);
+            float y = b.top + h * (((i * 47 + 11) % 103) / 103f);
+            float pulse = .7f + .3f * (float)Math.sin(t * 2 + i * 1.73);
+            cosmicPaint.setColor(((int)(Math.min(75, strength * 3) * pulse) << 24) | 0xFFE8ED);
+            c.drawCircle(x, y, AndroidUtilities.dpf2(i % 7 == 0 ? 1f : .45f), cosmicPaint);
+        }
+        if (moving && getCallback() != null && isVisible()) {
+            scheduleSelf(cosmicTick, android.os.SystemClock.uptimeMillis() + 50);
+        }
+    }
+    private final Runnable cosmicTick = this::invalidateSelf;
+
     @Override
     public void draw(@NonNull Canvas canvas) {
         if (builtVersion != YfeeLook.patternVersion()) {
@@ -265,6 +312,10 @@ public class YfeePattern extends Drawable {
         }
         if (baseColor != 0) {
             canvas.drawColor(baseColor);
+        }
+        if (on && YfeeLook.patternType() == 14) {
+            drawCosmos(canvas);
+            return;
         }
         if (on && YfeeLook.patternType() == 13) {
             drawHalftone(canvas);
