@@ -1,0 +1,13201 @@
+[
+{
+"name": "_menu_stream_comments_off_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "ab_progress",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "account_check",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "action_share",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "ads_info_lock",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "ads_info_rocket",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "ads_info_target",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "album_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+6,
+180
+],
+"tint": "mask"
+},
+{
+"name": "animationpin",
+"kind": "bitmap",
+"xxhdpi": [
+360,
+360
+],
+"tint": "mask"
+},
+{
+"name": "animationpinleft",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+108
+],
+"tint": "mask"
+},
+{
+"name": "animationpinright",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+108
+],
+"tint": "mask"
+},
+{
+"name": "arrow_more",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "arrow_newchat",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "arrows_select",
+"kind": "vector",
+"dp": [
+18.0,
+18.0
+]
+},
+{
+"name": "attach_arrow_left",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "attach_arrow_right",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "attach_send",
+"kind": "bitmap",
+"xxhdpi": [
+162,
+162
+],
+"tint": "mask"
+},
+{
+"name": "authorize",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+60
+],
+"tint": "mask"
+},
+{
+"name": "avd_flip",
+"kind": "vector",
+"dp": [
+36.0,
+36.0
+]
+},
+{
+"name": "avd_speed",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "background_selected",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "bg_rotate_large",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "blockpanel_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+3,
+6
+],
+"tint": "mask"
+},
+{
+"name": "bluecounter.9",
+"kind": "bitmap",
+"xxhdpi": [
+71,
+71
+],
+"tint": "color"
+},
+{
+"name": "book_bot",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+192
+],
+"tint": "mask"
+},
+{
+"name": "book_channel",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+192
+],
+"tint": "mask"
+},
+{
+"name": "book_group",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+192
+],
+"tint": "mask"
+},
+{
+"name": "book_logo",
+"kind": "bitmap",
+"xxhdpi": [
+45,
+45
+],
+"tint": "color"
+},
+{
+"name": "book_user",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+192
+],
+"tint": "mask"
+},
+{
+"name": "bot_card",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "bot_file",
+"kind": "bitmap",
+"xxhdpi": [
+64,
+80
+],
+"tint": "mask"
+},
+{
+"name": "bot_invite",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+30
+],
+"tint": "mask"
+},
+{
+"name": "bot_lines",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+30
+],
+"tint": "mask"
+},
+{
+"name": "bot_link",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+30
+],
+"tint": "mask"
+},
+{
+"name": "bot_location",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+76
+],
+"tint": "mask"
+},
+{
+"name": "bot_music",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+76
+],
+"tint": "mask"
+},
+{
+"name": "bot_webview",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "boxshadow.9",
+"kind": "bitmap",
+"xxhdpi": [
+218,
+218
+],
+"tint": "mask"
+},
+{
+"name": "buy_with_googlepay_button_content",
+"kind": "vector",
+"dp": [
+103.0,
+17.0
+]
+},
+{
+"name": "calendar_date.9",
+"kind": "bitmap",
+"xxhdpi": [
+104,
+98
+],
+"tint": "mask"
+},
+{
+"name": "call",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "call_custom_notification_icon",
+"kind": "vector",
+"dp": [
+40.0,
+40.0
+]
+},
+{
+"name": "calls_bluetooth",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "calls_camera_mini",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "calls_decline",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "calls_headphones",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "calls_menu_headset",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "calls_menu_phone",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "calls_mute_mini",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "calls_pip_outershadow.9",
+"kind": "bitmap",
+"xxhdpi": [
+62,
+62
+],
+"tint": "mask"
+},
+{
+"name": "calls_speaker",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "calls_unmute",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "calls_video",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "camera",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "camera_btn",
+"kind": "bitmap",
+"xxhdpi": [
+216,
+216
+],
+"tint": "mask"
+},
+{
+"name": "camera_revert1",
+"kind": "bitmap",
+"xxhdpi": [
+108,
+108
+],
+"tint": "mask"
+},
+{
+"name": "camera_revert2",
+"kind": "bitmap",
+"xxhdpi": [
+108,
+108
+],
+"tint": "mask"
+},
+{
+"name": "cancel_big",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+192
+],
+"tint": "mask"
+},
+{
+"name": "caption_arrow_down",
+"kind": "vector",
+"dp": [
+14.0,
+14.0
+]
+},
+{
+"name": "caption_arrow_up",
+"kind": "vector",
+"dp": [
+14.0,
+14.0
+]
+},
+{
+"name": "cards_chat",
+"kind": "vector",
+"dp": [
+36.0,
+64.0
+]
+},
+{
+"name": "chat_calls_incoming",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "chat_calls_outgoing",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "chat_calls_video",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "chat_calls_voice",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "chats_archive",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "chats_archive_arrow",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+156
+],
+"tint": "mask"
+},
+{
+"name": "chats_archive_box",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+156
+],
+"tint": "mask"
+},
+{
+"name": "chats_archive_muted",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+156
+],
+"tint": "mask"
+},
+{
+"name": "chats_archive_pin",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+156
+],
+"tint": "mask"
+},
+{
+"name": "chats_pin",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "chats_replies",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "chats_saved",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "chats_undo",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "chats_unpin",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "checkbig",
+"kind": "bitmap",
+"xxhdpi": [
+52,
+39
+],
+"tint": "mask"
+},
+{
+"name": "circle",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "mask"
+},
+{
+"name": "circle_big",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+192
+],
+"tint": "mask"
+},
+{
+"name": "cocoon_text",
+"kind": "vector",
+"dp": [
+133.33,
+28.6
+]
+},
+{
+"name": "community_cards",
+"kind": "vector",
+"dp": [
+36.0,
+64.0
+]
+},
+{
+"name": "community_requests_outline_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "compose_panel_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+60,
+5
+],
+"tint": "mask"
+},
+{
+"name": "delete",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+30
+],
+"tint": "mask"
+},
+{
+"name": "device_desktop_osx",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_desktop_other",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_desktop_win",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_phone_android",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_phone_ios",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_tablet_android",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_tablet_ios",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_web_chrome",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_web_edge",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_web_firefox",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_web_opera",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_web_other",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "device_web_safari",
+"kind": "bitmap",
+"xxhdpi": [
+126,
+126
+],
+"tint": "mask"
+},
+{
+"name": "dialog_gram_transfer",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "dialog_media_checklist_20",
+"kind": "vector",
+"dp": [
+20.0,
+20.0
+]
+},
+{
+"name": "dialog_media_game_20",
+"kind": "vector",
+"dp": [
+20.0,
+20.0
+]
+},
+{
+"name": "dialog_media_incoming_call_20",
+"kind": "vector",
+"dp": [
+20.0,
+20.0
+]
+},
+{
+"name": "dialog_media_incoming_video_call_20",
+"kind": "vector",
+"dp": [
+20.0,
+20.0
+]
+},
+{
+"name": "dialog_media_outgoing_call_20",
+"kind": "vector",
+"dp": [
+20.0,
+20.0
+]
+},
+{
+"name": "dialog_media_outgoing_video_call_20",
+"kind": "vector",
+"dp": [
+20.0,
+20.0
+]
+},
+{
+"name": "dialog_media_poll_20",
+"kind": "vector",
+"dp": [
+20.0,
+20.0
+]
+},
+{
+"name": "diamond",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "dice",
+"kind": "bitmap",
+"xxhdpi": [
+66,
+66
+],
+"tint": "mask"
+},
+{
+"name": "dice1",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "dice2",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "dice3",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "dice4",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "dice5",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "dice6",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "emoji_love",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "emoji_tabs_faves",
+"kind": "bitmap",
+"xxhdpi": [
+114,
+114
+],
+"tint": "mask"
+},
+{
+"name": "emoji_tabs_new1",
+"kind": "bitmap",
+"xxhdpi": [
+114,
+114
+],
+"tint": "mask"
+},
+{
+"name": "emoji_tabs_new2",
+"kind": "bitmap",
+"xxhdpi": [
+114,
+114
+],
+"tint": "mask"
+},
+{
+"name": "emoji_tabs_new3",
+"kind": "bitmap",
+"xxhdpi": [
+114,
+114
+],
+"tint": "mask"
+},
+{
+"name": "fast_scroll_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+102,
+168
+],
+"tint": "mask"
+},
+{
+"name": "files_folder",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "files_gallery",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "files_internal",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "files_music",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "files_storage",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "filled_access_fingerprint",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_access_location",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_access_sleeping",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_add_album",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_add_photo",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_add_sticker",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_affiliate",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_birthday",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "filled_boost_plus",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_bot_approve_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_bot_decline_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_bot_suggest_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_button_reply",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_button_share",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_calls_bluetooth_s",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_calls_plus",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_calls_users",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "filled_card_add",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_card_color",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_card_color_28",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "filled_card_remove",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_chatlink_large",
+"kind": "bitmap",
+"xxhdpi": [
+240,
+240
+],
+"tint": "mask"
+},
+{
+"name": "filled_chatlist2",
+"kind": "vector",
+"dp": [
+42.0,
+42.0
+]
+},
+{
+"name": "filled_chatlist_mention",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_chatlist_poll",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_chatlist_reaction",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_clear",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_crown_off",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_crown_on",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_directions",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_earn_stars",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_extend_location",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_fab_compose_32",
+"kind": "vector",
+"dp": [
+32.0,
+32.0
+]
+},
+{
+"name": "filled_fire",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_folder_existing",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_folder_new",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_forge",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_forward",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "filled_forward_settings",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "filled_gift_pause_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_gift_play_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_gift_premium",
+"kind": "bitmap",
+"xxhdpi": [
+60,
+64
+],
+"tint": "mask"
+},
+{
+"name": "filled_gift_sell_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_gift_sell_off",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_gift_sell_on",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_gift_send",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_gift_simple",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_gift_transfer",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_giveaway_premium",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_giveaway_stars",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_gram_earnings",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_info",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_limit_boost",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_link",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "filled_location",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_location_forever",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_messages_paid",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_new_contact_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_open_message",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_paid_broadcast",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "filled_paid_suggest_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_poll_add_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_poll_correct_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_poll_deadline_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_poll_multiple_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_poll_revote_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_poll_shuffle_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_poll_view_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_premium_away",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_premium_bots",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_premium_business",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_premium_camera",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_premium_chatlink",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_premium_hours",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_premium_intro",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_premium_status2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_profile_call_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_profile_edit_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_profile_member_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_profile_message_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_profile_mute_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_profile_photo",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_profile_photo_20",
+"kind": "vector",
+"dp": [
+20.0,
+20.0
+]
+},
+{
+"name": "filled_profile_settings",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_profile_stop_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_profile_story",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_profile_unmute_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_profile_video_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_rating_crown",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_reactions",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_reply_quote",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "filled_reply_settings",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "filled_requests_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_sensitive",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_share",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_sharing_off2_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_sound_on",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_star_plus",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "filled_stop_location",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_stream_crown",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_stream_crown_outline",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_suggest_chat_avatar",
+"kind": "vector",
+"dp": [
+40.0,
+40.0
+]
+},
+{
+"name": "filled_topic_new_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_track_add",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_unclaimed",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_understood",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_unknown",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_username",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_verify_age",
+"kind": "vector",
+"dp": [
+42.0,
+42.0
+]
+},
+{
+"name": "filled_video_group",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "filled_views",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "filled_voice_comment_32",
+"kind": "vector",
+"dp": [
+32.0,
+32.0
+]
+},
+{
+"name": "filled_wallet_move",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_widget_captions",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "filled_widget_music",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "fingerprint",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "flash_auto",
+"kind": "bitmap",
+"xxhdpi": [
+108,
+108
+],
+"tint": "mask"
+},
+{
+"name": "flash_off",
+"kind": "bitmap",
+"xxhdpi": [
+108,
+108
+],
+"tint": "mask"
+},
+{
+"name": "flash_on",
+"kind": "bitmap",
+"xxhdpi": [
+108,
+108
+],
+"tint": "mask"
+},
+{
+"name": "floating_check",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "floating_pencil",
+"kind": "bitmap",
+"xxhdpi": [
+60,
+60
+],
+"tint": "mask"
+},
+{
+"name": "floating_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+180,
+180
+],
+"tint": "mask"
+},
+{
+"name": "floating_shadow_profile",
+"kind": "bitmap",
+"xxhdpi": [
+180,
+180
+],
+"tint": "mask"
+},
+{
+"name": "formatting_bold",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "formatting_code",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "formatting_italic",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "formatting_marked",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "formatting_math",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "formatting_quote",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "formatting_spoiler",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "formatting_strikethrough",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "formatting_underline",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "forward_to_stories",
+"kind": "vector",
+"dp": [
+30.0,
+30.0
+]
+},
+{
+"name": "fragment",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "ft_avd_toarrow",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "ft_avd_tooverflow",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "ghost",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "gif_empty",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "mask"
+},
+{
+"name": "gift",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "gift_message_bubble_24",
+"kind": "vector",
+"dp": [
+28.0,
+24.0
+]
+},
+{
+"name": "gift_message_bubble_border_24",
+"kind": "vector",
+"dp": [
+28.0,
+24.0
+]
+},
+{
+"name": "gift_unpack",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "googlepay_button_no_shadow_background_image.9",
+"kind": "bitmap",
+"xxhdpi": [
+128,
+128
+],
+"tint": "mask"
+},
+{
+"name": "greydivider.9",
+"kind": "bitmap",
+"xxhdpi": [
+38,
+38
+],
+"tint": "mask"
+},
+{
+"name": "greydivider_bottom.9",
+"kind": "bitmap",
+"xxhdpi": [
+38,
+20
+],
+"tint": "mask"
+},
+{
+"name": "greydivider_top.9",
+"kind": "bitmap",
+"xxhdpi": [
+38,
+38
+],
+"tint": "mask"
+},
+{
+"name": "group_edit",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "group_edit_profile",
+"kind": "bitmap",
+"xxhdpi": [
+47,
+48
+],
+"tint": "mask"
+},
+{
+"name": "groups_limit1",
+"kind": "bitmap",
+"xxhdpi": [
+232,
+168
+],
+"tint": "mask"
+},
+{
+"name": "groups_overview_check",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "header_qr_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "header_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+6,
+9
+],
+"tint": "mask"
+},
+{
+"name": "header_shadow_reverse",
+"kind": "bitmap",
+"xxhdpi": [
+6,
+9
+],
+"tint": "mask"
+},
+{
+"name": "heart_confetti",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+42
+],
+"tint": "mask"
+},
+{
+"name": "ic_ab_back",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_ab_close",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "ic_ab_done",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_ab_new",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+24
+],
+"tint": "mask"
+},
+{
+"name": "ic_ab_other",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_ab_reply",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_ab_reply2",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "ic_action_next",
+"kind": "vector",
+"dp": [
+36.0,
+36.0
+]
+},
+{
+"name": "ic_action_pause",
+"kind": "vector",
+"dp": [
+36.0,
+36.0
+]
+},
+{
+"name": "ic_action_play",
+"kind": "vector",
+"dp": [
+36.0,
+36.0
+]
+},
+{
+"name": "ic_action_previous",
+"kind": "vector",
+"dp": [
+36.0,
+36.0
+]
+},
+{
+"name": "ic_again",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "mask"
+},
+{
+"name": "ic_againinline",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_arrow_drop_down",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_call",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_call_end_white_24dp",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_chatlist_add_2",
+"kind": "bitmap",
+"xxhdpi": [
+216,
+216
+],
+"tint": "mask"
+},
+{
+"name": "ic_chevron_right_black_18dp",
+"kind": "bitmap",
+"xxhdpi": [
+54,
+54
+],
+"tint": "mask"
+},
+{
+"name": "ic_close_white",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_gallery_background",
+"kind": "bitmap",
+"xxhdpi": [
+108,
+108
+],
+"tint": "mask"
+},
+{
+"name": "ic_gofullscreen",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_goinline",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_gram",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "ic_launcher_dr",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "color"
+},
+{
+"name": "ic_layer_close",
+"kind": "bitmap",
+"xxhdpi": [
+54,
+54
+],
+"tint": "mask"
+},
+{
+"name": "ic_lock_header",
+"kind": "bitmap",
+"xxhdpi": [
+32,
+45
+],
+"tint": "mask"
+},
+{
+"name": "ic_lock_white",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+36
+],
+"tint": "mask"
+},
+{
+"name": "ic_masks_msk1",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_outfullscreen",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_outinline",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_pause",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "mask"
+},
+{
+"name": "ic_pauseinline",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_play",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "mask"
+},
+{
+"name": "ic_playinline",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_rating_star",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "ic_rating_star_filled",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "ic_send",
+"kind": "bitmap",
+"xxhdpi": [
+63,
+63
+],
+"tint": "mask"
+},
+{
+"name": "ic_share_video",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "ic_video",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+27
+],
+"tint": "mask"
+},
+{
+"name": "icon_plane",
+"kind": "vector",
+"dp": [
+90.0,
+90.0
+]
+},
+{
+"name": "input_ai",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "input_ai_star",
+"kind": "vector",
+"dp": [
+5.3,
+5.3
+]
+},
+{
+"name": "input_attach",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_bot1",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_bot2",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_calendar1",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_calendar2",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_clear",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_dictation",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "input_done",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_forward",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_gift_s",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "input_keyboard",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_message",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "input_mic",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_mic_pressed",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_notify_off",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_notify_on",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_reply",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_schedule",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_smile",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_suggest_paid_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "input_video",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_video_pressed",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "input_video_story",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "input_video_story_remove",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "intro_fast_arrow",
+"kind": "bitmap",
+"xxhdpi": [
+246,
+66
+],
+"tint": "color"
+},
+{
+"name": "intro_fast_arrow_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+246,
+66
+],
+"tint": "mask"
+},
+{
+"name": "intro_fast_body",
+"kind": "bitmap",
+"xxhdpi": [
+444,
+444
+],
+"tint": "color"
+},
+{
+"name": "intro_fast_spiral",
+"kind": "bitmap",
+"xxhdpi": [
+354,
+354
+],
+"tint": "color"
+},
+{
+"name": "intro_ic_bubble",
+"kind": "bitmap",
+"xxhdpi": [
+102,
+102
+],
+"tint": "mask"
+},
+{
+"name": "intro_ic_bubble_dot",
+"kind": "bitmap",
+"xxhdpi": [
+18,
+18
+],
+"tint": "mask"
+},
+{
+"name": "intro_ic_cam",
+"kind": "bitmap",
+"xxhdpi": [
+108,
+96
+],
+"tint": "mask"
+},
+{
+"name": "intro_ic_cam_lens",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "intro_ic_pencil",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "intro_ic_pin",
+"kind": "bitmap",
+"xxhdpi": [
+90,
+120
+],
+"tint": "mask"
+},
+{
+"name": "intro_ic_smile",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "intro_ic_smile_eye",
+"kind": "bitmap",
+"xxhdpi": [
+18,
+18
+],
+"tint": "mask"
+},
+{
+"name": "intro_ic_videocam",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+84
+],
+"tint": "mask"
+},
+{
+"name": "intro_knot_down",
+"kind": "bitmap",
+"xxhdpi": [
+150,
+150
+],
+"tint": "mask"
+},
+{
+"name": "intro_knot_up",
+"kind": "bitmap",
+"xxhdpi": [
+138,
+138
+],
+"tint": "mask"
+},
+{
+"name": "intro_powerful_infinity",
+"kind": "bitmap",
+"xxhdpi": [
+366,
+180
+],
+"tint": "mask"
+},
+{
+"name": "intro_powerful_infinity_white",
+"kind": "bitmap",
+"xxhdpi": [
+366,
+180
+],
+"tint": "mask"
+},
+{
+"name": "intro_powerful_mask",
+"kind": "bitmap",
+"xxhdpi": [
+600,
+600
+],
+"tint": "mask"
+},
+{
+"name": "intro_powerful_star",
+"kind": "bitmap",
+"xxhdpi": [
+12,
+12
+],
+"tint": "mask"
+},
+{
+"name": "intro_private_door",
+"kind": "bitmap",
+"xxhdpi": [
+408,
+408
+],
+"tint": "mask"
+},
+{
+"name": "intro_private_screw",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+30
+],
+"tint": "mask"
+},
+{
+"name": "intro_tg_plane",
+"kind": "bitmap",
+"xxhdpi": [
+246,
+222
+],
+"tint": "mask"
+},
+{
+"name": "iv_align_horiz_left",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_align_horiz_middle",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_align_horiz_right",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_align_vert_bottom",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_align_vert_middle",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_align_vert_top",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_audio",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_audio_preview",
+"kind": "vector",
+"dp": [
+17.3,
+17.3
+]
+},
+{
+"name": "iv_button",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_checkbox_off",
+"kind": "vector",
+"dp": [
+17.33,
+17.33
+]
+},
+{
+"name": "iv_checkbox_on",
+"kind": "vector",
+"dp": [
+17.3,
+17.3
+]
+},
+{
+"name": "iv_code",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_details",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_divider",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_footer",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_formula",
+"kind": "vector",
+"dp": [
+23.33,
+17.33
+]
+},
+{
+"name": "iv_fullscreen",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_h",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_h1",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_h2",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_h3",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_h4",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_h5",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_h6",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_list",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_list_tab",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_list_untab",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_lists",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_location",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_math",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_media",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_media_add",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_media_collage",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_media_delete",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_media_dots",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_media_slideshow",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_ordered_list",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_preview_table",
+"kind": "vector",
+"dp": [
+17.33,
+17.33
+]
+},
+{
+"name": "iv_prompt",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_pullquote",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_quote",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_redo",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_sub",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_super",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_table",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_table_add",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_table_highlight",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_table_highlight_remove",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_table_insert_bottom",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_table_insert_left",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_table_insert_right",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_table_insert_top",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_table_merge",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_table_remove",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_table_unmerge",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_text",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_text2",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_todo",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "iv_undo",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "knob_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+150,
+150
+],
+"tint": "mask"
+},
+{
+"name": "large_ads_info",
+"kind": "bitmap",
+"xxhdpi": [
+196,
+196
+],
+"tint": "mask"
+},
+{
+"name": "large_archive",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "large_article",
+"kind": "vector",
+"dp": [
+40.0,
+40.0
+]
+},
+{
+"name": "large_away",
+"kind": "bitmap",
+"xxhdpi": [
+240,
+240
+],
+"tint": "mask"
+},
+{
+"name": "large_boosts",
+"kind": "bitmap",
+"xxhdpi": [
+168,
+168
+],
+"tint": "mask"
+},
+{
+"name": "large_forge",
+"kind": "vector",
+"dp": [
+64.0,
+64.0
+]
+},
+{
+"name": "large_greeting",
+"kind": "bitmap",
+"xxhdpi": [
+240,
+240
+],
+"tint": "mask"
+},
+{
+"name": "large_hashtags",
+"kind": "bitmap",
+"xxhdpi": [
+168,
+168
+],
+"tint": "mask"
+},
+{
+"name": "large_hidden",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "large_income",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "large_locked_post",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "large_log_actions",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+192
+],
+"tint": "mask"
+},
+{
+"name": "large_monetize",
+"kind": "bitmap",
+"xxhdpi": [
+196,
+196
+],
+"tint": "mask"
+},
+{
+"name": "large_notes",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "large_quickreplies",
+"kind": "bitmap",
+"xxhdpi": [
+240,
+240
+],
+"tint": "mask"
+},
+{
+"name": "large_repost_story",
+"kind": "bitmap",
+"xxhdpi": [
+90,
+90
+],
+"tint": "mask"
+},
+{
+"name": "large_stealth",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "large_unsupported",
+"kind": "vector",
+"dp": [
+48.0,
+48.0
+]
+},
+{
+"name": "large_user_tag",
+"kind": "vector",
+"dp": [
+192.0,
+192.0
+]
+},
+{
+"name": "layer_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+12,
+6
+],
+"tint": "mask"
+},
+{
+"name": "leave",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "left_status_profile",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "list_check",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+36
+],
+"tint": "mask"
+},
+{
+"name": "list_circle",
+"kind": "bitmap",
+"xxhdpi": [
+18,
+18
+],
+"tint": "mask"
+},
+{
+"name": "list_halfcheck",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+36
+],
+"tint": "mask"
+},
+{
+"name": "list_mute",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "list_pin",
+"kind": "bitmap",
+"xxhdpi": [
+69,
+69
+],
+"tint": "mask"
+},
+{
+"name": "list_reorder",
+"kind": "bitmap",
+"xxhdpi": [
+69,
+69
+],
+"tint": "mask"
+},
+{
+"name": "list_secret",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+36
+],
+"tint": "mask"
+},
+{
+"name": "list_unmute",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "list_warning_sign",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "live_loc",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "live_stream",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "livepin",
+"kind": "bitmap",
+"xxhdpi": [
+186,
+228
+],
+"tint": "mask"
+},
+{
+"name": "load_big",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+192
+],
+"tint": "mask"
+},
+{
+"name": "location_city",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "location_country",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "location_empty",
+"kind": "bitmap",
+"xxhdpi": [
+204,
+204
+],
+"tint": "mask"
+},
+{
+"name": "lock_round_shadow.9",
+"kind": "bitmap",
+"xxhdpi": [
+128,
+140
+],
+"tint": "mask"
+},
+{
+"name": "login_arrow1",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+192
+],
+"tint": "mask"
+},
+{
+"name": "login_phone1",
+"kind": "bitmap",
+"xxhdpi": [
+192,
+192
+],
+"tint": "mask"
+},
+{
+"name": "logo_middle",
+"kind": "bitmap",
+"xxhdpi": [
+204,
+204
+],
+"tint": "color"
+},
+{
+"name": "managed_bot",
+"kind": "vector",
+"dp": [
+18.0,
+18.0
+]
+},
+{
+"name": "map_pin",
+"kind": "bitmap",
+"xxhdpi": [
+78,
+126
+],
+"tint": "color"
+},
+{
+"name": "map_pin2",
+"kind": "bitmap",
+"xxhdpi": [
+83,
+144
+],
+"tint": "color"
+},
+{
+"name": "map_pin3",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "map_pin_circle",
+"kind": "bitmap",
+"xxhdpi": [
+66,
+66
+],
+"tint": "color"
+},
+{
+"name": "map_pin_cone2",
+"kind": "bitmap",
+"xxhdpi": [
+156,
+156
+],
+"tint": "color"
+},
+{
+"name": "map_pin_photo",
+"kind": "bitmap",
+"xxhdpi": [
+186,
+256
+],
+"tint": "mask"
+},
+{
+"name": "media_button_erase",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_button_restore",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_crop",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_doc_blue",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "color"
+},
+{
+"name": "media_doc_blue_b",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "color"
+},
+{
+"name": "media_doc_green",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "color"
+},
+{
+"name": "media_doc_green_b",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "color"
+},
+{
+"name": "media_doc_red",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "color"
+},
+{
+"name": "media_doc_red_b",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "color"
+},
+{
+"name": "media_doc_yellow",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "color"
+},
+{
+"name": "media_doc_yellow_b",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "color"
+},
+{
+"name": "media_download",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_draw",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_dual_camera2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_dual_camera2_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_flip",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_like",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_like_active",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_link_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "media_live_off",
+"kind": "vector",
+"dp": [
+29.0,
+24.0
+]
+},
+{
+"name": "media_live_on",
+"kind": "vector",
+"dp": [
+29.0,
+24.0
+]
+},
+{
+"name": "media_magic_cut",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_more",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_mute",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_photo_flash_auto2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_photo_flash_off2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_photo_flash_on2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_repost",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_settings",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_share",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_sticker_stroke",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "media_unmute",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "mentionbutton",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "menu_2sv",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_2sv_on",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_add_stories",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_add_tab_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_album_add",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_bid_refund_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_birthday",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_browser_arrowup",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_browser_bookmarks",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_call_create",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_call_create_2_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_camera_retake",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_carryover_24",
+"kind": "vector",
+"dp": [
+30.0,
+24.0
+]
+},
+{
+"name": "menu_cashtag",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_clear_cache",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_clear_cookies",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_clear_recent",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_comments",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_comments_arrow",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_contact_existing",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_copy.9",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_copy_s",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_cover_stories",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_day_mode_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_delete_old",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_delete_paid",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_devices",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "menu_download_off_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_download_round",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_edit_appearance",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_edit_price",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_edited_stamp",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_face",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_factcheck",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_affect",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_feature_code",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_feature_color_name",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_color_profile",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_cover",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_cover_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_feature_custombg",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_hands",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_feature_hourglass",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_feature_intro",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_links",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_links2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_noads",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_pack",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_paid",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_premium",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_reactions",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_reliable",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_simple",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_split",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_status",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_stories",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_tradable",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_feature_transfer",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_feature_translate",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_transparent",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_unique",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_feature_voice",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_wallpaper",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_feature_withdrawals",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_folder_add",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_forward_stamp",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_gift",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_gift_add",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_gram_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_hashtag",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_hide_from_profile",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_hide_gift",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_high_price",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_instant_view",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_intro",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_invit_telegram",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_lightbulb",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_link_above",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_link_below",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_link_create",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_link_create2",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_link_revoke",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_night_mode_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_paid_off",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_passkey_add",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_phone",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_photo_off_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_poll_notify",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_poll_order_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_premium_away",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_premium_chatbot",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_premium_chatlink",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_premium_clock",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_premium_clock_add",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_premium_effects",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_premium_location",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_premium_main",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_premium_seen",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_premium_tools",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_privacy",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_privacy_policy",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_profile_colors",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_profile_colors_locked",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_proofread",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_quality_hd",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_quality_hd2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_quality_hd_filled",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_quality_sd",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_quality_sd_filled",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_quickreply",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_quote_delete",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_quote_specific",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_random",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_reaction_delete_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_refund",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_reply",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_rewrite",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_select_quote",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_share_off_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_share_on_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_shop",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_show_on_profile",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_sidebar_bottom",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_sidebar_left",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_sidebar_right",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_sidebar_top",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_smile_add",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_sort_date",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_sort_number",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_sort_value",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_stars_gift",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_sticker_add",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_sticker_select",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_storage_path",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_stream_comments_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_stream_pip",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_tag_delete",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_tag_edit",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_tag_filter",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_tag_plus",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_tag_rename",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_takeoff",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_top_bidders_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.333334
+]
+},
+{
+"name": "menu_topic_add",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_topic_add_30",
+"kind": "vector",
+"dp": [
+30.0,
+30.0
+]
+},
+{
+"name": "menu_transfer",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_unlock",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_unsave_story",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_username_change",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_username_set",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_verification",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_video_chromecast",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_video_loop",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_video_pip",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_videocall",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_views_reactions",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_views_reactions2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_views_reactions3",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_views_recent",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_views_recent2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_views_recent3",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_views_reposts",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_views_reposts3",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "menu_wear",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_website",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "menu_welcome_messages",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "mini_attach",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_boost_badge",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_boost_button",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_boost_profile_badge",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_boost_profile_badge2",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_boost_remove",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_call_in_16",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_call_join",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_call_out_16",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_casting_fill",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_checklist_add",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_checklist_done",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_checklist_done_outline",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_checklist_undone",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_collage",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_ephemeral_hidden_14",
+"kind": "vector",
+"dp": [
+14.0,
+14.0
+]
+},
+{
+"name": "mini_ephemeral_hidden_16",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_external_link",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_forward_story",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_forwarded",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_gift",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_gift_hidden",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_gift_lock",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_gift_sorting_date",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_gift_sorting_num",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_gift_sorting_price",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_giveaway",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_gram_14",
+"kind": "vector",
+"dp": [
+14.0,
+14.0
+]
+},
+{
+"name": "mini_gram_16",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_gram_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "mini_gram_72",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "mini_gram_72_white",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "mini_inline_arrow_16",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_inline_copy_16",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_inline_profile_16",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_inline_switch_16",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_like_filled",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_mention_filled_16",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_more_dots",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_quote",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_replace2",
+"kind": "vector",
+"dp": [
+18.0,
+18.0
+]
+},
+{
+"name": "mini_replace_16",
+"kind": "vector",
+"dp": [
+48.0,
+48.0
+]
+},
+{
+"name": "mini_reply_poll_16",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_reply_user",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_repost_story",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_roll",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_stats",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_stats_likes",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_stats_shares",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_switch_lock",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_topup",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "mini_user_channels_10",
+"kind": "vector",
+"dp": [
+10.0,
+10.0
+]
+},
+{
+"name": "mini_viewonce",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "mini_views_likes",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "minibubble_in",
+"kind": "bitmap",
+"xxhdpi": [
+128,
+42
+],
+"tint": "mask"
+},
+{
+"name": "miniplayer_close",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+42
+],
+"tint": "mask"
+},
+{
+"name": "minithumb_play",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "msg2_animations",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_archived_stickers",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_ask_question",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_autodelete",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_battery",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_block2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_call_earpiece",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_chats_add",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_data",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_devices",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_discussion",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_email",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_folder",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_gif",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_help",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_language",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_link2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_notifications",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_permissions",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_policy",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_reactions2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_secret",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_smile_status",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_speech",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "msg2_sticker",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_trending",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg2_videocall",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_actions",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_add",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_addbio",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_addbot",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_addcontact",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_addfolder",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_addphoto",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_admin_add",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_admins",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_allowspeak",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_archive",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_archive_archive",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_archive_hide",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_archive_show",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_archive_stories",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_arrow_avatar",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_arrow_back",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_arrow_forward",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_arrowright",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_autodelete",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_autodelete_1d",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_autodelete_1m",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_autodelete_1w",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_autodelete_2d",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_autodelete_badge2",
+"kind": "bitmap",
+"xxhdpi": [
+66,
+66
+],
+"tint": "mask"
+},
+{
+"name": "msg_background",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_block",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_block2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_blur_linear",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_blur_off",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_blur_radial",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_bot",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_bots",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_brightness_high",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_brightness_low",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_calendar",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_calendar2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_call_bluetooth",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_call_earpiece",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_call_minimize_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_call_speaker",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_callback",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_calls",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_calls_minimize",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_calls_regular",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_camera",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_cancel",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_channel",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_channel_create",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_chats_remove",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_check_s",
+"kind": "vector",
+"dp": [
+12.0,
+12.0
+]
+},
+{
+"name": "msg_clear",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_clear_input",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_clear_recent",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_clearcache",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_close",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_colors",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_contact",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "msg_contact_add",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_contacts",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_contacts_name",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_contacts_time",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_copy",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_copy_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_current_location",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_customize",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_customize_s",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_delete",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_delete_auto",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_delete_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_disable",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_discuss",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_discussion",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_download",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_download_settings",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_edit",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_emoji_activities",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_emoji_cat",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_emoji_flags",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_emoji_food",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_emoji_gem",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "msg_emoji_objects",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_emoji_other",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_emoji_question",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_emoji_recent",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_emoji_smiles",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_emoji_stickers",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_emoji_travel",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_endcall",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_expand",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_fave",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filehq",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_blocked",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_data_calls",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_data_files",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_data_messages",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_data_music",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_data_photos",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_data_received",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_data_sent",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_data_videos",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_data_voice",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_datausage",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_general",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_general_large",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_lockedrecord",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_menu_channels",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_menu_groups",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_menu_users",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_plus",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_sdcard",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_shareout",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_storageusage",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_stories",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_filled_unlockedrecord",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_folders",
+"kind": "bitmap",
+"xxhdpi": [
+78,
+78
+],
+"tint": "mask"
+},
+{
+"name": "msg_folders_archive",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_folders_bots",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_folders_channels",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_folders_groups",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_folders_muted",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_folders_private",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_folders_read",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_folders_requests",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_forward",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_forward_replace",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_gallery",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_gallery_locked1",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_gallery_locked2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_gif",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_gif_add",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_gift_premium",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_go_down",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_go_up",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_groups",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_groups_create",
+"kind": "bitmap",
+"xxhdpi": [
+90,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_halfcheck",
+"kind": "vector",
+"dp": [
+12.0,
+12.0
+]
+},
+{
+"name": "msg_halfcheck_s",
+"kind": "vector",
+"dp": [
+12.0,
+12.0
+]
+},
+{
+"name": "msg_handdown",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_header_draw",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_header_share",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_help",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_home",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_hybrid",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_info",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_input_attach2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_input_gift",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_input_like",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_inputarrow",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_instant",
+"kind": "bitmap",
+"xxhdpi": [
+27,
+39
+],
+"tint": "mask"
+},
+{
+"name": "msg_instant_link",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_invited",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_jobtitle",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_language",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_leave",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_limit_accounts",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_limit_chats",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_limit_folder",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_limit_groups",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_limit_links",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_limit_pin",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_limit_stories",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_link",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_link2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_link_1",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_link_2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_link_folder",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_list",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_location",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_location_alert",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_location_alert2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_log",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_map",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_map_type",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_markread",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_markunread",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_mask",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_maxvideo",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_media",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_members_list2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_mention",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_menu_stories",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_message",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_message_s",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_addemoji",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_addstory",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_arrow_mediabold",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_arrow_mediathin",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_autodelete",
+"kind": "bitmap",
+"xxhdpi": [
+63,
+63
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_autodelete_empty",
+"kind": "bitmap",
+"xxhdpi": [
+63,
+63
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_autodelete_timer",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_bomb",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_checks",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_close_tooltip",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_closefriends",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_customize",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_download",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_fireoff",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_fireon",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_forumarrow",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_lock2",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_lock3",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_lockedemoji",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_premiumlock",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_qr",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_replystory",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_replystory2",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_stickerstar",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_topicarrow",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "msg_mini_upload",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "msg_minvideo",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_msgbubble",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_msgbubble2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_msgbubble3",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_mute",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_mute_1h",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_mute_period",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_newphone",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_noise_off",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_noise_on",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_notifications",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_notspam",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_online",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_openin",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_openprofile",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_other_new_filled",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+54
+],
+"tint": "mask"
+},
+{
+"name": "msg_other_new_filled_text",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+54
+],
+"tint": "mask"
+},
+{
+"name": "msg_other_new_outline",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+54
+],
+"tint": "mask"
+},
+{
+"name": "msg_palette",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_panel_clear",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_payment_address",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_payment_card",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_payment_delivery",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_payment_provider",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_permissions",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_back",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_blur",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_cropfix",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_curve",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_flip",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_rotate",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_settings",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_sticker",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_switch2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_text2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_text_framed",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_text_framed2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_text_framed3",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photo_text_regular",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photoeditor",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_photos",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_pin",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_pin_code",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_pin_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_pin_mini",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "msg_pinnedlist",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_played",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_policy",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_pollstop",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_ads",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_avatar",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_badge",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_emoji",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_icons",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_limits",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_liststar",
+"kind": "bitmap",
+"xxhdpi": [
+43,
+42
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_lock2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_normal",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_prolfilestar",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_reactions",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_speed",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_stickers",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_translate",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_uploads",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_premium_voice",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_psa",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_qr_mini",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_qr_scan",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_qrcode",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_rate_down",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_rate_up",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_reactions",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_reactions2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_reactions_expand",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_reactions_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_recent",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_remove",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_removefolder",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_reorder",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_replace",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_reply_small",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "msg_report",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_report_drugs",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_report_fake",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_report_other",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_report_personal",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_report_violence",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_report_xxx",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_requests",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_reset",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_retry",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_round_cancel_m",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "msg_round_file_s",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_round_gif_m",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "msg_round_load_m",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "msg_round_pause_m",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "msg_round_play_m",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "msg_satellite",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_save_story",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_saved",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_screencast",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_screencast_off",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_search",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_secret",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_seen",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_select",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_send",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_sendfile",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_settings",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_settings_old",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_settings_premium",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_share",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_share_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_shareout",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_silent",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_smile_status",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_speed",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_speed_0_2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_speed_fast",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_speed_medium",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_speed_normal",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_speed_slow",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_speed_superfast",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_speed_veryfast",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_spoiler",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_spoiler_off",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stats",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stealth_25min",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stealth_5min",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stealth_locked",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_sticker",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_add",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_archive",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_caption",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_closefriends",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_link",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_myhide",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_order",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_save",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_saved",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_stealth",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_stealth2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_timer",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_stories_views",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_tabs_mic1",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_tabs_mic2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_text_check",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_text_outlined",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_theme",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_tone_add",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_tone_off",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_tone_on",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_topic_close",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_topic_create",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_topic_restart",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_topics",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_translate",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_unarchive",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_unfave",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_ungroup",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_unmute",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_unpin",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_unvote",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_user_remove",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_user_search",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_usersearch",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_video",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_videocall",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_view_file",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_viewchats",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_viewintopic",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_viewreplies",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_views",
+"kind": "vector",
+"dp": [
+14.3333,
+10.0
+]
+},
+{
+"name": "msg_voice_bluetooth",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_voice_headphones",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_voice_muted",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_voice_phone",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_voice_pip",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_voice_speaker",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_voice_unmuted",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_voicechat",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_voicechat2",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_voiceclose",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_voiceshare",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_warning",
+"kind": "vector",
+"dp": [
+2.0,
+9.33333
+]
+},
+{
+"name": "msg_work",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_zoomin",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_zoomout",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "msg_zoomout_stats",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "music_empty",
+"kind": "bitmap",
+"xxhdpi": [
+204,
+204
+],
+"tint": "mask"
+},
+{
+"name": "nav_edit_attach",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "navbar_search_tag",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "newmsg_divider",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+80
+],
+"tint": "mask"
+},
+{
+"name": "news_added",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "news_arrow_up",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "news_chats",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "news_compact",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "news_expanded",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "news_menu_arrow",
+"kind": "vector",
+"dp": [
+18.0,
+18.0
+]
+},
+{
+"name": "news_menu_plus",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "news_muted",
+"kind": "vector",
+"dp": [
+20.0,
+20.0
+]
+},
+{
+"name": "news_plus",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "news_reload",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "news_removed",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "news_unmuted",
+"kind": "vector",
+"dp": [
+20.0,
+20.0
+]
+},
+{
+"name": "newyear",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+24
+],
+"tint": "mask"
+},
+{
+"name": "no_passport",
+"kind": "bitmap",
+"xxhdpi": [
+213,
+287
+],
+"tint": "mask"
+},
+{
+"name": "no_password",
+"kind": "bitmap",
+"xxhdpi": [
+300,
+552
+],
+"tint": "mask"
+},
+{
+"name": "nocover_big.9",
+"kind": "bitmap",
+"xxhdpi": [
+302,
+302
+],
+"tint": "mask"
+},
+{
+"name": "nocover_small.9",
+"kind": "bitmap",
+"xxhdpi": [
+122,
+122
+],
+"tint": "mask"
+},
+{
+"name": "nophotos.9",
+"kind": "bitmap",
+"xxhdpi": [
+452,
+452
+],
+"tint": "mask"
+},
+{
+"name": "nophotos3.9",
+"kind": "bitmap",
+"xxhdpi": [
+134,
+134
+],
+"tint": "mask"
+},
+{
+"name": "notification",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "notifications_mute1h",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "notifications_mute2d",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "notifications_off",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "notifications_on",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "notifications_settings",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "other_2x_large",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+84
+],
+"tint": "mask"
+},
+{
+"name": "other_chats",
+"kind": "vector",
+"dp": [
+30.0,
+30.0
+]
+},
+{
+"name": "other_lockedfolders",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+30
+],
+"tint": "mask"
+},
+{
+"name": "other_lockedfolders2",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "outline_add_account",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_ai_translate2",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_attach_camera_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_caption_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_community_remove_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_craft",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_fab_story_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_gram_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_groups_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_header_lock_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_header_qr_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_header_search",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_message_time_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_poll_add_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_poll_attach_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_poll_emoji_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_profile_call_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_profile_edit_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_profile_member_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_profile_message_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_profile_mute_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_profile_photo",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_profile_settings",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_profile_stop_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_profile_story",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "outline_profile_unmute_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_profile_video_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_question_mark",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_revert_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_saved_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_search_1_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_shield_check",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "outline_shield_plain_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "pagedown",
+"kind": "bitmap",
+"xxhdpi": [
+51,
+31
+],
+"tint": "mask"
+},
+{
+"name": "passcode_check",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+54
+],
+"tint": "mask"
+},
+{
+"name": "permission_locked",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+30
+],
+"tint": "mask"
+},
+{
+"name": "permissions_camera1",
+"kind": "bitmap",
+"xxhdpi": [
+132,
+132
+],
+"tint": "mask"
+},
+{
+"name": "permissions_camera2",
+"kind": "bitmap",
+"xxhdpi": [
+132,
+132
+],
+"tint": "mask"
+},
+{
+"name": "permissions_gallery1",
+"kind": "bitmap",
+"xxhdpi": [
+132,
+132
+],
+"tint": "mask"
+},
+{
+"name": "permissions_gallery2",
+"kind": "bitmap",
+"xxhdpi": [
+132,
+132
+],
+"tint": "mask"
+},
+{
+"name": "phone_activate",
+"kind": "bitmap",
+"xxhdpi": [
+193,
+229
+],
+"tint": "color"
+},
+{
+"name": "photo_arrowshape",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "photo_circle",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "photo_circle_fill",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "photo_expand",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "photo_paint_brush",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "photo_rectangle",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "photo_rectangle_fill",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "photo_star",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "photo_star_fill",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "photo_tooltip2",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+21
+],
+"tint": "mask"
+},
+{
+"name": "photo_undo",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "photo_undo2",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "photo_zoomout",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "photobadge.9",
+"kind": "bitmap",
+"xxhdpi": [
+71,
+71
+],
+"tint": "color"
+},
+{
+"name": "photos_arrow",
+"kind": "bitmap",
+"xxhdpi": [
+24,
+36
+],
+"tint": "mask"
+},
+{
+"name": "photos_header_shadow",
+"kind": "bitmap",
+"xxhdpi": [
+6,
+6
+],
+"tint": "mask"
+},
+{
+"name": "photos_rounded.9",
+"kind": "bitmap",
+"xxhdpi": [
+128,
+116
+],
+"tint": "mask"
+},
+{
+"name": "picker",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "pin",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "pip_camera_off",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "pip_camera_on",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "pip_close",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "pip_enlarge",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "pip_pause_large",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "mask"
+},
+{
+"name": "pip_play_large",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "mask"
+},
+{
+"name": "pip_replay_large",
+"kind": "bitmap",
+"xxhdpi": [
+108,
+108
+],
+"tint": "mask"
+},
+{
+"name": "pip_video_close",
+"kind": "bitmap",
+"xxhdpi": [
+60,
+59
+],
+"tint": "mask"
+},
+{
+"name": "pip_video_expand",
+"kind": "bitmap",
+"xxhdpi": [
+60,
+60
+],
+"tint": "mask"
+},
+{
+"name": "play_mini_video",
+"kind": "bitmap",
+"xxhdpi": [
+24,
+30
+],
+"tint": "mask"
+},
+{
+"name": "player",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "player_new_order",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "player_new_repeat_off",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "player_new_repeat_reverse",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "player_new_repeat_shuffle",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "player_new_repeatall",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "player_new_repeatone",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "player_new_shuffle",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "player_new_shuffle_off",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "poll_add_circle",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "poll_add_plus",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "poll_remove",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "poll_right",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "poll_wrong",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "popup_fixed_alert.9",
+"kind": "bitmap",
+"xxhdpi": [
+194,
+98
+],
+"tint": "mask"
+},
+{
+"name": "popup_fixed_alert2.9",
+"kind": "bitmap",
+"xxhdpi": [
+194,
+98
+],
+"tint": "mask"
+},
+{
+"name": "popup_fixed_alert3.9",
+"kind": "bitmap",
+"xxhdpi": [
+194,
+122
+],
+"tint": "mask"
+},
+{
+"name": "popup_fixed_alert4.9",
+"kind": "bitmap",
+"xxhdpi": [
+202,
+164
+],
+"tint": "mask"
+},
+{
+"name": "premium_ai_editor",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "premium_colors",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "premium_rich_editor",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "premium_status",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "premium_tags",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "premium_wallpaper",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "preview_arrow",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+48
+],
+"tint": "mask"
+},
+{
+"name": "preview_custom",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "preview_dots",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "profile_balance_gram",
+"kind": "vector",
+"dp": [
+13.0,
+13.0
+]
+},
+{
+"name": "profile_balance_gram_color",
+"kind": "vector",
+"dp": [
+13.0,
+13.0
+]
+},
+{
+"name": "profile_discuss",
+"kind": "bitmap",
+"xxhdpi": [
+78,
+78
+],
+"tint": "mask"
+},
+{
+"name": "profile_level10_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level10_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level1_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level1_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level20_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level20_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level2_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level2_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level30_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level30_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level3_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level3_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level40_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level40_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level4_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level4_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level50_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level50_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level5_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level5_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level60_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level60_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level6_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level6_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level70_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level70_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level7_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level7_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level80_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level80_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level8_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level8_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level90_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level90_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level9_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level9_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level_minus_inner",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_level_minus_outer",
+"kind": "vector",
+"dp": [
+72.0,
+72.0
+]
+},
+{
+"name": "profile_newmsg",
+"kind": "bitmap",
+"xxhdpi": [
+78,
+78
+],
+"tint": "mask"
+},
+{
+"name": "profile_phone",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "profile_qr_scan_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "profile_video",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "proxy_check",
+"kind": "bitmap",
+"xxhdpi": [
+33,
+27
+],
+"tint": "mask"
+},
+{
+"name": "qr_at_large",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "qr_at_medium",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "qr_at_small",
+"kind": "bitmap",
+"xxhdpi": [
+60,
+60
+],
+"tint": "mask"
+},
+{
+"name": "qr_flashlight",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "qr_gallery",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "reactionbutton",
+"kind": "bitmap",
+"xxhdpi": [
+96,
+96
+],
+"tint": "mask"
+},
+{
+"name": "reactions_bubble_shadow.9",
+"kind": "bitmap",
+"xxhdpi": [
+210,
+210
+],
+"tint": "mask"
+},
+{
+"name": "redcircle",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+30
+],
+"tint": "color"
+},
+{
+"name": "report",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "round_check2",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+36
+],
+"tint": "mask"
+},
+{
+"name": "round_warn",
+"kind": "vector",
+"dp": [
+12.66,
+12.66
+]
+},
+{
+"name": "scan_qr",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "screencast_big",
+"kind": "bitmap",
+"xxhdpi": [
+246,
+246
+],
+"tint": "mask"
+},
+{
+"name": "search_arrow",
+"kind": "bitmap",
+"xxhdpi": [
+36,
+36
+],
+"tint": "mask"
+},
+{
+"name": "search_dark.9",
+"kind": "bitmap",
+"xxhdpi": [
+17,
+17
+],
+"tint": "mask"
+},
+{
+"name": "search_dark_activated.9",
+"kind": "bitmap",
+"xxhdpi": [
+17,
+17
+],
+"tint": "mask"
+},
+{
+"name": "search_date_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "search_files_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "search_links_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "search_media_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "search_music_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "search_users_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "search_voice_filled",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "selectphoto_large",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+54
+],
+"tint": "mask"
+},
+{
+"name": "send_outline",
+"kind": "vector",
+"dp": [
+38.66,
+38.66
+]
+},
+{
+"name": "send_plane_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "send_plane_26",
+"kind": "vector",
+"dp": [
+26.0,
+26.0
+]
+},
+{
+"name": "settings_account",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_arrow",
+"kind": "bitmap",
+"xxhdpi": [
+18,
+24
+],
+"tint": "mask"
+},
+{
+"name": "settings_ask",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_business",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_calls",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_channel",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_chat",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_data",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_devices",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_faq",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_features",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_folders",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_gift",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_gram_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_group",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_invite",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_language",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_policy",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_power",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_premium",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_privacy",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_sounds",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_stars",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "settings_wallet",
+"kind": "vector",
+"dp": [
+25.0,
+25.0
+]
+},
+{
+"name": "settings_wallet_dark",
+"kind": "vector",
+"dp": [
+25.0,
+25.0
+]
+},
+{
+"name": "shadow_story_bottom.9",
+"kind": "bitmap",
+"xxhdpi": [
+14,
+218
+],
+"tint": "mask"
+},
+{
+"name": "shadow_story_top.9",
+"kind": "bitmap",
+"xxhdpi": [
+14,
+218
+],
+"tint": "mask"
+},
+{
+"name": "shadowdown",
+"kind": "bitmap",
+"xxhdpi": [
+6,
+9
+],
+"tint": "mask"
+},
+{
+"name": "shadowed_bubble1",
+"kind": "bitmap",
+"xxhdpi": [
+29,
+29
+],
+"tint": "mask"
+},
+{
+"name": "shadowed_bubble2_half",
+"kind": "bitmap",
+"xxhdpi": [
+52,
+26
+],
+"tint": "mask"
+},
+{
+"name": "share",
+"kind": "bitmap",
+"xxhdpi": [
+49,
+54
+],
+"tint": "mask"
+},
+{
+"name": "share_arrow",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+38
+],
+"tint": "mask"
+},
+{
+"name": "sheet_shadow_round.9",
+"kind": "bitmap",
+"xxhdpi": [
+203,
+127
+],
+"tint": "mask"
+},
+{
+"name": "shortcut_compose",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "color"
+},
+{
+"name": "shortcut_user",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "mask"
+},
+{
+"name": "slide_dot_big",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+30
+],
+"tint": "mask"
+},
+{
+"name": "slide_dot_small",
+"kind": "bitmap",
+"xxhdpi": [
+30,
+30
+],
+"tint": "mask"
+},
+{
+"name": "smallanimationpin",
+"kind": "bitmap",
+"xxhdpi": [
+90,
+90
+],
+"tint": "mask"
+},
+{
+"name": "smallanimationpinleft",
+"kind": "bitmap",
+"xxhdpi": [
+15,
+39
+],
+"tint": "mask"
+},
+{
+"name": "smallanimationpinright",
+"kind": "bitmap",
+"xxhdpi": [
+15,
+39
+],
+"tint": "mask"
+},
+{
+"name": "smiles_info",
+"kind": "bitmap",
+"xxhdpi": [
+300,
+300
+],
+"tint": "mask"
+},
+{
+"name": "smiles_inputsearch",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "smiles_popup.9",
+"kind": "bitmap",
+"xxhdpi": [
+62,
+62
+],
+"tint": "mask"
+},
+{
+"name": "smiles_tab_clear",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "smiles_tab_gif",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "smiles_tab_search",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "smiles_tab_settings",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "smiles_tab_smiles",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "smiles_tab_stickers",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "sms_bubble",
+"kind": "bitmap",
+"xxhdpi": [
+324,
+168
+],
+"tint": "mask"
+},
+{
+"name": "sms_code",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+126
+],
+"tint": "mask"
+},
+{
+"name": "sms_devices",
+"kind": "bitmap",
+"xxhdpi": [
+324,
+168
+],
+"tint": "mask"
+},
+{
+"name": "speech_plate_mic",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "speech_privacy_cube",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "speech_privacy_download",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "speech_privacy_lock",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "speech_row_captions",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "speech_row_lock",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "speech_row_mic",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "star",
+"kind": "vector",
+"dp": [
+12.0,
+12.0
+]
+},
+{
+"name": "star_premium",
+"kind": "vector",
+"dp": [
+18.0,
+18.0
+]
+},
+{
+"name": "star_premium_cutout",
+"kind": "vector",
+"dp": [
+18.0,
+18.0
+]
+},
+{
+"name": "star_reaction",
+"kind": "vector",
+"dp": [
+30.0,
+30.0
+]
+},
+{
+"name": "star_small_inner",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "star_small_outline",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "stats_tooltip.9",
+"kind": "bitmap",
+"xxhdpi": [
+62,
+62
+],
+"tint": "mask"
+},
+{
+"name": "sticker_added",
+"kind": "bitmap",
+"xxhdpi": [
+56,
+42
+],
+"tint": "mask"
+},
+{
+"name": "stickers_back_all.9",
+"kind": "bitmap",
+"xxhdpi": [
+50,
+68
+],
+"tint": "mask"
+},
+{
+"name": "stickers_back_arrow",
+"kind": "bitmap",
+"xxhdpi": [
+54,
+24
+],
+"tint": "mask"
+},
+{
+"name": "stickers_back_center.9",
+"kind": "bitmap",
+"xxhdpi": [
+26,
+68
+],
+"tint": "mask"
+},
+{
+"name": "stickers_back_left.9",
+"kind": "bitmap",
+"xxhdpi": [
+26,
+68
+],
+"tint": "mask"
+},
+{
+"name": "stickers_back_right.9",
+"kind": "bitmap",
+"xxhdpi": [
+26,
+68
+],
+"tint": "mask"
+},
+{
+"name": "stickers_empty",
+"kind": "bitmap",
+"xxhdpi": [
+144,
+144
+],
+"tint": "mask"
+},
+{
+"name": "stickers_favorites",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "stickers_gifs_trending",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "stickers_recent",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "story_link",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "stream_flip",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "stream_settings",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "summary_arrow",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "summary_stars",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "system.9",
+"kind": "bitmap",
+"xxhdpi": [
+50,
+50
+],
+"tint": "mask"
+},
+{
+"name": "tabs_link_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "tabs_news_24",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "tabs_reorder",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "telegram_logo",
+"kind": "vector",
+"dp": [
+83.0,
+19.0
+]
+},
+{
+"name": "tg_splash_320",
+"kind": "vector",
+"dp": [
+320.0,
+320.0
+]
+},
+{
+"name": "theme_picker",
+"kind": "bitmap",
+"xxhdpi": [
+162,
+162
+],
+"tint": "mask"
+},
+{
+"name": "timeline",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "toast_pallete",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "tone_create",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "tooltip_arrow",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+19
+],
+"tint": "mask"
+},
+{
+"name": "tooltip_arrow_up",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+19
+],
+"tint": "mask"
+},
+{
+"name": "tooltip_sound",
+"kind": "bitmap",
+"xxhdpi": [
+114,
+102
+],
+"tint": "mask"
+},
+{
+"name": "verified2_bg",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "verified2_fg",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "verified_area",
+"kind": "bitmap",
+"xxhdpi": [
+39,
+39
+],
+"tint": "mask"
+},
+{
+"name": "verified_check",
+"kind": "bitmap",
+"xxhdpi": [
+39,
+39
+],
+"tint": "mask"
+},
+{
+"name": "verified_profile",
+"kind": "bitmap",
+"xxhdpi": [
+84,
+84
+],
+"tint": "mask"
+},
+{
+"name": "video_actions",
+"kind": "bitmap",
+"xxhdpi": [
+18,
+54
+],
+"tint": "mask"
+},
+{
+"name": "video_mute",
+"kind": "bitmap",
+"xxhdpi": [
+78,
+78
+],
+"tint": "mask"
+},
+{
+"name": "video_muted",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "video_settings",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "videopreview.9",
+"kind": "bitmap",
+"xxhdpi": [
+128,
+128
+],
+"tint": "mask"
+},
+{
+"name": "voice_expand",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "voice_field_send_text",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "voice_minimize",
+"kind": "bitmap",
+"xxhdpi": [
+120,
+120
+],
+"tint": "mask"
+},
+{
+"name": "voice_volume_mini",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "voicechat_active",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "voicechat_muted",
+"kind": "bitmap",
+"xxhdpi": [
+72,
+72
+],
+"tint": "mask"
+},
+{
+"name": "voicechat_screencast",
+"kind": "bitmap",
+"xxhdpi": [
+48,
+48
+],
+"tint": "mask"
+},
+{
+"name": "wallet_apps",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_buy",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_card_diamond",
+"kind": "vector",
+"dp": [
+69.0,
+69.0
+]
+},
+{
+"name": "wallet_card_info",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_card_qr",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_comment_locked",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_comment_unlocked",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_copy",
+"kind": "vector",
+"dp": [
+18.0,
+18.0
+]
+},
+{
+"name": "wallet_currency_exchange",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "wallet_globe",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_gram_14",
+"kind": "vector",
+"dp": [
+14.0,
+14.0
+]
+},
+{
+"name": "wallet_gram_large",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "wallet_gram_small",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "wallet_help",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_intro_arrow",
+"kind": "vector",
+"dp": [
+10.0,
+9.0
+]
+},
+{
+"name": "wallet_intro_chats",
+"kind": "vector",
+"dp": [
+14.0,
+14.0
+]
+},
+{
+"name": "wallet_intro_options",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "wallet_intro_store",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "wallet_intro_telegram",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "wallet_intro_trade",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "wallet_key",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_learn_fees",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "wallet_learn_hidden",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "wallet_learn_instant",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "wallet_learn_protected",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "wallet_learn_verified",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "wallet_learn_warn",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "wallet_lock",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_nft",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "wallet_nft_placeholder",
+"kind": "vector",
+"dp": [
+28.0,
+28.0
+]
+},
+{
+"name": "wallet_protect",
+"kind": "vector",
+"dp": [
+16.0,
+16.0
+]
+},
+{
+"name": "wallet_provider_moonpay",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_provider_wallet",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_sell",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "wallet_tooltip_arrow",
+"kind": "vector",
+"dp": [
+18.0,
+9.0
+]
+},
+{
+"name": "wallet_transaction_in",
+"kind": "vector",
+"dp": [
+32.0,
+32.0
+]
+},
+{
+"name": "wallet_transaction_key",
+"kind": "vector",
+"dp": [
+33.0,
+33.0
+]
+},
+{
+"name": "wallet_transaction_out",
+"kind": "vector",
+"dp": [
+32.0,
+32.0
+]
+},
+{
+"name": "wallet_transaction_reprice",
+"kind": "vector",
+"dp": [
+32.0,
+32.0
+]
+},
+{
+"name": "wallet_transaction_swap",
+"kind": "vector",
+"dp": [
+32.0,
+32.0
+]
+},
+{
+"name": "wallet_transaction_topup",
+"kind": "vector",
+"dp": [
+32.0,
+32.0
+]
+},
+{
+"name": "wallet_transaction_walt",
+"kind": "vector",
+"dp": [
+32.0,
+32.0
+]
+},
+{
+"name": "wallet_transfer",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "warning_sign",
+"kind": "vector",
+"dp": [
+24.0,
+24.0
+]
+},
+{
+"name": "widget_bg.9",
+"kind": "bitmap",
+"xxhdpi": [
+86,
+86
+],
+"tint": "mask"
+},
+{
+"name": "widget_counter.9",
+"kind": "bitmap",
+"xxhdpi": [
+71,
+71
+],
+"tint": "color"
+},
+{
+"name": "widget_counter_muted.9",
+"kind": "bitmap",
+"xxhdpi": [
+71,
+71
+],
+"tint": "mask"
+},
+{
+"name": "widget_edit.9",
+"kind": "bitmap",
+"xxhdpi": [
+74,
+68
+],
+"tint": "mask"
+},
+{
+"name": "widgets_light_badgebg.9",
+"kind": "bitmap",
+"xxhdpi": [
+81,
+81
+],
+"tint": "mask"
+},
+{
+"name": "zoom_minus",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "zoom_plus",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "zoom_round",
+"kind": "bitmap",
+"xxhdpi": [
+42,
+42
+],
+"tint": "mask"
+},
+{
+"name": "zoom_round_b",
+"kind": "bitmap",
+"xxhdpi": [
+60,
+60
+],
+"tint": "mask"
+},
+{
+"name": "zoom_slide.9",
+"kind": "bitmap",
+"xxhdpi": [
+26,
+20
+],
+"tint": "mask"
+},
+{
+"name": "zoom_slide_a.9",
+"kind": "bitmap",
+"xxhdpi": [
+26,
+20
+],
+"tint": "mask"
+}
+]
