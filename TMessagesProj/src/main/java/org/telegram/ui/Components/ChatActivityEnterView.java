@@ -8803,7 +8803,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     private boolean shownAiButton;
     private void showAiButton(boolean show_) {
         // @yfeeeee: встроенный ИИ-редактор Telegram виден при любом тексте, а не только от 3 строк
-        if (!show_ && org.telegram.messenger.YfeeLook.getBool("ai_always", true) && messageEditText != null && messageEditText.getText() != null
+        if (!show_ && org.telegram.messenger.YfeeLook.getBool("ai_always", false) && messageEditText != null && messageEditText.getText() != null
                 && !TextUtils.isEmpty(messageEditText.getText().toString().trim())) {
             show_ = true;
         }
@@ -19771,8 +19771,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         final float dictScale = emojiHidden > 0f ? lerp(1f, .6f, emojiHidden) : 1f; // ✕ ↔ smiley cross-morph: from 60 %
         emojiButton.setScaleX(emojiButtonPaddingScale * emojiButtonScale * dictScale);
         emojiButton.setScaleY(emojiButtonPaddingScale * emojiButtonScale * dictScale);
-        final boolean yfeeAiOver = shownAiButton && messageEditText != null && messageEditText.getLineCount() <= 2; // @yfeeeee: ИИ и смайл не накладываются в одну строку
-        emojiButton.setAlpha(emojiButtonPaddingAlpha * emojiButtonAlpha * (1f - emojiHidden) * (yfeeAiOver ? 0f : 1f));
+        emojiButton.setAlpha(emojiButtonPaddingAlpha * emojiButtonAlpha * (1f - emojiHidden));
     }
 
     public void setOverrideHint(CharSequence overrideHint) {

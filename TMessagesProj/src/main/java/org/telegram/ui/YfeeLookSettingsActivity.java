@@ -221,7 +221,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
             org.telegram.messenger.NotificationCenter.getGlobalInstance().postNotificationName(org.telegram.messenger.NotificationCenter.dialogsNeedReload);
             adapter.notifyDataSetChanged();
         } else if (row == rowAiBtn) {
-            YfeeLook.setBool("ai_always", !YfeeLook.getBool("ai_always", true));
+            YfeeLook.setBool("ai_always", !YfeeLook.getBool("ai_always", false));
             adapter.notifyDataSetChanged();
         } else if (row == rowAvatarShape) {
             AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
@@ -414,7 +414,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 } else if (position == rowHideArchive) {
                     c.setTextAndCheck("Скрыть «Архив» из списка чатов", YfeeLook.hideArchive(), true);
                 } else if (position == rowAiBtn) {
-                    c.setTextAndCheck("Кнопка ИИ-редактора при любом тексте", YfeeLook.getBool("ai_always", true), true);
+                    c.setTextAndCheck("Кнопка ИИ-редактора при любом тексте", YfeeLook.getBool("ai_always", false), true);
                 } else if (position == rowShare) {
                     c.setTextAndCheck("Показывать мой трек всем пользователям Yfeekogram", org.telegram.messenger.YfeeNowPlayingNet.share(), true);
                 } else if (position == rowProtect) {
