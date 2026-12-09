@@ -342,6 +342,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
             adapter.notifyDataSetChanged();
         } else if (row == rowFun) {
             YfeeLook.setBool("fun_status", !YfeeLook.getBool("fun_status", true));
+            YfeeLook.refresh();
             adapter.notifyDataSetChanged();
         } else if (row == rowPlain) {
             YfeeLook.setBool("wall_plain", !YfeeLook.getBool("wall_plain", true));
@@ -502,7 +503,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 } else if (position == rowSeen) {
                     c.setTextAndCheck("Примерное время захода при скрытом статусе", org.telegram.messenger.YfeeSeen.isEnabled(), true);
                 } else if (position == rowFun) {
-                    c.setTextAndCheck("Весёлые статусы вместо «печатает…» (18+)", YfeeLook.getBool("fun_status", true), true);
+                    c.setTextAndCheck("Матерный язык интерфейса и статусов (18+)", YfeeLook.getBool("fun_status", true), true);
                 } else if (position == rowPlain) {
                     c.setTextAndCheck("Однотонный фон вместо обоев Telegram (только мой узор)", YfeeLook.getBool("wall_plain", true), true);
                 } else if (position == rowPatChat) {

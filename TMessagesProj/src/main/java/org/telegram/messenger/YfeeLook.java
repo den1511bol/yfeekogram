@@ -315,6 +315,13 @@ public class YfeeLook {
                 colors.put(k, c);
             }
         }
+        // Composer contrast is independent of secondary-label tuning. @yfeeeee
+        if (panelsEnabled()) {
+            colors.put(Theme.key_chat_messagePanelText, 0xffffffff);
+            colors.put(Theme.key_chat_messagePanelHint, 0xffd5bfd3);
+            colors.put(Theme.key_chat_messagePanelCursor, 0xffffffff);
+            colors.put(Theme.key_chat_messagePanelIcons, 0xffefe0ed);
+        }
         // Keep semantic colors intact; increase the readability of secondary labels.
         int fg = colors.get(Theme.key_windowBackgroundWhiteBlackText, Theme.getDefaultColor(Theme.key_windowBackgroundWhiteBlackText));
         int[] labels = {Theme.key_windowBackgroundWhiteGrayText, Theme.key_windowBackgroundWhiteGrayText2,

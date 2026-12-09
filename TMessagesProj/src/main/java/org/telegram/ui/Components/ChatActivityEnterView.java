@@ -8442,6 +8442,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         ThemeBind.hintTextColor(messageEditText, Theme.key_chat_messagePanelHint, resourcesProvider);
         ThemeBind.cursorColor(messageEditText, Theme.key_chat_messagePanelCursor, resourcesProvider);
         ThemeBind.editHandlesColor(messageEditText, Theme.key_chat_TextSelectionCursor, resourcesProvider);
+        applyYfeeComposerColors();
         messageEditTextContainer.addView(messageEditText, 1, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM, 52, 0, isChat ? 50 : 2, 1.5f));
 
         richDraftPreview = new RichMessageLayout.PreviewView(getContext(), currentAccount, resourcesProvider);
@@ -11257,6 +11258,12 @@ public class ChatActivityEnterView extends FrameLayout implements
     }
 
     public final ColoredImageSpan[] spans = new ColoredImageSpan[1];
+    // @yfeeeee: stable normal composer hint, independent of resource-name lookup.
+    private String yfeeMessageHint() {
+        if (org.telegram.messenger.YfeeFun.isEnabled()) return "пиши, блядь";
+        return getString("TypeMessage", R.string.TypeMessage);
+    }
+
     public void updateFieldHint(boolean animated) {
         if (messageEditText == null) {
             return;
@@ -11312,7 +11319,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         } else if (replyingMessageObject != null && replyingMessageObject.messageOwner.reply_markup != null && !TextUtils.isEmpty(replyingMessageObject.messageOwner.reply_markup.placeholder)) {
             messageEditText.setHintText(replyingMessageObject.messageOwner.reply_markup.placeholder, animated);
         } else if (editingMessageObject != null) {
-            messageEditText.setHintText(editingCaption ? getString(R.string.Caption) : getString(R.string.TypeMessage));
+            messageEditText.setHintText(editingCaption ? getString(R.string.Caption) : yfeeMessageHint());
         } else if (paidMessagesStarsPrice > 0) {
             messageEditText.setHintText(StarsIntroActivity.replaceStars(LocaleController.formatString(R.string.TypeMessageForStars, LocaleController.formatNumber((int) paidMessagesStarsPrice, ',')), spans));
             if (spans[0] != null) {
@@ -11328,7 +11335,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                 if (topic != null && topic.title != null) {
                     messageEditText.setHintText(LocaleController.formatString(R.string.TypeMessageIn, topic.title), animated);
                 } else {
-                    messageEditText.setHintText(getString(R.string.TypeMessage), animated);
+                    messageEditText.setHintText(yfeeMessageHint(), animated);
                 }
             }
         } else {
@@ -11359,7 +11366,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                         messageEditText.setHintText(getString("ChannelBroadcast", R.string.ChannelBroadcast), animated);
                     }
                 } else {
-                    messageEditText.setHintText(getString(R.string.TypeMessage));
+                    messageEditText.setHintText(yfeeMessageHint());
                 }
             }
         }
@@ -14990,7 +14997,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     private static final float ICON_GLYPH_A = .70f, ICON_HINT_A = .54f, ICON_TINT_K = .20f;
 
     private void checkIosIconVibrant() {
-        final boolean on = Build.VERSION.SDK_INT >= 29 && (resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark());
+        final boolean on = !useYfeeComposerColors() && Build.VERSION.SDK_INT >= 29 && (resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark());
         if (on) {
             if (iosIconLayerPaint == null) iosIconLayerPaint = new Paint();
             if (iosHintLayerPaint == null) iosHintLayerPaint = new Paint();
@@ -15017,6 +15024,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
+        applyYfeeComposerColors();
         checkIosIconVibrant(); // [INPUT-ICON-VIBRANT] the first frame already (updateColors comes only on a theme change)
     }
 
@@ -15119,12 +15127,28 @@ public class ChatActivityEnterView extends FrameLayout implements
         colors.add(Theme.key_chat_messagePanelSend);
     }
 
+    private boolean useYfeeComposerColors() {
+        return isChat && !isStories && parentFragment != null && org.telegram.messenger.YfeeLook.panelsEnabled();
+    }
+
+    private void applyYfeeComposerColors() {
+        if (messageEditText == null) return;
+        final boolean cosmic = useYfeeComposerColors();
+        final int text = cosmic ? Color.WHITE : getThemedColor(Theme.key_chat_messagePanelText);
+        final int hint = cosmic ? 0xffd5bfd3 : getThemedColor(Theme.key_chat_messagePanelHint);
+        messageEditText.setTextColor(text);
+        messageEditText.setHintColor(hint);
+        messageEditText.setHintTextColor(hint);
+        messageEditText.setCursorColor(cosmic ? Color.WHITE : getThemedColor(Theme.key_chat_messagePanelCursor));
+    }
+
     private void updateColorsExtra() {
         try {
             if (messageEditText != null) {
                 ThemeBind.editHintColor(messageEditText, Theme.key_chat_messagePanelHint, resourcesProvider);
                 ThemeBind.cursorColor(messageEditText, Theme.key_chat_messagePanelCursor, resourcesProvider);
                 ThemeBind.editHandlesColor(messageEditText, Theme.key_chat_TextSelectionCursor, resourcesProvider);
+                applyYfeeComposerColors();
             }
             if (dotPaint != null) {
                 dotPaint.setColor(getThemedColor(Theme.key_chat_emojiPanelNewTrending));

@@ -50,7 +50,10 @@ public class YfeeFun {
         put("EnjoyngAnimations", "кончает на %1$s", "дрочит на %1$s", "течёт от %1$s");
         put("IsEnjoyngAnimations", "%1$s кончает на %2$s", "%1$s дрочит на %2$s", "%1$s течёт от %2$s");
         // кнопки и надписи интерфейса (в настройках внешнего вида можно вернуть обычный язык)
-        put("TypeMessage", "пиши, блядь", "ну пиши уже, сука", "говори, не мнись, блядь", "чё молчишь, пиши, ебать");
+        put("TypeMessage", "пиши, блядь");
+        put("TypeMessageIn", "пиши, блядь, в %1$s");
+        put("Comment", "комментируй, блядь");
+        put("SendAnonymously", "пиши анонимно, блядь");
         put("Message", "Писать, блядь");
         put("SendMessage", "Послать сообщением");
         put("Send", "Отправить нахуй");
@@ -117,20 +120,8 @@ public class YfeeFun {
         put("Updating", "обновляется, как хуй по утрам...", "накачивается данными...");
     }
 
-    private static volatile long enabledAt;
-    private static volatile boolean enabledCached = true;
-
     public static boolean isEnabled() {
-        try {
-            long now = android.os.SystemClock.uptimeMillis();
-            if (now - enabledAt > 2000) {
-                enabledCached = YfeeLook.getBool("fun_status", true);
-                enabledAt = now;
-            }
-            return enabledCached;
-        } catch (Throwable t) {
-            return false;
-        }
+        return YfeeLook.getBool("fun_status", true);
     }
 
     /** Подмена строки по её имени (или номеру ресурса), либо null, если подменять нечего. */

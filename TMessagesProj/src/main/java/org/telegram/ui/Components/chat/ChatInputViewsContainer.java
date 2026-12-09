@@ -4,6 +4,12 @@ import static org.telegram.messenger.AndroidUtilities.dp;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import androidx.core.graphics.ColorUtils;
+import org.telegram.messenger.YfeeLook;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -259,6 +265,48 @@ public class ChatInputViewsContainer extends FrameLayout implements Theme.Colora
         checkInAppKeyboardChild();
     }
 
+    /* Фирменное оформление поля ввода. Разработчик: @yfeeeee. */
+    private final Paint cosmicInputFill = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint cosmicInputRim = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Matrix cosmicInputMatrix = new Matrix();
+    private LinearGradient cosmicInputGradient;
+    private LinearGradient cosmicRimGradient;
+    private int cosmicInputBase;
+
+    private void drawCosmicInput(Canvas canvas) {
+        final Rect bounds = blurredBackgroundDrawable.getPaddedBounds();
+        final int alpha = blurredBackgroundDrawable.getAlpha();
+        if (bounds.isEmpty() || alpha <= 0) return;
+        // Darken even a custom light panel color, for readable white input.
+        final int base = YfeeLook.parse(YfeeLook.getColor("panel"), 0xff1c1016) | 0xff000000;
+        if (cosmicInputGradient == null || cosmicInputBase != base) {
+            cosmicInputBase = base;
+            cosmicInputGradient = new LinearGradient(0, 0, 1, .65f,
+                    new int[] {ColorUtils.blendARGB(0xff351227, base, .24f),
+                            ColorUtils.blendARGB(0xff251329, base, .24f),
+                            ColorUtils.blendARGB(0xff18152d, base, .24f)},
+                    new float[] {0f, .52f, 1f}, Shader.TileMode.CLAMP);
+            cosmicRimGradient = new LinearGradient(0, 0, 1, 1,
+                    new int[] {0xffac476a, 0xff56405e, 0xff6a467c}, null, Shader.TileMode.CLAMP);
+            cosmicInputFill.setShader(cosmicInputGradient);
+            cosmicInputRim.setShader(cosmicRimGradient);
+            cosmicInputRim.setStyle(Paint.Style.STROKE);
+            cosmicInputRim.setStrokeWidth(dp(1));
+        }
+        cosmicInputMatrix.setScale(bounds.width(), bounds.height());
+        cosmicInputMatrix.postTranslate(bounds.left, bounds.top);
+        cosmicInputGradient.setLocalMatrix(cosmicInputMatrix);
+        cosmicRimGradient.setLocalMatrix(cosmicInputMatrix);
+        cosmicInputFill.setAlpha(alpha);
+        cosmicInputRim.setAlpha(Math.round(alpha * .85f));
+        final Path path = blurredBackgroundDrawable.getPath();
+        canvas.save();
+        canvas.clipPath(path);
+        canvas.drawPath(path, cosmicInputFill);
+        canvas.drawPath(path, cosmicInputRim);
+        canvas.restore();
+    }
+
     /* Render */
 
     private final Rect tmpRect = new Rect();
@@ -285,8 +333,10 @@ public class ChatInputViewsContainer extends FrameLayout implements Theme.Colora
         tmpRect.offset(0, blurTop + (int) bubbleInputTranlationY);
 
         blurredBackgroundDrawable.setBounds(tmpRect);
-        if (drawInputBackground)
+        if (drawInputBackground) {
             blurredBackgroundDrawable.draw(canvas);
+            if (YfeeLook.panelsEnabled()) drawCosmicInput(canvas);
+        }
         if (dictationDrawer != null && drawInputBackground) { // [DICTATION] glow above the island's glass, under its content
             dictationDrawer.draw(canvas, blurredBackgroundDrawable.getPaddedBounds());
         }
