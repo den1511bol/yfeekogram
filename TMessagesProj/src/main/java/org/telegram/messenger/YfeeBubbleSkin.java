@@ -35,6 +35,8 @@ public class YfeeBubbleSkin {
     public static final String CUSTOM = "custom";
     private static volatile Skin current;
     private static volatile boolean loaded;
+    private static volatile boolean followsTheme;
+    private static volatile org.telegram.ui.ActionBar.Theme.ThemeInfo loadedTheme;
 
     // ------------------------------------------------------------------ модель
     static class Layer {
@@ -87,7 +89,11 @@ public class YfeeBubbleSkin {
 
     public static String selectedId() {
         SharedPreferences s = p();
-        return s == null ? "" : s.getString("skin", "");
+        if (s == null) return "";
+        // Explicit choices (including the empty/off value) always win.
+        if (s.contains("skin")) return s.getString("skin", "");
+        org.telegram.ui.ActionBar.Theme.ThemeInfo theme = org.telegram.ui.ActionBar.Theme.getActiveTheme();
+        return theme != null && "Yfeekogram".equals(theme.name) && theme.isDark() ? "kosmos" : "";
     }
 
     /** "" — скин выключен. */
@@ -100,7 +106,7 @@ public class YfeeBubbleSkin {
     }
 
     public static boolean active() {
-        if (!loaded) {
+        if (!loaded || (followsTheme && loadedTheme != org.telegram.ui.ActionBar.Theme.getActiveTheme())) {
             reload();
         }
         return current != null;
@@ -108,6 +114,9 @@ public class YfeeBubbleSkin {
 
     public static synchronized void reload() {
         loaded = true;
+        SharedPreferences prefs = p();
+        followsTheme = prefs != null && !prefs.contains("skin");
+        loadedTheme = org.telegram.ui.ActionBar.Theme.getActiveTheme();
         String id = selectedId();
         Skin sk = null;
         if (!id.isEmpty()) {

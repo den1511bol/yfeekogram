@@ -3891,6 +3891,14 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             yfeeBlockPaint.setStrokeWidth(Math.max(1f, org.telegram.messenger.AndroidUtilities.dpf2(.65f)));
             yfeeBlockPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 38));
             canvas.drawRoundRect(dp(6), dp(2), getMeasuredWidth() - dp(6), getMeasuredHeight() - dp(2), dp(14), dp(14), yfeeBlockPaint);
+            // Small illuminated panel seams, outside all avatar and text bounds.
+            if (getMeasuredWidth() > dp(90) && getMeasuredHeight() > dp(34)) {
+                yfeeBlockPaint.setStrokeWidth(Math.max(1f, org.telegram.messenger.AndroidUtilities.dpf2(.9f)));
+                yfeeBlockPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 92));
+                canvas.drawLine(dp(23), dp(2.5f), dp(38), dp(2.5f), yfeeBlockPaint);
+                canvas.drawLine(getMeasuredWidth() - dp(38), getMeasuredHeight() - dp(2.5f),
+                        getMeasuredWidth() - dp(23), getMeasuredHeight() - dp(2.5f), yfeeBlockPaint);
+            }
             yfeeBlockPaint.setStyle(android.graphics.Paint.Style.FILL);
         }
 

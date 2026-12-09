@@ -90,6 +90,7 @@ public class YfeeBadgeSheet {
             android.graphics.Rect b = getBounds();
             if (b.isEmpty()) return;
             p.setStyle(Paint.Style.FILL);
+            p.setAlpha(255);
             p.setShader(surface);
             c.drawPath(shape, p);
             p.setShader(null);

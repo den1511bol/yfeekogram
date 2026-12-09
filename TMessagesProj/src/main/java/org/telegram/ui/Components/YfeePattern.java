@@ -259,6 +259,8 @@ public class YfeePattern extends Drawable {
     }
 
     private final Paint cosmicPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final android.graphics.RectF planetRim = new android.graphics.RectF();
+    private final android.graphics.RectF planetOrbit = new android.graphics.RectF();
     private final android.graphics.Matrix cosmicMatrix = new android.graphics.Matrix();
     private android.graphics.RadialGradient nebula;
     private int nebulaColor, nebulaAlpha;
@@ -298,6 +300,28 @@ public class YfeePattern extends Drawable {
             float pulse = .7f + .3f * (float)Math.sin(t * 2 + i * 1.73);
             cosmicPaint.setColor(((int)(Math.min(75, strength * 3) * pulse) << 24) | 0xFFE8ED);
             c.drawCircle(x, y, AndroidUtilities.dpf2(i % 7 == 0 ? 1f : .45f), cosmicPaint);
+        }
+        // A quiet planetary horizon: decorative only, and always follows the chosen pattern colour and strength.
+        float px = b.left + w * .91f, py = b.top + h * .79f;
+        float pr = Math.min(w * .29f, h * .18f);
+        if (pr > 0 && strength > 0) {
+            int rimColor = androidx.core.graphics.ColorUtils.blendARGB(color, 0xFFFFDFE5, .28f);
+            planetRim.set(px-pr, py-pr, px+pr, py+pr);
+            cosmicPaint.setStyle(Paint.Style.STROKE);
+            cosmicPaint.setStrokeWidth(AndroidUtilities.dpf2(3.2f));
+            cosmicPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(rimColor, Math.min(42, strength * 2)));
+            c.drawArc(planetRim, 182, 170, false, cosmicPaint);
+            cosmicPaint.setStrokeWidth(Math.max(1f, AndroidUtilities.dpf2(.8f)));
+            cosmicPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(rimColor, Math.min(85, strength * 4)));
+            c.drawArc(planetRim, 186, 152, false, cosmicPaint);
+            planetOrbit.set(px-pr*1.72f, py-pr*.36f, px+pr*1.72f, py+pr*.36f);
+            c.save();
+            c.rotate(-24f + (moving ? (float)Math.sin(t)*3f : 0f), px, py);
+            cosmicPaint.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(rimColor, Math.min(66, strength * 3)));
+            c.drawArc(planetOrbit, 0, 180, false, cosmicPaint);
+            c.drawArc(planetOrbit, 208, 54, false, cosmicPaint);
+            c.restore();
+            cosmicPaint.setStyle(Paint.Style.FILL);
         }
         if (moving && getCallback() != null && isVisible()) {
             scheduleSelf(cosmicTick, android.os.SystemClock.uptimeMillis() + 50);
