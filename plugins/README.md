@@ -1,7 +1,7 @@
 # Плагины Yfeekogram (Python)
 Разработчик: @yfeeeee
 
-Файл `.py`, внутри класс на основе `yfee_host.Plugin` и строка `PLUGIN = Класс`. Пример: `hello.py`.
+Файл `.yplug` (или `.py`) — в чате у него значок угловатого корабля, нажми на файл — установка. Внутри класс на основе `yfee_host.Plugin` и строка `PLUGIN = Класс`. Пример: `hello.py`.
 
 Хуки: `on_load`, `on_unload`, `on_outgoing(chat_id, text)` (вернуть новый текст, `None` — не менять, `""` — не отправлять),
 `on_incoming(chat_id, from_id, text)`. Команды: `self.command("имя", fn)` — вызывается, если написать в чате `.имя аргументы`.
