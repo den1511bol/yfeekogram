@@ -518,6 +518,9 @@ public class ButtonWithCounterView extends FrameLayout implements Loadable, Them
         return false;
     }
 
+    private final Paint yfeeGlossPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private android.graphics.LinearGradient yfeeGlossGradient;
+    private int yfeeGlossHeight;
     private CircularProgressDrawable loadingDrawable;
 
     private int globalAlpha = 255;
@@ -529,6 +532,16 @@ public class ButtonWithCounterView extends FrameLayout implements Loadable, Them
 
     @Override
     protected void onDraw(Canvas canvas) {
+        if (filled && org.telegram.messenger.YfeeLook.panelsEnabled() && getHeight() > 0) {
+            if (yfeeGlossHeight != getHeight() || yfeeGlossGradient == null) {
+                yfeeGlossHeight = getHeight();
+                yfeeGlossGradient = new android.graphics.LinearGradient(0,0,0,yfeeGlossHeight,
+                    new int[]{0x3DFFFFFF,0x0AFFFFFF,0x00000000,0x24000000},new float[]{0f,.24f,.6f,1f},android.graphics.Shader.TileMode.CLAMP);
+            }
+            yfeeGlossPaint.setShader(yfeeGlossGradient);
+            yfeeGlossPaint.setAlpha(Math.round(globalAlpha * org.telegram.messenger.YfeeLook.effect("cosmic_depth",65)));
+            canvas.drawRoundRect(0,0,getWidth(),getHeight(),dp(radiusDp),dp(radiusDp),yfeeGlossPaint);
+        }
         rippleView.draw(canvas);
 
         if (flickeringLoading) {

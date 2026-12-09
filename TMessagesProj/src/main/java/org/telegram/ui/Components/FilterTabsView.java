@@ -833,6 +833,16 @@ public class FilterTabsView extends FrameLayout {
 
     private int scrollingToChild = -1;
     private final GradientDrawable selectorDrawable;
+    private void yfeeTabColor(int color) {
+        if (org.telegram.messenger.YfeeLook.panelsEnabled()) {
+            float depth = org.telegram.messenger.YfeeLook.effect("cosmic_depth", 65);
+            selectorDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
+            selectorDrawable.setColors(new int[]{ColorUtils.blendARGB(color, 0xFFFFFFFF, .23f * depth), color,
+                ColorUtils.blendARGB(color, 0xFF17070D, .24f * depth)});
+        } else {
+            selectorDrawable.setColor(color);
+        }
+    }
 
     private int tabLineColorKey = Theme.key_actionBarTabLine;
     private int activeTextColorKey = Theme.key_actionBarTabActiveText;
@@ -902,7 +912,7 @@ public class FilterTabsView extends FrameLayout {
 
             int color1 = Theme.getColor(tabLineColorKey, resourcesProvider);
             int color2 = Theme.getColor(aTabLineColorKey, resourcesProvider);
-            selectorDrawable.setColor(ColorUtils.blendARGB(color1, color2, value));
+            yfeeTabColor(ColorUtils.blendARGB(color1, color2, value));
 
             listView.invalidateViews();
             listView.invalidate();
@@ -929,7 +939,7 @@ public class FilterTabsView extends FrameLayout {
         selectorDrawable = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, null);
         float rad = AndroidUtilities.dpf2(14);
         selectorDrawable.setCornerRadii(new float[]{rad, rad, rad, rad, rad, rad, rad, rad});
-        selectorDrawable.setColor(Theme.getColor(tabLineColorKey, resourcesProvider));
+        yfeeTabColor(Theme.getColor(tabLineColorKey, resourcesProvider));
 
         setHorizontalScrollBarEnabled(false);
         listView = new RecyclerListView(context) {
@@ -1458,7 +1468,7 @@ public class FilterTabsView extends FrameLayout {
         backgroundColorKey = background;
         activeTextColorKey = active;
         unactiveTextColorKey = unactive;
-        selectorDrawable.setColor(Theme.getColor(tabLineColorKey, resourcesProvider));
+        yfeeTabColor(Theme.getColor(tabLineColorKey, resourcesProvider));
         ThemeBind.listSelectorColor(listView, selector, resourcesProvider);
 
         listView.invalidateViews();
@@ -1648,7 +1658,7 @@ public class FilterTabsView extends FrameLayout {
 
             final int y = listView.getTop() + listView.getMeasuredHeight() / 2 - dp(14);
             selectorDrawable.setBounds((int) (indicatorX - dp(TAB_INTERNAL_PADDING) - add), y, (int) (indicatorX + indicatorWidth + dp(TAB_INTERNAL_PADDING) + add), y + dp(28));
-            selectorDrawable.setAlpha(31);
+            selectorDrawable.setAlpha(org.telegram.messenger.YfeeLook.panelsEnabled() ? 31 + Math.round(76 * org.telegram.messenger.YfeeLook.effect("cosmic_depth", 65)) : 31);
             selectorDrawable.draw(canvas);
             canvas.restore();
         }
