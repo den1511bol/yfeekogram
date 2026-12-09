@@ -836,15 +836,15 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader("Yfeekogram"));
-        items.add(SettingCell.Factory.of(90, 0xFF8E5CF7, 0xFF6B3FD4, R.drawable.msg2_secret, "Режим призрака"));
-        items.add(SettingCell.Factory.of(91, 0xFFE0242F, 0xFF9A1520, R.drawable.msg2_animations, "Плагин: Кирпичный набор"));
-        items.add(SettingCell.Factory.of(92, 0xFF3D3D3D, 0xFF161616, R.drawable.msg2_sticker, "Клавиатура Yfeekogram"));
-        items.add(SettingCell.Factory.of(93, 0xFFB01E2A, 0xFF6B1018, R.drawable.msg2_autodelete, "Удалённые и изменённые"));
-        items.add(SettingCell.Factory.of(94, 0xFF5A5A5A, 0xFF2A2A2A, R.drawable.msg2_permissions, "Дополнительные настройки клиента"));
-        items.add(SettingCell.Factory.of(95, 0xFFE0242F, 0xFFA3141F, R.drawable.msg2_trending, "Значки Yfeekogram"));
-        items.add(SettingCell.Factory.of(96, 0xFFF0A030, 0xFFC27810, R.drawable.msg2_reactions2, "Избранные реакции"));
-        items.add(SettingCell.Factory.of(97, 0xFFE0192B, 0xFF8A1220, R.drawable.msg2_smile_status, "Внешний вид (цвета, время)"));
-        items.add(SettingCell.Factory.of(98, 0xFF30B060, 0xFF1C8040, R.drawable.msg2_link2, "Обновление приложения"));
+        items.add(SettingCell.Factory.of(90, 0xFF8E5CF7, 0xFF6B3FD4, R.drawable.yfee_ui_ghost, "Режим призрака"));
+        items.add(SettingCell.Factory.of(91, 0xFFE0242F, 0xFF9A1520, R.drawable.yfee_ui_plugin, "Плагин: Кирпичный набор"));
+        items.add(SettingCell.Factory.of(92, 0xFF3D3D3D, 0xFF161616, R.drawable.yfee_ui_keyboard, "Клавиатура Yfeekogram"));
+        items.add(SettingCell.Factory.of(93, 0xFFB01E2A, 0xFF6B1018, R.drawable.yfee_ui_history, "Удалённые и изменённые"));
+        items.add(SettingCell.Factory.of(94, 0xFF5A5A5A, 0xFF2A2A2A, R.drawable.yfee_ui_key, "Дополнительные настройки клиента"));
+        items.add(SettingCell.Factory.of(95, 0xFFE0242F, 0xFFA3141F, R.drawable.yfee_ui_badge, "Значки Yfeekogram"));
+        items.add(SettingCell.Factory.of(96, 0xFFF0A030, 0xFFC27810, R.drawable.yfee_ui_heart, "Избранные реакции"));
+        items.add(SettingCell.Factory.of(97, 0xFFE0192B, 0xFF8A1220, R.drawable.yfee_ui_palette, "Внешний вид (цвета, время)"));
+        items.add(SettingCell.Factory.of(98, 0xFF30B060, 0xFF1C8040, R.drawable.yfee_ui_update, "Обновление приложения"));
 
 
         items.add(UItem.asShadow(null));
@@ -1407,7 +1407,14 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             titleView.setTranslationX(icon == 0 ? dp(2) : 0);
             subtitleView.setTranslationX(icon == 0 ? dp(2) : 0);
 
-            iconBackground.setColor(iconColorTop, iconColorBottom);
+            if (hasBackground) {
+                int accent = Theme.getColor(Theme.key_chats_actionBackground, resourcesProvider);
+                int surface = Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider);
+                iconBackground.setColor(androidx.core.graphics.ColorUtils.blendARGB(surface, accent, .52f),
+                        androidx.core.graphics.ColorUtils.blendARGB(surface, accent, .20f));
+            } else {
+                iconBackground.setColor(iconColorTop, iconColorBottom);
+            }
             iconView.setImageResource(icon);
             titleView.setText(title);
             subtitleView.setVisibility((twoLines = !TextUtils.isEmpty(subtitle)) ? View.VISIBLE : View.GONE);
@@ -1453,7 +1460,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
             @Override
             public void draw(@NonNull Canvas canvas) {
-                final float r = dp(10);
+                final float r = dp(8);
                 AndroidUtilities.rectTmp.set(getBounds());
                 matrix.reset();
                 matrix.postTranslate(AndroidUtilities.rectTmp.left, AndroidUtilities.rectTmp.top);
