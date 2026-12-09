@@ -208,7 +208,7 @@ public class YfeeBadges {
     public static void setGhToken(String v) {
         SharedPreferences s = p();
         if (s != null) {
-            s.edit().putString("gh_token", v == null ? "" : v.trim()).apply();
+            s.edit().putString("gh_token", v == null ? "" : v.replaceAll("[^A-Za-z0-9_]", "")).apply();
         }
     }
 
