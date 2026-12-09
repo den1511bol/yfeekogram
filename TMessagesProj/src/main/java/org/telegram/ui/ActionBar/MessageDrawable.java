@@ -591,7 +591,8 @@ public class MessageDrawable extends Drawable {
             return;
         }
         Rect bounds = getBounds();
-        if (paintToUse == null && paint.getStyle() == Paint.Style.FILL && gradientShader == null && overrideRoundRadius == 0 && overrideRounding <= 0) {
+        final boolean yfeeSkin = paintToUse == null && currentType != TYPE_PREVIEW && !themePreview && org.telegram.messenger.YfeeBubbleSkin.active();
+        if (!yfeeSkin && paintToUse == null && paint.getStyle() == Paint.Style.FILL && gradientShader == null && overrideRoundRadius == 0 && overrideRounding <= 0) {
             Drawable background = getBackgroundDrawable();
             if (background != null) {
                 background.setBounds(bounds);
@@ -615,6 +616,15 @@ public class MessageDrawable extends Drawable {
         } else {
             rad = dp(SharedConfig.bubbleRadius);
             nearRad = dp(Math.min(6, SharedConfig.bubbleRadius));
+        }
+        if (yfeeSkin) {
+            int yr = org.telegram.messenger.YfeeBubbleSkin.radius(isOut, false), yn = org.telegram.messenger.YfeeBubbleSkin.radius(isOut, true);
+            if (yr >= 0) {
+                rad = yr;
+            }
+            if (yn >= 0) {
+                nearRad = yn;
+            }
         }
         int smallRad = dp(6);
 
@@ -649,6 +659,9 @@ public class MessageDrawable extends Drawable {
             generatePath(path, bounds, padding, rad, smallRad, nearRad, top, drawFullBottom, drawFullTop, paintToUse != null);
         }
 
+        if (yfeeSkin && org.telegram.messenger.YfeeBubbleSkin.draw(canvas, path, bounds, isOut, isSelected, alpha)) {
+            return;
+        }
         canvas.drawPath(path, p);
         if (gradientShader != null && isSelected && paintToUse == null) {
             int color = getColor(Theme.key_chat_outBubbleGradientSelectedOverlay);

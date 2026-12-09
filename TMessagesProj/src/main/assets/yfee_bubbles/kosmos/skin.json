@@ -1,0 +1,18 @@
+{
+  "name": "Космос (образец)",
+  "author": "@yfeeeee",
+  "out": {
+    "fill": {"colors": ["#5b1460", "#2a0f55", "#101a4a"], "angle": 60},
+    "border": {"width": 1.2, "colors": ["#ff4fa3", "#6a5cff", "#38e8ff"], "angle": 30},
+    "glow": {"width": 5, "color": "#6a5cff66"},
+    "radius": {"big": 6, "near": 2},
+    "selectedOverlay": "#44ffffff"
+  },
+  "in": {
+    "fill": {"colors": ["#1b1230", "#10101c"], "angle": 90},
+    "border": {"width": 1, "colors": ["#38e8ff", "#6a5cff"], "angle": 120},
+    "glow": {"width": 4, "color": "#38e8ff33"},
+    "radius": {"big": 6, "near": 2},
+    "selectedOverlay": "#33ffffff"
+  }
+}

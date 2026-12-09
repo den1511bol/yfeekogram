@@ -33,7 +33,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
     // строки: 0 заголовок «Наборы», 1 набор, 2 сброс цветов, 3 заголовок «Цвета», [ITEMS], затем заголовок «Прочее»,
     // секунды, полная дата правки, скругление, инфо
-    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowMusic, rowMusicAccess, rowShare, rowFriends, rowBadgeIssue, rowBadgeToken, rowHideArchive, rowAvatarShape, rowTilt, rowAiBtn, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
+    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowMusic, rowMusicAccess, rowShare, rowFriends, rowBadgeIssue, rowBadgeToken, rowHideArchive, rowAvatarShape, rowBubbleSkin, rowTilt, rowAiBtn, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -67,6 +67,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowMusicAccess = r++;
         rowHideArchive = r++;
         rowAvatarShape = r++;
+        rowBubbleSkin = r++;
         rowTilt = r++;
         rowAiBtn = r++;
         rowShare = r++;
@@ -223,6 +224,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         } else if (row == rowAiBtn) {
             YfeeLook.setBool("ai_always", !YfeeLook.getBool("ai_always", false));
             adapter.notifyDataSetChanged();
+        } else if (row == rowBubbleSkin) {
+            presentFragment(new YfeeBubbleSkinActivity());
         } else if (row == rowAvatarShape) {
             AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
             b.setTitle("Форма аватарок в списке чатов");
@@ -442,6 +445,9 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndValue("Сбросить все цвета", "", true);
                 } else if (position == rowFriends) {
                     c.setTextAndValue("Друзья, которые видят трек", org.telegram.messenger.YfeeNowPlayingNet.friends().size() + " чел. (по ID)", true);
+                } else if (position == rowBubbleSkin) {
+                    String sk = org.telegram.messenger.YfeeBubbleSkin.selectedId();
+                    c.setTextAndValue("Скины пузырьков", sk.isEmpty() ? "выкл" : sk, true);
                 } else if (position == rowAvatarShape) {
                     c.setTextAndValue("Форма аватарок в списке", new String[]{"круг", "мягкий квадрат", "почти квадрат"}[YfeeLook.avatarShape()], true);
                 } else if (position == rowTilt) {

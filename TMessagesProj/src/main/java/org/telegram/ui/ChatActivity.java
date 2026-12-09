@@ -36877,6 +36877,32 @@ public class ChatActivity extends BaseFragment implements
     }
 
     // @yfeeeee: правила призрака для этого чата: общий переключатель и исключения по видам действий
+    // @yfeeeee: установка скина пузырьков по нажатию на файл .yskin
+    private void yfeeAskInstallSkin(final File file, final String name) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+        b.setTitle("Скин пузырьков");
+        b.setMessage("Установить и включить скин «" + name + "»?");
+        b.setPositiveButton("Установить", (d, w) -> new Thread(() -> {
+            String err;
+            try (java.io.FileInputStream in = new java.io.FileInputStream(file)) {
+                err = org.telegram.messenger.YfeeBubbleSkin.installPack(in, name);
+            } catch (Throwable t) {
+                err = String.valueOf(t);
+            }
+            final String fe = err == null ? "" : err;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (getParentActivity() != null) {
+                    android.widget.Toast.makeText(getParentActivity(), fe.isEmpty() ? "Скин установлен" : "Ошибка: " + fe, android.widget.Toast.LENGTH_LONG).show();
+                }
+            });
+        }).start());
+        b.setNegativeButton("Отмена", null);
+        showDialog(b.create());
+    }
+
     // @yfeeeee: установка плагина по нажатию на файл .yplug
     private void yfeeAskInstallPlugin(final File file, final String name) {
         if (getParentActivity() == null) {
@@ -43515,6 +43541,25 @@ public class ChatActivity extends BaseFragment implements
                     presentFragment(fragment);
                 }
             } else if (message.type == MessageObject.TYPE_FILE || message.type == MessageObject.TYPE_TEXT) {
+                if (message.getDocumentName().toLowerCase().endsWith(".yskin")) {
+                    File skin = null;
+                    if (message.messageOwner.attachPath != null && message.messageOwner.attachPath.length() != 0) {
+                        File f = new File(message.messageOwner.attachPath);
+                        if (f.exists()) {
+                            skin = f;
+                        }
+                    }
+                    if (skin == null) {
+                        File f = getFileLoader().getPathToMessage(message.messageOwner);
+                        if (f.exists()) {
+                            skin = f;
+                        }
+                    }
+                    if (skin != null) {
+                        yfeeAskInstallSkin(skin, message.getDocumentName());
+                        return;
+                    }
+                }
                 if (message.getDocumentName().toLowerCase().endsWith(".yplug")) {
                     File plug = null;
                     if (message.messageOwner.attachPath != null && message.messageOwner.attachPath.length() != 0) {

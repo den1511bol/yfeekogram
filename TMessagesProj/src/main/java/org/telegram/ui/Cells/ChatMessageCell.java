@@ -6278,16 +6278,37 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         setAlpha(1f); // setAlpha сам умножает на 0.5 для удалённых: анимации чата не сбрасывают прозрачность
     }
 
-    /** Метка «удалено» на стикерах и медиа без пузыря, чтобы было видно, что сообщение удалили. */
+    private android.graphics.Paint yfeeIconPaint;
+
+    /** Угловатая мусорная корзина (размер size в px) с центром в cx, cy. */
+    private void yfeeDrawTrash(Canvas canvas, float cx, float cy, float size, int color) {
+        if (yfeeIconPaint == null) {
+            yfeeIconPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            yfeeIconPaint.setStyle(android.graphics.Paint.Style.STROKE);
+            yfeeIconPaint.setStrokeJoin(android.graphics.Paint.Join.MITER);
+            yfeeIconPaint.setStrokeCap(android.graphics.Paint.Cap.SQUARE);
+        }
+        yfeeIconPaint.setColor(color);
+        yfeeIconPaint.setStrokeWidth(Math.max(1f, size / 9f));
+        float u = size / 10f, l = cx - 5 * u, t = cy - 5 * u;
+        canvas.drawLine(l + u, t + 2 * u, l + 9 * u, t + 2 * u, yfeeIconPaint);          // крышка
+        canvas.drawLine(l + 4 * u, t + 2 * u, l + 4 * u, t + 0.8f * u, yfeeIconPaint);   // ручка
+        canvas.drawLine(l + 4 * u, t + 0.8f * u, l + 6 * u, t + 0.8f * u, yfeeIconPaint);
+        canvas.drawLine(l + 6 * u, t + 0.8f * u, l + 6 * u, t + 2 * u, yfeeIconPaint);
+        canvas.drawLine(l + 2 * u, t + 2 * u, l + 2.8f * u, t + 9.2f * u, yfeeIconPaint); // корпус
+        canvas.drawLine(l + 2.8f * u, t + 9.2f * u, l + 7.2f * u, t + 9.2f * u, yfeeIconPaint);
+        canvas.drawLine(l + 7.2f * u, t + 9.2f * u, l + 8 * u, t + 2 * u, yfeeIconPaint);
+        canvas.drawLine(l + 4.4f * u, t + 4 * u, l + 4.6f * u, t + 7.6f * u, yfeeIconPaint);
+        canvas.drawLine(l + 5.6f * u, t + 4 * u, l + 5.4f * u, t + 7.6f * u, yfeeIconPaint);
+    }
+
+    /** Метка «удалено» с корзиной на каждом удалённом сообщении: на медиа без пузыря внутри картинки, на остальных на верхней кромке пузыря. */
     private void yfeeDrawGhostPill(Canvas canvas) {
         if (!yfeeGhostOn || currentMessageObject == null) {
             return;
         }
         try {
             boolean media = currentMessageObject.isAnyKindOfSticker() || currentMessageObject.isRoundVideo() || currentMessageObject.isAnimatedEmoji();
-            if (!media || photoImage == null) {
-                return;
-            }
             if (yfeePillPaint == null) {
                 yfeePillPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
                 yfeePillPaint.setColor(0xE6E0192B);
@@ -6298,11 +6319,22 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
             String t = "удалено";
             float tw = yfeePillText.measureText(t);
-            float w = tw + dp(14), h = dp(20);
-            float x = photoImage.getImageX() + (photoImage.getImageWidth() - w) / 2f;
-            float y = photoImage.getImageY() + photoImage.getImageHeight() - h - dp(4);
-            canvas.drawRoundRect(x, y, x + w, y + h, h / 2f, h / 2f, yfeePillPaint);
-            canvas.drawText(t, x + dp(7), y + h / 2f + dp(4), yfeePillText);
+            float h = dp(20), w = tw + dp(14) + dp(16);
+            float x, y;
+            if (media && photoImage != null) {
+                x = photoImage.getImageX() + (photoImage.getImageWidth() - w) / 2f;
+                y = photoImage.getImageY() + photoImage.getImageHeight() - h - dp(4);
+            } else {
+                android.graphics.Rect b = currentBackgroundDrawable != null ? currentBackgroundDrawable.getBounds() : null;
+                if (b == null || b.width() <= 0) {
+                    return;
+                }
+                x = b.right - w - dp(8);
+                y = b.top - h / 2f;
+            }
+            canvas.drawRoundRect(x, y, x + w, y + h, dp(4), dp(4), yfeePillPaint); // угловатая плашка
+            yfeeDrawTrash(canvas, x + dp(10), y + h / 2f, dp(12), 0xFFFFFFFF);
+            canvas.drawText(t, x + dp(19), y + h / 2f + dp(4), yfeePillText);
         } catch (Throwable ignore) {
         }
     }
@@ -14530,7 +14562,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
     private boolean yfeeIsPluginFile() {
         try {
-            return currentMessageObject != null && currentMessageObject.getDocumentName() != null && currentMessageObject.getDocumentName().toLowerCase().endsWith(".yplug");
+            return currentMessageObject != null && currentMessageObject.getDocumentName() != null && (currentMessageObject.getDocumentName().toLowerCase().endsWith(".yplug") || currentMessageObject.getDocumentName().toLowerCase().endsWith(".yskin"));
         } catch (Throwable t) {
             return false;
         }
