@@ -7,6 +7,10 @@ import android.content.Context;
 import android.graphics.BlendMode;
 import android.graphics.BlendModeColorFilter;
 import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.messenger.YfeeLook;
+import org.telegram.ui.Components.YfeeIcons;
+import org.telegram.ui.Components.YfeeSurface;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.RippleDrawable;
@@ -50,6 +54,9 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
     private @Nullable ImageView loadingIndicatorView;
     private CircularProgressDrawable loadingIndicatorDrawable;
     private Theme.ResourcesProvider resourcesProvider;
+    private final YfeeSurface yfeeSurface = new YfeeSurface();
+    private final RectF yfeeBounds = new RectF();
+    private int iconResource, resolvedIconResource;
 
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
@@ -60,6 +67,11 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
     @Override
     public void draw(@NonNull Canvas canvas) {
         backgroundDrawable.draw(canvas);
+        if (YfeeLook.panelsEnabled()) {
+            yfeeBounds.set(backgroundDrawable.getPaddedBounds());
+            yfeeSurface.draw(canvas, yfeeBounds, dp(BUTTON_SIZE / 2f), backgroundDrawable.getAlpha(),
+                    Theme.getColor(Theme.key_chat_messagePanelBackground, resourcesProvider), false);
+        }
         super.draw(canvas);
     }
 
@@ -83,7 +95,9 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
             checkUi_IconViewVisibility();
         }
 
-        imageView.setImageResource(resId);
+        iconResource = resId;
+        resolvedIconResource = YfeeIcons.resolve(resId);
+        imageView.setImageResource(resolvedIconResource);
     }
 
     public void setIconPadding(int paddingTop) {
@@ -104,6 +118,7 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
         if (imageView == null) {
             return;
         }
+        if (YfeeLook.panelsEnabled()) color = 0xffefe0ed;
         appliedIconColor = color;
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -213,7 +228,12 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
             invalidate();
         }
 
-        final int color = Theme.getColor(Theme.key_glass_defaultIcon, resourcesProvider);
+        final int resolved = YfeeIcons.resolve(iconResource);
+        if (imageView != null && resolved != resolvedIconResource) {
+            resolvedIconResource = resolved;
+            imageView.setImageResource(resolved);
+        }
+        final int color = YfeeLook.panelsEnabled() ? 0xffefe0ed : Theme.getColor(Theme.key_glass_defaultIcon, resourcesProvider);
         if (imageView != null && color != appliedIconColor) {
             setIconColor(color);
         }

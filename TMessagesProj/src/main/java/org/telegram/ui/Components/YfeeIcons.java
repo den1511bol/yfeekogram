@@ -124,6 +124,10 @@ public final class YfeeIcons {
         if (id == R.drawable.menu_folder_add) return R.drawable.yfee_smooth_menu_folder_add;
         if (id == R.drawable.menu_link_above) return R.drawable.yfee_smooth_menu_link_above;
         if (id == R.drawable.menu_link_below) return R.drawable.yfee_smooth_menu_link_below;
+        if (id == R.drawable.pagedown) return R.drawable.yfee_smooth_pagedown;
+        if (id == R.drawable.mentionbutton) return R.drawable.yfee_smooth_mentionbutton;
+        if (id == R.drawable.reactionbutton) return R.drawable.yfee_smooth_reactionbutton;
+        if (id == R.drawable.menu_poll_notify) return R.drawable.yfee_smooth_menu_poll_notify;
         return id;
     }
 }

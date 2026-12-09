@@ -274,7 +274,7 @@ public class YfeePattern extends Drawable {
     private int nebulaColor, nebulaAlpha;
     private float nebulaRadius;
     public static boolean animatedCosmos() {
-        return YfeeLook.patternType() == 14 && YfeeLook.patternAlpha() > 0 && YfeeLook.effect("cosmic_motion", 50) > 0 && YfeeLook.getBool("pat_anim", true)
+        return YfeeLook.patternType() == 14 && YfeeLook.patternAlpha() > 0 && YfeeLook.effect("cosmic_motion", 50) > 0 && YfeeLook.getBool("pat_anim", false)
                 && org.telegram.messenger.LiteMode.isEnabled(org.telegram.messenger.LiteMode.FLAG_CHAT_BACKGROUND)
                 && (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled());
     }
@@ -390,7 +390,7 @@ public class YfeePattern extends Drawable {
             return;
         }
         if (on) {
-            boolean drift = YfeeLook.effect("cosmic_motion", 50) > 0 && YfeeLook.getBool("pat_anim", true) && org.telegram.messenger.LiteMode.isEnabled(org.telegram.messenger.LiteMode.FLAG_CHAT_BACKGROUND) && (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled());
+            boolean drift = YfeeLook.effect("cosmic_motion", 50) > 0 && YfeeLook.getBool("pat_anim", false) && org.telegram.messenger.LiteMode.isEnabled(org.telegram.messenger.LiteMode.FLAG_CHAT_BACKGROUND) && (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled());
             if (drift && shader != null) {
                 float t = (float)((android.os.SystemClock.uptimeMillis() * (double)YfeeLook.effect("cosmic_motion", 50) * 2 % 24000) / 24000f * tile);
                 matrix.setTranslate(t, t * 0.6f);

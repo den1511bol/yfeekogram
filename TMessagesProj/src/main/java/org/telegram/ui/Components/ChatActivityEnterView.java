@@ -19921,6 +19921,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
         private boolean isNewDesignSendButton;
         private int resolvedSendIcon;
+        private final YfeeSurface yfeeSendSurface = new YfeeSurface();
 
         public SendButton(Context context, int resId, Theme.ResourcesProvider resourcesProvider, boolean isNewDesignSendButton) {
             super(context);
@@ -20187,7 +20188,11 @@ public class ChatActivityEnterView extends FrameLayout implements
             }
             // user 11-25: no halo around the send button while Always-AI rewrites (aiFx.drawGlow)
             if (isNewDesignSendButton) {
-                canvas.drawRoundRect(backgroundRect, dp(RADIUS), dp(RADIUS), backgroundPaint);
+                if (org.telegram.messenger.YfeeLook.panelsEnabled()) {
+                    yfeeSendSurface.draw(canvas, backgroundRect, dp(RADIUS), backgroundPaint.getAlpha(), backgroundPaint.getColor(), true);
+                } else {
+                    canvas.drawRoundRect(backgroundRect, dp(RADIUS), dp(RADIUS), backgroundPaint);
+                }
             }
             if (aiFxOn) aiFx.drawUnder(canvas, backgroundRect, backgroundPaint.getColor());
 

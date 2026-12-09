@@ -114,7 +114,7 @@ public class YfeeLook {
         setStr("pat_c2", "#e0192b");
         setInt("pat_type", 14);
         setInt("pat_alpha", 14);
-        // Respect explicit opt-out; otherwise the animation is enabled by default. @yfeeeee
+        // Respect explicit animation preference; new installations are static by default. @yfeeeee
         setBool("pat_chat", true);
         setBool("pat_list", true);
         setBool("pat_other", true);
@@ -321,6 +321,18 @@ public class YfeeLook {
             colors.put(Theme.key_chat_messagePanelHint, 0xffd5bfd3);
             colors.put(Theme.key_chat_messagePanelCursor, 0xffffffff);
             colors.put(Theme.key_chat_messagePanelIcons, 0xffefe0ed);
+            // Common sheets, menus and navigation share the same restrained cosmic palette.
+            colors.put(Theme.key_chat_emojiPanelBackground, 0xff1b1120);
+            colors.put(Theme.key_chat_emojiPanelIcon, 0xffc7b3c9);
+            colors.put(Theme.key_chat_emojiPanelIconSelected, 0xfff17b9a);
+            colors.put(Theme.key_chat_emojiPanelEmptyText, 0xffc7b3c9);
+            colors.put(Theme.key_actionBarDefaultSubmenuBackground, 0xff251421);
+            colors.put(Theme.key_actionBarDefaultSubmenuItem, 0xfff8edf7);
+            colors.put(Theme.key_actionBarDefaultSubmenuItemIcon, 0xffe6cce3);
+            colors.put(Theme.key_actionBarDefaultSubmenuSeparator, 0xff48283e);
+            colors.put(Theme.key_glass_tabUnselected, 0xffc7b3c9);
+            colors.put(Theme.key_glass_tabSelected, 0xfff17b9a);
+            colors.put(Theme.key_glass_tabSelectedText, 0xffffe7f2);
         }
         // Keep semantic colors intact; increase the readability of secondary labels.
         int fg = colors.get(Theme.key_windowBackgroundWhiteBlackText, Theme.getDefaultColor(Theme.key_windowBackgroundWhiteBlackText));

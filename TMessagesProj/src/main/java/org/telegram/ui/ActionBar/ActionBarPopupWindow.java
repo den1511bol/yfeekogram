@@ -132,6 +132,8 @@ public class ActionBarPopupWindow extends PopupWindow {
 
         private int backgroundColor = Color.WHITE;
         protected Drawable backgroundDrawable;
+        private final org.telegram.ui.Components.YfeeSurface yfeeMenuSurface = new org.telegram.ui.Components.YfeeSurface();
+        private final RectF yfeeMenuBounds = new RectF();
 
         private boolean fitItems;
         private final Theme.ResourcesProvider resourcesProvider;
@@ -532,6 +534,15 @@ public class ActionBarPopupWindow extends PopupWindow {
                     }
                     backgroundDrawable.setBounds(AndroidUtilities.rectTmp2);
                     backgroundDrawable.draw(canvas);
+                    // @yfeeeee: only ordinary dark menus; preserve custom backgrounds and split sections.
+                    if (!hasGap && gapStartY == -1000000 && org.telegram.messenger.YfeeLook.panelsEnabled()
+                            && backgroundColor == Theme.getColor(Theme.key_actionBarDefaultSubmenuBackground, resourcesProvider)
+                            && androidx.core.graphics.ColorUtils.calculateLuminance(backgroundColor | 0xff000000) < .20) {
+                        yfeeMenuBounds.set(backgroundDrawable.getBounds());
+                        yfeeMenuBounds.inset(Math.max(dp(8), Math.min(bgPaddings.left, bgPaddings.right)),
+                                Math.max(dp(8), Math.min(bgPaddings.top, bgPaddings.bottom)));
+                        yfeeMenuSurface.draw(canvas, yfeeMenuBounds, dp(12), applyAlpha ? backAlpha : 255, backgroundColor, false);
+                    }
                     if (clipChildren) {
                         AndroidUtilities.rectTmp2.left += bgPaddings.left;
                         AndroidUtilities.rectTmp2.top += bgPaddings.top;
