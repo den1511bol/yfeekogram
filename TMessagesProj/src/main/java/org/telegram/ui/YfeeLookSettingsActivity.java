@@ -35,10 +35,10 @@ public class YfeeLookSettingsActivity extends BaseFragment {
     // секунды, полная дата правки, скругление, инфо
     private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowMusic, rowMusicAccess, rowShare, rowFriends, rowBadgeIssue, rowBadgeToken, rowHideArchive, rowAvatarShape, rowBubbleSkin, rowTilt, rowAiBtn, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
-    private int rowCosmicHeader, rowCosmicMaster, rowCosmicPanels, rowCosmicPeer, rowFirstEffect;
-    private static final String[] EFFECT_KEYS = {"cosmic_contrast", "cosmic_texture", "cosmic_glow", "cosmic_border", "cosmic_quote", "cosmic_depth", "cosmic_motion"};
-    private static final String[] EFFECT_NAMES = {"Контраст второстепенного текста", "Текстуры пузырьков", "Свечение пузырьков и значков", "Яркость контуров", "Чистота цитат", "Объём карточек и глянец", "Скорость декоративных анимаций"};
-    private static final int[] EFFECT_DEFAULTS = {60, 85, 70, 75, 85, 65, 50};
+    private int rowCosmicHeader, rowCosmicMaster, rowCosmicPanels, rowCosmicPeer, rowCosmicStyle, rowFirstEffect;
+    private static final String[] EFFECT_KEYS = {"cosmic_contrast", "cosmic_texture", "cosmic_glow", "cosmic_border", "cosmic_quote", "cosmic_depth", "cosmic_motion", "pat_alpha", "cosmic_in_dark", "cosmic_out_texture", "cosmic_in_texture"};
+    private static final String[] EFFECT_NAMES = {"Контраст второстепенного текста", "Текстуры пузырьков", "Свечение пузырьков и значков", "Яркость контуров", "Чистота цитат", "Объём карточек и глянец", "Скорость декоративных анимаций", "Интенсивность космического фона", "Затемнение входящих пузырьков", "Текстура моих сообщений", "Текстура сообщений собеседника"};
+    private static final int[] EFFECT_DEFAULTS = {60, 85, 70, 75, 85, 65, 50, 14, 35, 100, 100};
     private RecyclerListView listView;
     private ListAdapter adapter;
 
@@ -49,6 +49,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowReset = r++;
         rowCosmicHeader = r++;
         rowCosmicMaster = r++;
+        rowCosmicStyle = r++;
         rowCosmicPanels = r++;
         rowCosmicPeer = r++;
         rowFirstEffect = r;
@@ -135,7 +136,16 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         if (getParentActivity() == null) {
             return;
         }
-        if (row == rowCosmicMaster || row == rowCosmicPanels || row == rowCosmicPeer) {
+        if (row == rowCosmicStyle) {
+            AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+            b.setTitle("Базовый стиль");
+            b.setItems(new String[]{"Yfeekogram · космос", "Telegram · тёмный", "Telegram · светлый"}, (d, w) -> {
+                YfeeLook.applyInterfaceStyle(w);
+                adapter.notifyDataSetChanged();
+                listView.invalidate();
+            });
+            showDialog(b.create());
+        } else if (row == rowCosmicMaster || row == rowCosmicPanels || row == rowCosmicPeer) {
             String key = row == rowCosmicMaster ? "cosmic_enabled" : row == rowCosmicPanels ? "cosmic_panels" : "cosmic_peer_profile";
             YfeeLook.setBool(key, !YfeeLook.getBool(key, true));
             YfeeLook.refresh();
@@ -500,6 +510,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 if (position >= rowFirstEffect && position < rowFirstEffect + EFFECT_KEYS.length) {
                     int i = position - rowFirstEffect;
                     c.setTextAndValue(EFFECT_NAMES[i], Math.round(YfeeLook.effect(EFFECT_KEYS[i], EFFECT_DEFAULTS[i]) * 100) + "%", true);
+                } else if (position == rowCosmicStyle) {
+                    c.setTextAndValue("Базовый стиль", YfeeLook.cosmicEnabled() ? "Космос" : "Стандартный", true);
                 } else if (position == rowPreset) {
                     c.setTextAndValue("Применить готовый набор", "", true);
                 } else if (position == rowReset) {

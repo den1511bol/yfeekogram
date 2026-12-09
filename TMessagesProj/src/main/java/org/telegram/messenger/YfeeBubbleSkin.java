@@ -399,7 +399,7 @@ public class YfeeBubbleSkin {
         if (l.image != null && !l.image.isRecycled()) {
             l.paint.setShader(null);
             l.paint.setFilterBitmap(true);
-            l.paint.setAlpha((int) (a * l.imageAlpha * YfeeLook.effect("cosmic_texture", 85)));
+            l.paint.setAlpha((int) (a * l.imageAlpha * YfeeLook.effect("cosmic_texture", 85) * YfeeLook.effect(out ? "cosmic_out_texture" : "cosmic_in_texture", 100)));
             l.paint.setColorFilter(l.tint == null ? null : new PorterDuffColorFilter(l.tint, PorterDuff.Mode.SRC_ATOP));
             int bw = l.image.getWidth(), bh = l.image.getHeight();
             if ("nine".equals(l.imageMode)) {
@@ -436,9 +436,9 @@ public class YfeeBubbleSkin {
         }
 
         // A darker incoming surface keeps text readable. @yfeeeee
-        if (!out && "kosmos".equals(s.id)) {
+        if (!out && l.fill != null) {
             l.paint.setShader(null);
-            l.paint.setColor((Math.round(a * .20f) << 24) | 0x08070b);
+            l.paint.setColor((Math.round(a * .60f * YfeeLook.effect("cosmic_in_dark", 35)) << 24) | 0x08070b);
             canvas.drawRect(0, 0, w, h, l.paint);
         }
         // выделение

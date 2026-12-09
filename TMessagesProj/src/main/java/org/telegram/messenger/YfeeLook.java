@@ -254,7 +254,14 @@ public class YfeeLook {
     // Cosmetic controls only; explicit preferences are retained when classic mode is enabled. @yfeeeee
     public static boolean cosmicEnabled() { return getBool("cosmic_enabled", true); }
     public static boolean panelsEnabled() { return cosmicEnabled() && getBool("cosmic_panels", true); }
-    public static boolean showPeerProfile() { return !cosmicEnabled() || getBool("cosmic_peer_profile", true); }
+    public static boolean showPeerProfile() { return getBool("cosmic_peer_profile", true); }
+    /** Switch appearance without deleting custom cosmetic preferences. @yfeeeee */
+    public static void applyInterfaceStyle(int mode) {
+        Theme.ThemeInfo target = Theme.getTheme(mode == 0 ? "Yfeekogram" : mode == 1 ? "Night" : "Blue");
+        if (target == null) return;
+        setBool("cosmic_enabled", mode == 0);
+        Theme.applyTheme(target);
+    }
     public static float effect(String key, int fallback) {
         return Math.max(0, Math.min(100, getInt(key, fallback))) / 100f;
     }
@@ -307,6 +314,15 @@ public class YfeeLook {
                 colors.put(k, c);
             }
         }
+        // Keep semantic colors intact; increase the readability of secondary labels.
+        int fg = colors.get(Theme.key_windowBackgroundWhiteBlackText, Theme.getDefaultColor(Theme.key_windowBackgroundWhiteBlackText));
+        int[] labels = {Theme.key_windowBackgroundWhiteGrayText, Theme.key_windowBackgroundWhiteGrayText2,
+                Theme.key_windowBackgroundWhiteGrayText3, Theme.key_windowBackgroundWhiteGrayText4,
+                Theme.key_dialogTextGray2, Theme.key_chats_date, Theme.key_chats_message,
+                Theme.key_actionBarDefaultSubtitle};
+        for (int key : labels) {
+            colors.put(key, readableSecondary(colors.get(key, Theme.getDefaultColor(key)), fg));
+        }
     }
 
     // ---------- узоры
@@ -348,7 +364,9 @@ public class YfeeLook {
         if (s != null && !s.getBoolean("cosmic_pattern_migrated", false)) {
             SharedPreferences.Editor e = s.edit();
             // The previous stock halftone survived app updates. Keep other selected patterns.
-            if (s.getInt("pat_type", 14) == 13) e.putInt("pat_type", 14);
+            if (s.getInt("pat_type", 14) == 13) {
+                e.putInt("pat_type", 14).putBoolean("pat_other", true);
+            }
             e.putBoolean("cosmic_pattern_migrated", true).apply();
             patVersion++;
         }

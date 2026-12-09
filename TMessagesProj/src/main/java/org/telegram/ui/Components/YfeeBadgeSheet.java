@@ -42,7 +42,7 @@ public class YfeeBadgeSheet {
     }
 
     private static boolean motion() {
-        return YfeeBadges.animate() && LiteMode.isEnabled(LiteMode.FLAG_PARTICLES)
+        return org.telegram.messenger.YfeeLook.cosmicEnabled() && org.telegram.messenger.YfeeLook.effect("cosmic_motion", 50) > 0 && YfeeBadges.animate() && LiteMode.isEnabled(LiteMode.FLAG_PARTICLES)
                 && (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled());
     }
 
@@ -58,12 +58,12 @@ public class YfeeBadgeSheet {
         Crescent(Context context, int tone) {
             this.tone = tone;
             base = Theme.getColor(Theme.key_dialogBackground);
-            if (Theme.isCurrentThemeDark()) {
+            if (Theme.isCurrentThemeDark() && org.telegram.messenger.YfeeLook.cosmicEnabled()) {
                 try (java.io.InputStream in = context.getAssets().open("yfee_bubbles/kosmos/out.png")) {
                     texture = android.graphics.BitmapFactory.decodeStream(in);
                 } catch (java.io.IOException ignored) {}
             }
-            texturePaint.setAlpha(175);
+            texturePaint.setAlpha(Math.round(175 * org.telegram.messenger.YfeeLook.effect("cosmic_depth", 65)));
         }
         @Override protected void onBoundsChange(android.graphics.Rect b) {
             float l = b.left, t = b.top, r = b.right, bottom = b.bottom;
@@ -161,7 +161,7 @@ public class YfeeBadgeSheet {
             float cx = w / 2f, cy = h / 2f;
             float size = Math.min(dp(130), Math.min(w * .48f, h * .49f));
             float haloRadius = Math.max(1f, Math.min(size * 1.05f, Math.min(w, h) / 2f - dp(5)));
-            float glow = org.telegram.messenger.YfeeLook.effect("cosmic_glow", 70);
+            float glow = org.telegram.messenger.YfeeLook.cosmicEnabled() ? org.telegram.messenger.YfeeLook.effect("cosmic_glow", 70) : 0f;
             float pulse = (float) (.62 + .18 * Math.sin(t * 1.65));
             p.setStyle(Paint.Style.FILL);
             if (halo == null || haloX != cx || haloY != cy || haloSize != size || haloColor != color) {
@@ -176,8 +176,9 @@ public class YfeeBadgeSheet {
             canvas.drawCircle(cx, cy, haloRadius, p);
             p.setShader(null);
             for (float[] s : stars) {
+                if (glow == 0) break;
                 float a = (float) (.35 + .25 * Math.sin(t * s[2] + s[3]));
-                p.setColor(ColorUtils.setAlphaComponent(color, (int) (135 * a)));
+                p.setColor(ColorUtils.setAlphaComponent(color, (int) (135 * a * glow)));
                 float x = s[0] * w, y = s[1] * h;
                 canvas.drawCircle(x, y, Math.max(.65f, AndroidUtilities.dpf2(.7f) * s[2]), p);
                 if (s[2] > 1.25f) {
@@ -196,13 +197,13 @@ public class YfeeBadgeSheet {
             canvas.rotate(angle, cx, cy);
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(AndroidUtilities.dpf2(1));
-            p.setColor(ColorUtils.setAlphaComponent(color, 82));
+            p.setColor(ColorUtils.setAlphaComponent(color, Math.round(82 * glow)));
             canvas.drawOval(orbit, p);
             secondOrbit.set(cx-rx*.88f, cy-ry*1.35f, cx+rx*.88f, cy+ry*1.35f);
-            p.setColor(ColorUtils.setAlphaComponent(color, 49));
+            p.setColor(ColorUtils.setAlphaComponent(color, Math.round(49 * glow)));
             p.setStrokeWidth(AndroidUtilities.dpf2(.7f));
             canvas.drawArc(secondOrbit, 35, 290, false, p);
-            p.setColor(ColorUtils.setAlphaComponent(color, 210));
+            p.setColor(ColorUtils.setAlphaComponent(color, Math.round(210 * glow)));
             p.setStrokeWidth(AndroidUtilities.dpf2(1.7f));
             canvas.drawArc(orbit, (float)(t * 31 % 360), 62f, false, p);
             canvas.restore();
@@ -213,11 +214,11 @@ public class YfeeBadgeSheet {
             canvas.rotate(angle, cx, cy);
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(AndroidUtilities.dpf2(1.2f));
-            p.setColor(ColorUtils.setAlphaComponent(color, 145));
+            p.setColor(ColorUtils.setAlphaComponent(color, Math.round(145 * glow)));
             canvas.drawArc(orbit, 16, 148, false, p);
             double a = t * .8;
             p.setStyle(Paint.Style.FILL);
-            p.setColor(color);
+            p.setColor(ColorUtils.setAlphaComponent(color, Math.round(255 * glow)));
             canvas.drawCircle(cx + rx * (float)Math.cos(a), cy + ry * (float)Math.sin(a), dp(2), p);
             canvas.restore();
             p.setColor(0xFFFFFFFF);
