@@ -74,10 +74,6 @@ android {
             minifyEnabled false
             shrinkResources false
             multiDexEnabled true
-
-        python {
-            version "3.12"
-        }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), '../TMessagesProj/proguard-rules.pro'
             ndk.debugSymbolLevel = 'FULL'
         }
@@ -153,6 +149,10 @@ android {
         ndkVersion "27.2.12479018"
 
         multiDexEnabled true
+
+        python {
+            version "3.12"
+        }
 
         vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
 
