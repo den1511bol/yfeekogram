@@ -102,6 +102,60 @@ public class YfeeNowPlayingNet {
         publish(YfeeNowPlaying.lastTitle(), YfeeNowPlaying.lastArtist(), YfeeNowPlaying.lastPlaying());
     }
 
+    private static volatile String lastGood;
+
+    /** Пробует основной адрес и запасные; возвращает код ответа и тело ({code, body}) или null, если не достучались. */
+    private static Object[] request(String suffix, boolean post, byte[] body) {
+        java.util.ArrayList<String> bases = new java.util.ArrayList<>();
+        if (lastGood != null) {
+            bases.add(lastGood);
+        }
+        String main = server();
+        if (!bases.contains(main)) {
+            bases.add(main);
+        }
+        for (String r : YfeeRemoteConfig.servers()) {
+            if (!bases.contains(r)) {
+                bases.add(r);
+            }
+        }
+        for (String base : bases) {
+            try {
+                HttpURLConnection c = (HttpURLConnection) new URL(base + suffix).openConnection();
+                c.setConnectTimeout(6000);
+                c.setReadTimeout(8000);
+                if (post) {
+                    c.setRequestMethod("POST");
+                    c.setDoOutput(true);
+                    c.setRequestProperty("content-type", "application/json");
+                    OutputStream os = c.getOutputStream();
+                    os.write(body);
+                    os.close();
+                }
+                int code = c.getResponseCode();
+                byte[] data = new byte[0];
+                if (code == 200) {
+                    java.io.InputStream in = c.getInputStream();
+                    java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[1024];
+                    int n;
+                    while ((n = in.read(buf)) > 0) {
+                        bo.write(buf, 0, n);
+                    }
+                    data = bo.toByteArray();
+                }
+                c.disconnect();
+                if (code < 500) {
+                    lastGood = base;
+                    return new Object[]{code, data};
+                }
+            } catch (Throwable t) {
+                // следующий адрес
+            }
+        }
+        return null;
+    }
+
     private static String server() {
         SharedPreferences s = p();
         String v = s == null ? "" : s.getString("server", "");
@@ -189,17 +243,7 @@ public class YfeeNowPlayingNet {
                 }
                 o.put("allow", arr);
                 o.put("sig", k.sign(msg));
-                HttpURLConnection c = (HttpURLConnection) new URL(server() + "/v1/np").openConnection();
-                c.setConnectTimeout(8000);
-                c.setReadTimeout(8000);
-                c.setRequestMethod("POST");
-                c.setDoOutput(true);
-                c.setRequestProperty("content-type", "application/json");
-                OutputStream os = c.getOutputStream();
-                os.write(o.toString().getBytes("UTF-8"));
-                os.close();
-                c.getResponseCode();
-                c.disconnect();
+                request("/v1/np", true, o.toString().getBytes("UTF-8"));
             } catch (Throwable t) {
                 FileLog.e(t);
             }
@@ -231,25 +275,15 @@ public class YfeeNowPlayingNet {
                 KeyPairHolder k = keys();
                 long ts = System.currentTimeMillis();
                 String sig = k.sign("get:v1:" + me + ":" + uid + ":" + ts);
-                String u = server() + "/v1/np/" + uid + "?viewer=" + me + "&ts=" + ts + "&sig=" + URLEncoder.encode(sig, "UTF-8") + "&pk=" + URLEncoder.encode(k.pub, "UTF-8");
-                HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
-                c.setConnectTimeout(8000);
-                c.setReadTimeout(8000);
-                if (c.getResponseCode() == 200) {
-                    java.io.InputStream in = c.getInputStream();
-                    java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
-                    byte[] buf = new byte[1024];
-                    int n;
-                    while ((n = in.read(buf)) > 0) {
-                        bo.write(buf, 0, n);
-                    }
-                    JSONObject r = new JSONObject(bo.toString("UTF-8"));
+                String u = "/v1/np/" + uid + "?viewer=" + me + "&ts=" + ts + "&sig=" + URLEncoder.encode(sig, "UTF-8") + "&pk=" + URLEncoder.encode(k.pub, "UTF-8");
+                Object[] res = request(u, false, null);
+                if (res != null && (Integer) res[0] == 200) {
+                    JSONObject r = new JSONObject(new String((byte[]) res[1], "UTF-8"));
                     if (r.optInt("playing", 0) == 1) {
                         title = r.optString("title", "");
                         artist = r.optString("artist", "");
                     }
                 }
-                c.disconnect();
             } catch (Throwable t) {
                 FileLog.e(t);
             }

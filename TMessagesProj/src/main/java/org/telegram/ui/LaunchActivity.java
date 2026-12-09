@@ -7321,6 +7321,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 try {
                     Theme.refreshThemeColors();
                     NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, false);
+                    org.telegram.messenger.YfeeRemoteConfig.refresh();
                     org.telegram.messenger.YfeeNowPlayingNet.ensureRegistered();
                     org.telegram.messenger.YfeeNowPlaying.startInternal();
                     yfeeAskMusicAccess();
