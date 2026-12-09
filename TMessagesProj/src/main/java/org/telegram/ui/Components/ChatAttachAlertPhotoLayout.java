@@ -145,6 +145,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
     private static final int VIEW_TYPE_AVATAR_CONSTRUCTOR = 4;
     private static final int SHOW_FAST_SCROLL_MIN_COUNT = 30;
     private final boolean needCamera;
+    private boolean yfeeCamButton;
 
     private RecyclerListView cameraPhotoRecyclerView;
     private LinearLayoutManager cameraPhotoLayoutManager;
@@ -762,7 +763,8 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         this.forceDarkTheme = forceDarkTheme;
         // @yfeeeee: камера не открывается сама и не занимает плитку в сетке — её вызывает отдельная кнопка
         final boolean yfeeCamButton = needCamera && alert.avatarPicker == 0 && org.telegram.messenger.YfeeLook.getBool("cam_button", true);
-        this.needCamera = needCamera && !yfeeCamButton;
+        this.yfeeCamButton = yfeeCamButton;
+        this.needCamera = needCamera;
         GalleryStore.getInstance().addListener(galleryListener);
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.cameraInitied);
         FrameLayout container = alert.getContainer();
@@ -877,7 +879,20 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
             camBtn.setElevation(dp(3));
             camBtn.setContentDescription("Камера");
             camBtn.setOnClickListener(v -> {
-                if (parentAlert.delegate != null) {
+                // встроенная камера Telegram: поднимается только по нажатию
+                if (androidx.core.content.ContextCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                    openCameraWithPermissionCheck();
+                    return;
+                }
+                if (!deviceHasGoodCamera) {
+                    checkCamera(true);
+                }
+                if (cameraView == null) {
+                    showCamera();
+                }
+                if (cameraView != null) {
+                    openCamera(true);
+                } else if (parentAlert.delegate != null) {
                     parentAlert.delegate.didPressedButton(0, false, true, 0, 0, 0, parentAlert.isCaptionAbove(), false, 0);
                 }
             });
@@ -2569,7 +2584,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         if ((old != deviceHasGoodCamera || old2 != noCameraPermissions) && adapter != null) {
             adapter.notifyDataSetChanged();
         }
-        if (!parentAlert.destroyed && parentAlert.isShowing() && deviceHasGoodCamera && parentAlert.getBackDrawable().getAlpha() != 0 && !cameraOpened) {
+        if (!yfeeCamButton && !parentAlert.destroyed && parentAlert.isShowing() && deviceHasGoodCamera && parentAlert.getBackDrawable().getAlpha() != 0 && !cameraOpened) {
             showCamera();
         }
     }
