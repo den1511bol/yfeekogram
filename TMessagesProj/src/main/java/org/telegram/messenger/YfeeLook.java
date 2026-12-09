@@ -113,7 +113,7 @@ public class YfeeLook {
         setStr("pat_c2", "#e0192b");
         setInt("pat_type", 14);
         setInt("pat_alpha", 14);
-        setBool("pat_anim", true);
+        // Keep the existing animation preference when applying a wallpaper preset.
         setBool("pat_chat", true);
         setBool("pat_list", true);
         refresh();

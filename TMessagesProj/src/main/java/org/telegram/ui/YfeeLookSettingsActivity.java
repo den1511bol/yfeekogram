@@ -189,7 +189,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 adapter.notifyDataSetChanged();
             });
         } else if (row == rowPatAnim) {
-            YfeeLook.setBool("pat_anim", !YfeeLook.getBool("pat_anim", true));
+            YfeeLook.setBool("pat_anim", !YfeeLook.getBool("pat_anim", false));
             adapter.notifyDataSetChanged();
         } else if (row == rowPhone) {
             YfeeLook.setBool("hide_phone", !YfeeLook.getBool("hide_phone", true));
@@ -409,7 +409,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 } else if (position == rowBlocks) {
                     c.setTextAndCheck("Чаты блоками (карточки)", YfeeLook.listBlocks(), true);
                 } else if (position == rowPatAnim) {
-                    c.setTextAndCheck("Мягкая анимация фона", YfeeLook.getBool("pat_anim", true), true);
+                    c.setTextAndCheck("Мягкая анимация фона", YfeeLook.getBool("pat_anim", false), true);
                 } else if (position == rowPhone) {
                     c.setTextAndCheck("Скрывать номер телефона", YfeeLook.getBool("hide_phone", true), true);
                 } else if (position == rowMusic) {

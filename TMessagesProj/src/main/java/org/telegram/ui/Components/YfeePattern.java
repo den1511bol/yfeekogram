@@ -264,7 +264,7 @@ public class YfeePattern extends Drawable {
     private int nebulaColor, nebulaAlpha;
     private float nebulaRadius;
     public static boolean animatedCosmos() {
-        return YfeeLook.patternType() == 14 && YfeeLook.getBool("pat_anim", true)
+        return YfeeLook.patternType() == 14 && YfeeLook.getBool("pat_anim", false)
                 && org.telegram.messenger.LiteMode.isEnabled(org.telegram.messenger.LiteMode.FLAG_CHAT_BACKGROUND)
                 && (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled());
     }
