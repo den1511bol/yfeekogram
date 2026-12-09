@@ -760,7 +760,9 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
     public ChatAttachAlertPhotoLayout(ChatAttachAlert alert, Context context, boolean forceDarkTheme, boolean needCamera, Theme.ResourcesProvider resourcesProvider) {
         super(alert, context, resourcesProvider);
         this.forceDarkTheme = forceDarkTheme;
-        this.needCamera = needCamera;
+        // @yfeeeee: камера не открывается сама и не занимает плитку в сетке — её вызывает отдельная кнопка
+        final boolean yfeeCamButton = needCamera && alert.avatarPicker == 0 && org.telegram.messenger.YfeeLook.getBool("cam_button", true);
+        this.needCamera = needCamera && !yfeeCamButton;
         GalleryStore.getInstance().addListener(galleryListener);
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.cameraInitied);
         FrameLayout container = alert.getContainer();
@@ -863,6 +865,24 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         gridView.setVerticalScrollBarEnabled(false);
         ThemeBind.listGlowColor(gridView, Theme.key_dialogScrollGlow, resourcesProvider);
         addView(gridView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL, 0, 0, 0, -48));
+        if (yfeeCamButton) {
+            ImageView camBtn = new ImageView(context);
+            camBtn.setScaleType(ImageView.ScaleType.CENTER);
+            camBtn.setImageResource(R.drawable.msg_camera);
+            camBtn.setColorFilter(new PorterDuffColorFilter(0xffffffff, PorterDuff.Mode.MULTIPLY));
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            bg.setColor(getThemedColor(Theme.key_featuredStickers_addButton));
+            camBtn.setBackground(bg);
+            camBtn.setElevation(dp(3));
+            camBtn.setContentDescription("Камера");
+            camBtn.setOnClickListener(v -> {
+                if (parentAlert.delegate != null) {
+                    parentAlert.delegate.didPressedButton(0, false, true, 0, 0, 0, parentAlert.isCaptionAbove(), false, 0);
+                }
+            });
+            addView(camBtn, LayoutHelper.createFrame(52, 52, Gravity.BOTTOM | Gravity.LEFT, 16, 0, 0, 72));
+        }
         gridView.setOnScrollListener(new RecyclerView.OnScrollListener() {
 
             boolean parentPinnedToTop;
