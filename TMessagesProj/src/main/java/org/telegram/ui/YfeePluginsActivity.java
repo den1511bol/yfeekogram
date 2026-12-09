@@ -35,7 +35,19 @@ public class YfeePluginsActivity extends BaseFragment {
     private static final int TYPE_HEADER = 0, TYPE_CHECK = 1, TYPE_VALUE = 2, TYPE_INFO = 3;
 
     private static final int R_HEADER = 0, R_MASTER = 1, R_INFO = 2, R_LIST_HEADER = 3, R_BRICK = 4, R_GHOST = 5,
-            R_SAVED = 6, R_BACKUP_HEADER = 7, R_EXPORT = 8, R_IMPORT = 9, R_BACKUP_INFO = 10, R_COUNT = 11;
+            R_SAVED = 6, R_BACKUP_HEADER = 7, R_EXPORT = 8, R_IMPORT = 9, R_BACKUP_INFO = 10, R_PY_HEADER = 11, R_PY_INSTALL = 12, R_PY_FIRST = 13;
+
+    private java.util.ArrayList<java.io.File> pyFiles = new java.util.ArrayList<>();
+
+    private int pyInfoRow() {
+        return R_PY_FIRST + pyFiles.size();
+    }
+
+    private void refreshPy() {
+        pyFiles = org.telegram.messenger.YfeePyHost.files();
+    }
+
+    private static final int REQ_PICK_PY = 7701;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -60,6 +72,7 @@ public class YfeePluginsActivity extends BaseFragment {
         });
         FrameLayout frameLayout = new FrameLayout(context);
         fragmentView = frameLayout;
+        refreshPy();
         listView = new RecyclerListView(context);
         listView.setSectionsDrawBackground(true);
         listView.setSections();
@@ -74,6 +87,7 @@ public class YfeePluginsActivity extends BaseFragment {
     @Override
     public void onResume() {
         super.onResume();
+        refreshPy();
         if (adapter != null) {
             adapter.notifyDataSetChanged();
         }
@@ -147,9 +161,92 @@ public class YfeePluginsActivity extends BaseFragment {
                 adapter.notifyDataSetChanged();
                 break;
             }
+            case R_PY_INSTALL: {
+                if (!org.telegram.messenger.YfeePyHost.available()) {
+                    Toast.makeText(ctx, "В этой сборке нет Python", Toast.LENGTH_LONG).show();
+                    break;
+                }
+                try {
+                    android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT);
+                    i.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+                    i.setType("*/*");
+                    startActivityForResult(i, REQ_PICK_PY);
+                } catch (Throwable t) {
+                    Toast.makeText(ctx, "Не удалось открыть выбор файла", Toast.LENGTH_SHORT).show();
+                }
+                break;
+            }
             default:
+                if (row >= R_PY_FIRST && row < pyInfoRow()) {
+                    pyPluginDialog(pyFiles.get(row - R_PY_FIRST));
+                }
                 break;
         }
+    }
+
+    private void pyPluginDialog(java.io.File f) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        boolean on = org.telegram.messenger.YfeePyHost.isEnabled(f);
+        String err = org.telegram.messenger.YfeePyHost.lastError(f);
+        java.util.ArrayList<CharSequence> items = new java.util.ArrayList<>();
+        items.add(on ? "Выключить" : "Включить");
+        items.add("Удалить");
+        if (err != null && !err.isEmpty()) {
+            items.add("Показать ошибку");
+        }
+        AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+        b.setTitle(f.getName());
+        b.setItems(items.toArray(new CharSequence[0]), (d, which) -> {
+            if (which == 0) {
+                org.telegram.messenger.YfeePyHost.setEnabled(f, !on);
+            } else if (which == 1) {
+                org.telegram.messenger.YfeePyHost.remove(f);
+            } else {
+                AlertDialog.Builder e = new AlertDialog.Builder(getParentActivity());
+                e.setTitle("Ошибка плагина");
+                e.setMessage(err);
+                e.setPositiveButton("OK", null);
+                showDialog(e.create());
+                return;
+            }
+            refreshPy();
+            adapter.notifyDataSetChanged();
+        });
+        showDialog(b.create());
+    }
+
+    @Override
+    public void onActivityResultFragment(int requestCode, int resultCode, android.content.Intent data) {
+        if (requestCode != REQ_PICK_PY || resultCode != android.app.Activity.RESULT_OK || data == null || data.getData() == null || getParentActivity() == null) {
+            return;
+        }
+        final Context ctx = getParentActivity();
+        final android.net.Uri uri = data.getData();
+        new Thread(() -> {
+            String name = "plugin.py", err;
+            try (android.database.Cursor c = ctx.getContentResolver().query(uri, null, null, null, null)) {
+                if (c != null && c.moveToFirst()) {
+                    int i = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
+                    if (i >= 0) {
+                        name = c.getString(i);
+                    }
+                }
+            } catch (Throwable ignore) {
+            }
+            try (java.io.InputStream in = ctx.getContentResolver().openInputStream(uri)) {
+                err = org.telegram.messenger.YfeePyHost.install(in, name);
+            } catch (Throwable t) {
+                err = String.valueOf(t);
+            }
+            final String fe = err == null ? "" : err;
+            org.telegram.messenger.AndroidUtilities.runOnUIThread(() -> {
+                refreshPy();
+                adapter.notifyDataSetChanged();
+                Toast.makeText(ctx, fe.isEmpty() ? "Плагин установлен" : "Ошибка: " + fe, Toast.LENGTH_LONG).show();
+            });
+        }).start();
     }
 
     private class ListAdapter extends RecyclerListView.SelectionAdapter {
@@ -161,13 +258,13 @@ public class YfeePluginsActivity extends BaseFragment {
 
         @Override
         public int getItemCount() {
-            return R_COUNT;
+            return pyInfoRow() + 1;
         }
 
         @Override
         public boolean isEnabled(RecyclerView.ViewHolder holder) {
             int p = holder.getAdapterPosition();
-            return p != R_HEADER && p != R_INFO && p != R_LIST_HEADER && p != R_BACKUP_HEADER && p != R_BACKUP_INFO;
+            return p != R_HEADER && p != R_INFO && p != R_LIST_HEADER && p != R_BACKUP_HEADER && p != R_BACKUP_INFO && p != R_PY_HEADER && p != pyInfoRow();
         }
 
         @NonNull
@@ -195,7 +292,7 @@ public class YfeePluginsActivity extends BaseFragment {
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             int type = holder.getItemViewType();
             if (type == TYPE_HEADER) {
-                ((HeaderCell) holder.itemView).setText(position == R_HEADER ? "Режим плагинов" : position == R_LIST_HEADER ? "Плагины" : "Резервная копия");
+                ((HeaderCell) holder.itemView).setText(position == R_HEADER ? "Режим плагинов" : position == R_LIST_HEADER ? "Плагины" : position == R_PY_HEADER ? "Свои плагины (Python)" : "Резервная копия");
             } else if (type == TYPE_CHECK) {
                 ((TextCheckCell) holder.itemView).setTextAndCheck("Плагины включены", YfeePlugins.master(), true);
             } else if (type == TYPE_VALUE) {
@@ -213,12 +310,23 @@ public class YfeePluginsActivity extends BaseFragment {
                     case R_EXPORT:
                         cell.setTextAndValue("Скопировать резервную копию настроек", "", true);
                         break;
-                    default:
+                    case R_IMPORT:
                         cell.setTextAndValue("Восстановить из буфера обмена", "", false);
                         break;
+                    case R_PY_INSTALL:
+                        cell.setTextAndValue("Установить плагин из файла .py", "", pyFiles.size() > 0);
+                        break;
+                    default: {
+                        java.io.File f = pyFiles.get(position - R_PY_FIRST);
+                        String[] t = org.telegram.messenger.YfeePyHost.title(f).split("\\|", -1);
+                        cell.setTextAndValue(t[0], org.telegram.messenger.YfeePyHost.isEnabled(f) ? "включён" : "выключен", position < pyInfoRow() - 1);
+                        break;
+                    }
                 }
             } else {
-                ((TextInfoPrivacyCell) holder.itemView).setText(position == R_INFO
+                ((TextInfoPrivacyCell) holder.itemView).setText(position == pyInfoRow()
+                        ? "Плагин — файл .py с классом на основе yfee_host.Plugin и строкой PLUGIN = Класс. Команды: точка и имя в чате (.hello). Устанавливай только плагины, которым доверяешь: они выполняются с доступом приложения. Пример и API: https://github.com/den1511bol/yfeekogram/tree/ccr-51f3a556-92ho6k/plugins"
+                        : position == R_INFO
                         ? "Общий переключатель выключает все плагины разом. У каждого плагина свои настройки: нажми на него. Скрипты и сторонние плагины появятся позже."
                         : "Копия содержит настройки призрака, групп, плагинов и клавиатуры одной строкой. Сообщения архива в неё не входят. Разработчик: @yfeeeee");
             }
@@ -226,9 +334,9 @@ public class YfeePluginsActivity extends BaseFragment {
 
         @Override
         public int getItemViewType(int position) {
-            if (position == R_HEADER || position == R_LIST_HEADER || position == R_BACKUP_HEADER) return TYPE_HEADER;
+            if (position == R_HEADER || position == R_LIST_HEADER || position == R_BACKUP_HEADER || position == R_PY_HEADER) return TYPE_HEADER;
             if (position == R_MASTER) return TYPE_CHECK;
-            if (position == R_INFO || position == R_BACKUP_INFO) return TYPE_INFO;
+            if (position == R_INFO || position == R_BACKUP_INFO || position == pyInfoRow()) return TYPE_INFO;
             return TYPE_VALUE;
         }
     }

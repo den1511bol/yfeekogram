@@ -1,5 +1,6 @@
 apply plugin: 'com.android.application'
 apply plugin: 'org.telegram.build-app-plugin'
+apply plugin: 'com.chaquo.python'
 
 repositories {
     mavenCentral()
@@ -73,6 +74,10 @@ android {
             minifyEnabled false
             shrinkResources false
             multiDexEnabled true
+
+        python {
+            version "3.12"
+        }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), '../TMessagesProj/proguard-rules.pro'
             ndk.debugSymbolLevel = 'FULL'
         }
@@ -142,7 +147,7 @@ android {
     defaultConfig.versionCode = Integer.parseInt(APP_VERSION_CODE)
 
     defaultConfig {
-        minSdk 23
+        minSdk 24 // Chaquopy требует API 24
         targetSdk 36
         versionName APP_VERSION_NAME
         ndkVersion "27.2.12479018"

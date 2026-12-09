@@ -4442,6 +4442,17 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         final SendMessageChatArguments sendMessageChatArguments = sendMessageParams.sendMessageChatArguments != null ?
                 sendMessageParams.sendMessageChatArguments : SendMessageChatArguments.EMPTY;
         String message = sendMessageParams.message;
+        // @yfeeeee: хук Python-плагинов для исходящего текста и точка-команд
+        if (message != null && !message.isEmpty() && sendMessageParams.caption == null && sendMessageParams.photo == null && sendMessageParams.document == null
+                && sendMessageParams.location == null && sendMessageParams.videoEditedInfo == null && sendMessageParams.retryMessageObject == null && sendMessageParams.poll == null) {
+            String yfeeNew = YfeePyHost.onOutgoing(sendMessageParams.peer, message);
+            if (yfeeNew != null) {
+                if (yfeeNew.isEmpty()) {
+                    return;
+                }
+                message = yfeeNew;
+            }
+        }
         String caption = sendMessageParams.caption;
         TLRPC.MessageMedia location = sendMessageParams.location;
         TLRPC.TL_photo photo = sendMessageParams.photo;
