@@ -30,14 +30,19 @@ public class YfeePattern extends Drawable {
     private final android.graphics.Matrix matrix = new android.graphics.Matrix();
 
     private int baseColor;
+    private boolean listBackground, otherBackground;
+    private static Bitmap cosmicTexture;
+    private static boolean textureAttempted;
+    private final android.graphics.RectF artBounds = new android.graphics.RectF();
     private static final YfeePattern WALL = new YfeePattern();
 
     /** Узор на прочих экранах (по умолчанию выключен): поверх содержимого. */
     public static void decorate(android.view.View view, boolean chat) {
         try {
-            if (!chat && view instanceof android.widget.FrameLayout && YfeeLook.patternType() != 0 && YfeeLook.getBool("pat_other", false)) {
-                view.setWillNotDraw(false);
-                ((android.widget.FrameLayout) view).setForeground(new YfeePattern());
+            if (!chat && view instanceof android.widget.FrameLayout && view.getBackground() == null) {
+                YfeePattern background = new YfeePattern();
+                background.otherBackground = true;
+                view.setBackground(background);
             }
         } catch (Throwable ignore) {
         }
@@ -58,6 +63,7 @@ public class YfeePattern extends Drawable {
     public static Drawable asBackground(int base) {
         YfeePattern d = new YfeePattern();
         d.baseColor = base;
+        d.listBackground = true;
         return d;
     }
 
@@ -276,14 +282,32 @@ public class YfeePattern extends Drawable {
         if (w <= 0 || h <= 0) return;
         int color = YfeeLook.patternColor();
         int strength = Math.max(0, Math.min(100, YfeeLook.patternAlpha()));
+        if (strength == 0) return;
         float radius = Math.max(w, h) * .68f;
         boolean moving = animatedCosmos();
-        double t = moving ? android.os.SystemClock.uptimeMillis() / 12000.0 : 0;
+        double t = moving ? android.os.SystemClock.uptimeMillis() / 12000.0 * YfeeLook.effect("cosmic_motion", 50) * 2 : 0;
         if (nebula == null || nebulaColor != color || nebulaAlpha != strength || nebulaRadius != radius) {
             nebulaColor = color; nebulaAlpha = strength; nebulaRadius = radius;
             nebula = new android.graphics.RadialGradient(0, 0, radius,
                     new int[]{(Math.min(110, strength * 4) << 24) | (color & 0xFFFFFF), color & 0xFFFFFF},
                     null, Shader.TileMode.CLAMP);
+        }
+        if (!textureAttempted) {
+            textureAttempted = true;
+            try (java.io.InputStream in = org.telegram.messenger.ApplicationLoader.applicationContext.getAssets().open("yfee_bubbles/kosmos/out.png")) {
+                cosmicTexture = android.graphics.BitmapFactory.decodeStream(in);
+            } catch (java.io.IOException ignored) {}
+        }
+        if (cosmicTexture != null && !cosmicTexture.isRecycled()) {
+            float scale = Math.max(w / cosmicTexture.getWidth(), h / cosmicTexture.getHeight());
+            float aw = cosmicTexture.getWidth() * scale, ah = cosmicTexture.getHeight() * scale;
+            artBounds.set(b.centerX()-aw/2, b.centerY()-ah/2, b.centerX()+aw/2, b.centerY()+ah/2);
+            cosmicPaint.setShader(null);
+            cosmicPaint.setFilterBitmap(true);
+            cosmicPaint.setAlpha(Math.min(210, strength * 9));
+            c.save(); c.clipRect(b);
+            c.drawBitmap(cosmicTexture, null, artBounds, cosmicPaint);
+            c.restore();
         }
         cosmicPaint.setShader(nebula);
         cosmicPaint.setAlpha(255);
@@ -334,9 +358,14 @@ public class YfeePattern extends Drawable {
         if (builtVersion != YfeeLook.patternVersion()) {
             rebuild();
         }
-        if (baseColor != 0) {
-            canvas.drawColor(baseColor);
+        if (baseColor != 0 || otherBackground) {
+            int color = otherBackground ? org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_windowBackgroundGray) : org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_windowBackgroundWhite);
+            cosmicPaint.setShader(null);
+            cosmicPaint.setColor(color);
+            cosmicPaint.setStyle(Paint.Style.FILL);
+            canvas.drawRect(getBounds(), cosmicPaint);
         }
+        if (listBackground && !YfeeLook.getBool("pat_list", true) || otherBackground && !YfeeLook.otherPatterns()) return;
         if (on && YfeeLook.patternType() == 14) {
             drawCosmos(canvas);
             return;
@@ -346,7 +375,7 @@ public class YfeePattern extends Drawable {
             return;
         }
         if (on) {
-            boolean drift = YfeeLook.getBool("pat_anim", false);
+            boolean drift = YfeeLook.getBool("pat_anim", false) && org.telegram.messenger.LiteMode.isEnabled(org.telegram.messenger.LiteMode.FLAG_CHAT_BACKGROUND) && (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled());
             if (drift && shader != null) {
                 float t = (android.os.SystemClock.uptimeMillis() % 24000) / 24000f * tile;
                 matrix.setTranslate(t, t * 0.6f);
@@ -354,7 +383,7 @@ public class YfeePattern extends Drawable {
             }
             canvas.drawRect(getBounds(), paint);
             if (drift) {
-                invalidateSelf();
+                scheduleSelf(cosmicTick, android.os.SystemClock.uptimeMillis() + 66);
             }
         }
     }

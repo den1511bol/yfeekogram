@@ -35,6 +35,10 @@ public class YfeeLookSettingsActivity extends BaseFragment {
     // секунды, полная дата правки, скругление, инфо
     private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowMusic, rowMusicAccess, rowShare, rowFriends, rowBadgeIssue, rowBadgeToken, rowHideArchive, rowAvatarShape, rowBubbleSkin, rowTilt, rowAiBtn, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
+    private int rowCosmicHeader, rowCosmicMaster, rowCosmicPanels, rowCosmicPeer, rowFirstEffect;
+    private static final String[] EFFECT_KEYS = {"cosmic_contrast", "cosmic_texture", "cosmic_glow", "cosmic_border", "cosmic_quote", "cosmic_depth", "cosmic_motion"};
+    private static final String[] EFFECT_NAMES = {"Контраст второстепенного текста", "Текстуры пузырьков", "Свечение пузырьков и значков", "Яркость контуров", "Чистота цитат", "Объём карточек и глянец", "Скорость декоративных анимаций"};
+    private static final int[] EFFECT_DEFAULTS = {60, 85, 70, 75, 85, 65, 50};
     private RecyclerListView listView;
     private ListAdapter adapter;
 
@@ -43,6 +47,12 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         r++; // заголовок наборов
         rowPreset = r++;
         rowReset = r++;
+        rowCosmicHeader = r++;
+        rowCosmicMaster = r++;
+        rowCosmicPanels = r++;
+        rowCosmicPeer = r++;
+        rowFirstEffect = r;
+        r += EFFECT_KEYS.length;
         rowColorsHeader = r++;
         rowFirstColor = r;
         r += YfeeLook.ITEMS.length;
@@ -125,7 +135,49 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         if (getParentActivity() == null) {
             return;
         }
-        if (row == rowPreset) {
+        if (row == rowCosmicMaster || row == rowCosmicPanels || row == rowCosmicPeer) {
+            String key = row == rowCosmicMaster ? "cosmic_enabled" : row == rowCosmicPanels ? "cosmic_panels" : "cosmic_peer_profile";
+            YfeeLook.setBool(key, !YfeeLook.getBool(key, true));
+            YfeeLook.refresh();
+            listView.invalidate();
+            adapter.notifyDataSetChanged();
+        } else if (row >= rowFirstEffect && row < rowFirstEffect + EFFECT_KEYS.length) {
+            int index = row - rowFirstEffect;
+            android.widget.LinearLayout content = new android.widget.LinearLayout(getParentActivity());
+            content.setOrientation(android.widget.LinearLayout.VERTICAL);
+            int pad = org.telegram.messenger.AndroidUtilities.dp(24);
+            content.setPadding(pad, pad, pad, pad);
+            android.widget.TextView value = new android.widget.TextView(getParentActivity());
+            value.setTextColor(org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_dialogTextBlack));
+            value.setTextSize(17);
+            android.widget.SeekBar seek = new android.widget.SeekBar(getParentActivity());
+            seek.setMax(100);
+            seek.setProgress((int)(YfeeLook.effect(EFFECT_KEYS[index], EFFECT_DEFAULTS[index]) * 100 + .5f));
+            value.setText(seek.getProgress() + "%");
+            content.addView(value);
+            content.addView(seek, new android.widget.LinearLayout.LayoutParams(-1, -2));
+            seek.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+                public void onProgressChanged(android.widget.SeekBar bar, int progress, boolean fromUser) { value.setText(progress + "%"); }
+                public void onStartTrackingTouch(android.widget.SeekBar bar) {}
+                public void onStopTrackingTouch(android.widget.SeekBar bar) {}
+            });
+            AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+            b.setTitle(EFFECT_NAMES[index]);
+            b.setView(content);
+            b.setPositiveButton("Применить", (d, w) -> {
+                YfeeLook.setInt(EFFECT_KEYS[index], seek.getProgress());
+                YfeeLook.refresh();
+                listView.invalidate();
+                adapter.notifyDataSetChanged();
+            });
+            b.setNeutralButton("По умолчанию", (d, w) -> {
+                YfeeLook.setInt(EFFECT_KEYS[index], EFFECT_DEFAULTS[index]);
+                YfeeLook.refresh();
+                adapter.notifyDataSetChanged();
+            });
+            b.setNegativeButton("Отмена", null);
+            showDialog(b.create());
+        } else if (row == rowPreset) {
             AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
             b.setTitle("Готовый набор цветов");
             b.setItems(YfeeLook.PRESET_NAMES, (d, which) -> {
@@ -287,10 +339,10 @@ public class YfeeLookSettingsActivity extends BaseFragment {
             YfeeLook.setBool("pat_list", !YfeeLook.getBool("pat_list", true));
             adapter.notifyDataSetChanged();
         } else if (row == rowPatOther) {
-            YfeeLook.setBool("pat_other", !YfeeLook.getBool("pat_other", false));
+            YfeeLook.setBool("pat_other", !YfeeLook.getBool("pat_other", true));
             adapter.notifyDataSetChanged();
         } else if (row == rowBlocks) {
-            YfeeLook.setBool("list_blocks", !YfeeLook.listBlocks());
+            YfeeLook.setBool("list_blocks", !YfeeLook.getBool("list_blocks", true));
             adapter.notifyDataSetChanged();
         } else if (row == rowPatBody) {
             YfeeGhostSettingsActivity.askText(this, "Цвет буквы в узоре (HEX)", YfeeLook.getStr("pat_c1"), "#d8d8d8", value -> {
@@ -399,13 +451,19 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             int type = holder.getItemViewType();
             if (type == T_HEADER) {
-                ((HeaderCell) holder.itemView).setText(position == 0 ? "Наборы" : position == rowColorsHeader ? "Цвета элементов" : position == rowPatHeader ? "Узоры" : "Прочее");
+                ((HeaderCell) holder.itemView).setText(position == 0 ? "Наборы" : position == rowColorsHeader ? "Цвета элементов" : position == rowPatHeader ? "Узоры" : position == rowCosmicHeader ? "Космическое оформление" : "Прочее");
             } else if (type == T_CHECK) {
                 TextCheckCell c = (TextCheckCell) holder.itemView;
-                if (position == rowPatList) {
+                if (position == rowCosmicMaster) {
+                    c.setTextAndCheck("Космическое оформление", YfeeLook.getBool("cosmic_enabled", true), true);
+                } else if (position == rowCosmicPanels) {
+                    c.setTextAndCheck("Глянцевые карточки интерфейса", YfeeLook.getBool("cosmic_panels", true), true);
+                } else if (position == rowCosmicPeer) {
+                    c.setTextAndCheck("Цвет и узор профиля от владельца / NFT", YfeeLook.getBool("cosmic_peer_profile", true), true);
+                } else if (position == rowPatList) {
                     c.setTextAndCheck("Узор под списком чатов", YfeeLook.getBool("pat_list", true), true);
                 } else if (position == rowPatOther) {
-                    c.setTextAndCheck("Узор на остальных экранах (профиль, настройки)", YfeeLook.getBool("pat_other", false), true);
+                    c.setTextAndCheck("Узор на остальных экранах (профиль, настройки)", YfeeLook.getBool("pat_other", true), true);
                 } else if (position == rowBlocks) {
                     c.setTextAndCheck("Чаты блоками (карточки)", YfeeLook.listBlocks(), true);
                 } else if (position == rowPatAnim) {
@@ -439,7 +497,10 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 }
             } else if (type == T_VALUE) {
                 TextSettingsCell c = (TextSettingsCell) holder.itemView;
-                if (position == rowPreset) {
+                if (position >= rowFirstEffect && position < rowFirstEffect + EFFECT_KEYS.length) {
+                    int i = position - rowFirstEffect;
+                    c.setTextAndValue(EFFECT_NAMES[i], Math.round(YfeeLook.effect(EFFECT_KEYS[i], EFFECT_DEFAULTS[i]) * 100) + "%", true);
+                } else if (position == rowPreset) {
                     c.setTextAndValue("Применить готовый набор", "", true);
                 } else if (position == rowReset) {
                     c.setTextAndValue("Сбросить все цвета", "", true);
@@ -491,8 +552,8 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
         @Override
         public int getItemViewType(int p) {
-            if (p == 0 || p == rowColorsHeader || p == rowMiscHeader || p == rowPatHeader) return T_HEADER;
-            if (p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPhone || p == rowOnce || p == rowProtect || p == rowMusic || p == rowShare || p == rowHideArchive || p == rowAiBtn || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
+            if (p == rowCosmicHeader || p == 0 || p == rowColorsHeader || p == rowMiscHeader || p == rowPatHeader) return T_HEADER;
+            if (p == rowCosmicMaster || p == rowCosmicPanels || p == rowCosmicPeer || p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPhone || p == rowOnce || p == rowProtect || p == rowMusic || p == rowShare || p == rowHideArchive || p == rowAiBtn || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
             if (p == rowInfo) return T_INFO;
             return T_VALUE;
         }

@@ -106,6 +106,7 @@ public class YfeeBubbleSkin {
     }
 
     public static boolean active() {
+        if (!YfeeLook.cosmicEnabled()) return false;
         if (!loaded || (followsTheme && loadedTheme != org.telegram.ui.ActionBar.Theme.getActiveTheme())) {
             reload();
         }
@@ -359,13 +360,14 @@ public class YfeeBubbleSkin {
         int w = bounds.width(), h = bounds.height();
         ensureShaders(l, w, h);
         int a = Math.max(0, Math.min(255, alpha255));
+        float glow = YfeeLook.effect("cosmic_glow", 70), border = YfeeLook.effect("cosmic_border", 75);
 
         // свечение под пузырём
-        if (l.glowWidth > 0 && (l.glowColor >>> 24) > 0) {
+        if (glow > 0 && l.glowWidth > 0 && (l.glowColor >>> 24) > 0) {
             l.stroke.setStyle(Paint.Style.STROKE);
             l.stroke.setShader(null);
             for (int i = 3; i >= 1; i--) {
-                int ga = (int) ((l.glowColor >>> 24) * a / 255f / (i * 1.6f));
+                int ga = (int) ((l.glowColor >>> 24) * a / 255f * glow / (i * 1.6f));
                 l.stroke.setColor((l.glowColor & 0xFFFFFF) | (Math.max(0, Math.min(255, ga)) << 24));
                 l.stroke.setStrokeWidth(AndroidUtilities.dp(l.glowWidth) * i / 3f * 2f);
                 canvas.drawPath(path, l.stroke);
@@ -397,7 +399,7 @@ public class YfeeBubbleSkin {
         if (l.image != null && !l.image.isRecycled()) {
             l.paint.setShader(null);
             l.paint.setFilterBitmap(true);
-            l.paint.setAlpha((int) (a * l.imageAlpha));
+            l.paint.setAlpha((int) (a * l.imageAlpha * YfeeLook.effect("cosmic_texture", 85)));
             l.paint.setColorFilter(l.tint == null ? null : new PorterDuffColorFilter(l.tint, PorterDuff.Mode.SRC_ATOP));
             int bw = l.image.getWidth(), bh = l.image.getHeight();
             if ("nine".equals(l.imageMode)) {
@@ -433,6 +435,12 @@ public class YfeeBubbleSkin {
             l.paint.setColorFilter(null);
         }
 
+        // A darker incoming surface keeps text readable. @yfeeeee
+        if (!out && "kosmos".equals(s.id)) {
+            l.paint.setShader(null);
+            l.paint.setColor((Math.round(a * .20f) << 24) | 0x08070b);
+            canvas.drawRect(0, 0, w, h, l.paint);
+        }
         // выделение
         if (selected && (l.selectedOverlay >>> 24) > 0) {
             l.paint.setShader(null);
@@ -442,18 +450,18 @@ public class YfeeBubbleSkin {
         canvas.restore();
 
         // рамка
-        if (l.borderWidth > 0 && l.borderColors != null) {
+        if (border > 0 && l.borderWidth > 0 && l.borderColors != null) {
             canvas.save();
             canvas.translate(bounds.left, bounds.top);
             l.stroke.setStyle(Paint.Style.STROKE);
             l.stroke.setStrokeWidth(AndroidUtilities.dp(l.borderWidth));
             if (l.borderShader != null) {
                 l.stroke.setShader(l.borderShader);
-                l.stroke.setAlpha(a);
+                l.stroke.setAlpha(Math.round(a * border));
             } else {
                 l.stroke.setShader(null);
                 int c = l.borderColors[0];
-                l.stroke.setColor((c & 0xFFFFFF) | (((c >>> 24) * a / 255) << 24));
+                l.stroke.setColor((c & 0xFFFFFF) | (Math.round((c >>> 24) * a / 255f * border) << 24));
             }
             android.graphics.Matrix m = new android.graphics.Matrix();
             Path moved = new Path();
