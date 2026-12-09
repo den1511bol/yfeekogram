@@ -1,0 +1,56 @@
+{
+  "name": "Тёмный Плутон",
+  "author": "@yfeeeee",
+  "out": {
+    "fill": {
+      "colors": [
+        "#40121e",
+        "#240c16"
+      ],
+      "angle": 90
+    },
+    "border": {
+      "width": 0.8,
+      "colors": [
+        "#9d2a41",
+        "#5b1829"
+      ],
+      "angle": 35
+    },
+    "glow": {
+      "width": 1,
+      "color": "#e0192b16"
+    },
+    "radius": {
+      "big": 6,
+      "near": 2
+    },
+    "selectedOverlay": "#ffffff18"
+  },
+  "in": {
+    "fill": {
+      "colors": [
+        "#1c2029",
+        "#14171e"
+      ],
+      "angle": 90
+    },
+    "border": {
+      "width": 0.7,
+      "colors": [
+        "#424954",
+        "#29303a"
+      ],
+      "angle": 35
+    },
+    "glow": {
+      "width": 1,
+      "color": "#6a7c9212"
+    },
+    "radius": {
+      "big": 6,
+      "near": 2
+    },
+    "selectedOverlay": "#ffffff18"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Корабль",
+  "author": "@yfeeeee",
+  "out": {
+    "fill": {
+      "colors": [
+        "#64182b",
+        "#3b111c",
+        "#49141f"
+      ],
+      "angle": 115
+    },
+    "border": {
+      "width": 1,
+      "colors": [
+        "#d75b6c",
+        "#51202f",
+        "#a8394e"
+      ],
+      "angle": 35
+    },
+    "glow": {
+      "width": 2,
+      "color": "#e0192b24"
+    },
+    "radius": {
+      "big": 5,
+      "near": 1
+    },
+    "selectedOverlay": "#ffffff18",
+    "image": {
+      "file": "out.png",
+      "mode": "cover",
+      "alpha": 0.3
+    }
+  },
+  "in": {
+    "fill": {
+      "colors": [
+        "#29313c",
+        "#161c26",
+        "#202731"
+      ],
+      "angle": 115
+    },
+    "border": {
+      "width": 0.8,
+      "colors": [
+        "#8592a4",
+        "#394651",
+        "#556579"
+      ],
+      "angle": 35
+    },
+    "glow": {
+      "width": 1,
+      "color": "#748ca21a"
+    },
+    "radius": {
+      "big": 5,
+      "near": 1
+    },
+    "selectedOverlay": "#ffffff18",
+    "image": {
+      "file": "in.png",
+      "mode": "cover",
+      "alpha": 0.3
+    }
+  }
+}

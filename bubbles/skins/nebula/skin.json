@@ -1,0 +1,70 @@
+{
+  "name": "Туманность",
+  "author": "@yfeeeee",
+  "out": {
+    "fill": {
+      "colors": [
+        "#6f1c38",
+        "#481630",
+        "#35142c"
+      ],
+      "angle": 35
+    },
+    "border": {
+      "width": 1,
+      "colors": [
+        "#e85c75",
+        "#9e3758",
+        "#73335f"
+      ],
+      "angle": 35
+    },
+    "glow": {
+      "width": 3,
+      "color": "#e0192b35"
+    },
+    "radius": {
+      "big": 8,
+      "near": 2
+    },
+    "selectedOverlay": "#ffffff18",
+    "image": {
+      "file": "out.png",
+      "mode": "cover",
+      "alpha": 0.3
+    }
+  },
+  "in": {
+    "fill": {
+      "colors": [
+        "#243044",
+        "#211c33",
+        "#171724"
+      ],
+      "angle": 40
+    },
+    "border": {
+      "width": 0.8,
+      "colors": [
+        "#677b9d",
+        "#4b4c77",
+        "#46405f"
+      ],
+      "angle": 35
+    },
+    "glow": {
+      "width": 2,
+      "color": "#7779bd20"
+    },
+    "radius": {
+      "big": 8,
+      "near": 2
+    },
+    "selectedOverlay": "#ffffff18",
+    "image": {
+      "file": "in.png",
+      "mode": "cover",
+      "alpha": 0.3
+    }
+  }
+}
