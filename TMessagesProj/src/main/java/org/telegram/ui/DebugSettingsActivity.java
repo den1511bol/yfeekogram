@@ -145,7 +145,7 @@ public class DebugSettingsActivity extends UniversalFragment {
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
-        items.add(UItem.asHeader("Contacts and chats"));
+        items.add(UItem.asHeader("Контакты и чаты"));
         items.add(UItem.asButton(ID_IMPORT_CONTACTS, getString(R.string.DebugMenuImportContacts)));
         items.add(UItem.asButton(ID_RELOAD_CONTACTS, getString(R.string.DebugMenuReloadContacts)));
         items.add(UItem.asButton(ID_RESET_CONTACTS, getString(R.string.DebugMenuResetContacts)));
@@ -153,26 +153,26 @@ public class DebugSettingsActivity extends UniversalFragment {
         items.add(UItem.asButton(ID_READ_ALL_DIALOGS, getString(R.string.DebugMenuReadAllDialogs)));
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asHeader("Data"));
+        items.add(UItem.asHeader("Данные"));
         items.add(UItem.asButton(ID_CLEAR_MEDIA_CACHE, getString(R.string.DebugMenuClearMediaCache)));
-        items.add(UItem.asButton(ID_FORGET_HINTS, "Forget all hints"));
-        items.add(UItem.asButton(ID_RELOAD_APP_CONFIG, "Reload app config"));
+        items.add(UItem.asButton(ID_FORGET_HINTS, "Забыть все подсказки"));
+        items.add(UItem.asButton(ID_RELOAD_APP_CONFIG, "Перезагрузить конфиг приложения"));
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asButton(ID_SHOW_MIGRATION_HINT, "Show database migration hint"));
-            items.add(UItem.asButton(ID_RESET_SUGGESTIONS, "Reset suggestions"));
-            items.add(UItem.asButton(ID_REMOVE_PREMIUM_SUGGESTIONS, "Force remove premium suggestions"));
-            items.add(UItem.asButton(ID_UPDATE_ATTACH_BOTS, "Update Attach Bots"));
+            items.add(UItem.asButton(ID_SHOW_MIGRATION_HINT, "Показать подсказку о миграции базы"));
+            items.add(UItem.asButton(ID_RESET_SUGGESTIONS, "Сбросить предложения"));
+            items.add(UItem.asButton(ID_REMOVE_PREMIUM_SUGGESTIONS, "Принудительно убрать предложения Premium"));
+            items.add(UItem.asButton(ID_UPDATE_ATTACH_BOTS, "Обновить ботов во вложениях"));
         }
         if (BuildVars.DEBUG_VERSION) {
-            items.add(UItem.asButton(ID_CLEAR_MINIAPPS, "Clear Mini Apps Permissions and Files"));
+            items.add(UItem.asButton(ID_CLEAR_MINIAPPS, "Очистить права и файлы мини-приложений"));
         }
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asButton(ID_CLEAR_LOGIN_TOKENS, "Clear all login tokens"));
-            items.add(UItem.asButton(ID_CLEAR_WIDGET_HEIGHTS, "Clear widget heights"));
+            items.add(UItem.asButton(ID_CLEAR_LOGIN_TOKENS, "Очистить все токены входа"));
+            items.add(UItem.asButton(ID_CLEAR_WIDGET_HEIGHTS, "Сбросить высоты виджетов"));
         }
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asHeader("App"));
+        items.add(UItem.asHeader("Приложение"));
         if (!BuildVars.DEBUG_VERSION) {
             items.add(UItem.asCheck(ID_LOGS, getString(R.string.DebugMenuEnableLogs)).setChecked(BuildVars.LOGS_ENABLED));
         }
@@ -180,56 +180,56 @@ public class DebugSettingsActivity extends UniversalFragment {
             items.add(UItem.asButton(ID_CHECK_APP_UPDATE, getString(R.string.DebugMenuCheckAppUpdate)));
         }
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asButton(ID_CLEAN_APP_UPDATE, "Clean app update"));
-            items.add(UItem.asButton(ID_SHARE_DEVICE_INFO, "Share device info"));
-            items.add(UItem.asButton(ID_PERFORMANCE_CLASS, "Force performance class"));
+            items.add(UItem.asButton(ID_CLEAN_APP_UPDATE, "Очистить обновление приложения"));
+            items.add(UItem.asButton(ID_SHARE_DEVICE_INFO, "Поделиться данными устройства"));
+            items.add(UItem.asButton(ID_PERFORMANCE_CLASS, "Принудительный класс производительности"));
         }
-        items.add(UItem.asButton(ID_MEMORY_DUMP, "Make Memory Dump"));
+        items.add(UItem.asButton(ID_MEMORY_DUMP, "Снять дамп памяти"));
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
             items.add(UItem.asCheck(ID_FLOATING_DEBUG, getString(R.string.FloatingDebugEnable)).setChecked(SharedConfig.isFloatingDebugActive));
         }
-        items.add(UItem.asCheck(ID_EXPERIMENTAL, "Experimental settings").setChecked(SharedSettings.experimentalSettingsAllowed.get()));
+        items.add(UItem.asCheck(ID_EXPERIMENTAL, "Экспериментальные настройки").setChecked(SharedSettings.experimentalSettingsAllowed.get()));
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asHeader("Interface"));
+        items.add(UItem.asHeader("Интерфейс"));
         if (AndroidUtilities.isTabletInternal() && BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asCheck(ID_TABLET_MODE, "Tablet mode").setChecked(!SharedConfig.forceDisableTabletMode));
+            items.add(UItem.asCheck(ID_TABLET_MODE, "Планшетный режим").setChecked(!SharedConfig.forceDisableTabletMode));
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             items.add(UItem.asCheck(ID_SYSTEM_BOLD_FONT, getString(R.string.DebugMenuUseSystemBoldFont)).setChecked(SharedConfig.useSystemBoldFont));
         }
         if (SharedConfig.canBlurChat() && Build.VERSION.SDK_INT >= 31) {
-            items.add(UItem.asCheck(ID_NEW_BLUR, "New GPU blur").setChecked(SharedConfig.useNewBlur));
+            items.add(UItem.asCheck(ID_NEW_BLUR, "Новое размытие на GPU").setChecked(SharedConfig.useNewBlur));
         }
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asCheck(ID_PHOTOVIEWER_BLUR, "Blur in photoviewer").setChecked(SharedConfig.photoViewerBlur));
+            items.add(UItem.asCheck(ID_PHOTOVIEWER_BLUR, "Размытие в просмотрщике фото").setChecked(SharedConfig.photoViewerBlur));
         }
-        items.add(UItem.asCheck(ID_FORCE_FORUM_TABS, "Force Forum Tabs").setChecked(SharedConfig.forceForumTabs));
-        items.add(UItem.asCheck(ID_FRAME_METRICS, "Frame metrics").setChecked(SharedConfig.frameMetricsEnabled));
+        items.add(UItem.asCheck(ID_FORCE_FORUM_TABS, "Принудительные вкладки форумов").setChecked(SharedConfig.forceForumTabs));
+        items.add(UItem.asCheck(ID_FRAME_METRICS, "Метрики кадров").setChecked(SharedConfig.frameMetricsEnabled));
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asCheck(ID_VIEW_METRICS, "Debug view metrics").setChecked(SharedConfig.debugViewMetrics));
-            items.add(UItem.asCheck(ID_WIDGET_STATIC_LAYERS, "Widget static layers").setChecked(SharedConfig.widgetStaticLayers));
+            items.add(UItem.asCheck(ID_VIEW_METRICS, "Отладочные метрики вью").setChecked(SharedConfig.debugViewMetrics));
+            items.add(UItem.asCheck(ID_WIDGET_STATIC_LAYERS, "Статичные слои виджетов").setChecked(SharedConfig.widgetStaticLayers));
         }
         items.add(UItem.asCheck(ID_COMPACT_MODE, getString(R.string.CompactMode)).setChecked(SharedConfig.compactMode));
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asHeader("Camera and media"));
+        items.add(UItem.asHeader("Камера и медиа"));
         items.add(UItem.asCheck(ID_INAPP_CAMERA, getString(R.string.DebugMenuEnableCamera)).setChecked(SharedConfig.inappCamera));
         items.add(UItem.asCheck(ID_DUAL_CAMERA, getString(R.string.DebugMenuDualOn)).setChecked(DualCameraView.dualAvailableStatic(getContext())));
         if (BuildVars.DEBUG_VERSION) {
-            items.add(UItem.asCheck(ID_SURFACE_IN_STORIES, "SurfaceView in stories").setChecked(SharedConfig.useSurfaceInStories));
+            items.add(UItem.asCheck(ID_SURFACE_IN_STORIES, "SurfaceView в историях").setChecked(SharedConfig.useSurfaceInStories));
         }
-        items.add(UItem.asCheck(ID_VIDEO_QUALITIES, "Video qualities debug").setChecked(SharedConfig.debugVideoQualities));
+        items.add(UItem.asCheck(ID_VIDEO_QUALITIES, "Отладка качеств видео").setChecked(SharedConfig.debugVideoQualities));
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asHeader("Calls"));
+        items.add(UItem.asHeader("Звонки"));
         items.add(UItem.asButton(ID_CALL_SETTINGS, getString(R.string.DebugMenuCallSettings)));
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asCheck(ID_VOIP_AUDIO_EFFECTS, "VoIP audio effects").setChecked(!SharedConfig.disableVoiceAudioEffects));
+            items.add(UItem.asCheck(ID_VOIP_AUDIO_EFFECTS, "Аудиоэффекты VoIP").setChecked(!SharedConfig.disableVoiceAudioEffects));
             final String audioDeviceOverride = CallAudioDevice.getDebugOverride();
-            items.add(UItem.asButton(ID_CALL_AUDIO_DEVICE, "Call audio device", TextUtils.isEmpty(audioDeviceOverride) ? "server: " + CallAudioDevice.getModeName(currentAccount) : audioDeviceOverride));
+            items.add(UItem.asButton(ID_CALL_AUDIO_DEVICE, "Аудиоустройство звонка", TextUtils.isEmpty(audioDeviceOverride) ? "server: " + CallAudioDevice.getModeName(currentAccount) : audioDeviceOverride));
             final String groupEngineOverride = GroupCallEngine.getDebugOverride();
-            items.add(UItem.asButton(ID_GROUP_CALL_ENGINE, "Group call engine", TextUtils.isEmpty(groupEngineOverride) ? "server: " + GroupCallEngine.getName(currentAccount) : groupEngineOverride));
+            items.add(UItem.asButton(ID_GROUP_CALL_ENGINE, "Движок групповых звонков", TextUtils.isEmpty(groupEngineOverride) ? "server: " + GroupCallEngine.getName(currentAccount) : groupEngineOverride));
         }
         items.add(UItem.asShadow(null));
 
@@ -239,8 +239,8 @@ public class DebugSettingsActivity extends UniversalFragment {
         }
         items.add(UItem.asButton(ID_CLEAR_WEBVIEW_COOKIES, getString(R.string.DebugMenuClearWebViewCookies)));
         items.add(UItem.asCheck(ID_WEBVIEW_DEBUG, getString(R.string.DebugMenuEnableWebViewDebug)).setChecked(SharedConfig.debugWebView));
-        items.add(UItem.asCheck(ID_BROWSER_COLORS, "Adaptive browser colors").setChecked(SharedConfig.adaptableColorInBrowser));
-        items.add(UItem.asCheck(ID_INVOICE_PAYMENT, "Invoice Payment").setChecked(SharedConfig.payByInvoice));
+        items.add(UItem.asCheck(ID_BROWSER_COLORS, "Адаптивные цвета браузера").setChecked(SharedConfig.adaptableColorInBrowser));
+        items.add(UItem.asCheck(ID_INVOICE_PAYMENT, "Оплата счетов").setChecked(SharedConfig.payByInvoice));
         items.add(UItem.asShadow(null));
     }
 
@@ -477,7 +477,7 @@ public class DebugSettingsActivity extends UniversalFragment {
                 for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
                     if (UserConfig.getInstance(a).isClientActivated()) MessagesStorage.getInstance(a).clearWidgetHeights();
                 }
-                BulletinFactory.of(this).createSimpleBulletin(R.raw.done, "Widget heights cleared").show();
+                BulletinFactory.of(this).createSimpleBulletin(R.raw.done, "Высоты виджетов сброшены").show();
                 break;
             case ID_WIDGET_STATIC_LAYERS:
                 // Frames drawn from now on follow it; one already in a layer keeps it until the next frame.
@@ -549,7 +549,7 @@ public class DebugSettingsActivity extends UniversalFragment {
 
     private void showPerformanceClassDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
-        builder.setTitle("Force performance class");
+        builder.setTitle("Принудительный класс производительности");
         int currentClass = SharedConfig.getDevicePerformanceClass();
         int trueClass = SharedConfig.measureDevicePerformanceClass();
         builder.setItems(new CharSequence[]{
