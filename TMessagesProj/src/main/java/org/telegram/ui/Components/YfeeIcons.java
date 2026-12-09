@@ -90,6 +90,19 @@ public final class YfeeIcons {
         if (id == R.drawable.outline_profile_edit_24) return R.drawable.yfee_smooth_outline_profile_edit_24;
         if (id == R.drawable.filled_profile_settings) return R.drawable.yfee_smooth_filled_profile_settings;
         if (id == R.drawable.outline_profile_settings) return R.drawable.yfee_smooth_outline_profile_settings;
+        if (id == R.drawable.msg_pin) return R.drawable.yfee_smooth_msg_pin;
+        if (id == R.drawable.msg_unpin) return R.drawable.yfee_smooth_msg_unpin;
+        if (id == R.drawable.msg_mute) return R.drawable.yfee_smooth_msg_mute;
+        if (id == R.drawable.msg_unmute) return R.drawable.yfee_smooth_msg_unmute;
+        if (id == R.drawable.msg_select) return R.drawable.yfee_smooth_msg_select;
+        if (id == R.drawable.msg_report) return R.drawable.yfee_smooth_msg_report;
+        if (id == R.drawable.msg_link) return R.drawable.yfee_smooth_msg_link;
+        if (id == R.drawable.msg_share) return R.drawable.yfee_smooth_msg_share;
+        if (id == R.drawable.msg_download) return R.drawable.yfee_smooth_msg_download;
+        if (id == R.drawable.msg_info) return R.drawable.yfee_smooth_msg_info;
+        if (id == R.drawable.msg_block) return R.drawable.yfee_smooth_msg_block;
+        if (id == R.drawable.msg_block2) return R.drawable.yfee_smooth_msg_block2;
+        if (id == R.drawable.msg_saved) return R.drawable.yfee_smooth_msg_saved;
         return id;
     }
 }
