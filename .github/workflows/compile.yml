@@ -25,4 +25,4 @@ jobs:
         env:
           TG_API_ID: "1"
           TG_API_HASH: "check"
-        run: ./gradlew --no-daemon --continue :TMessagesProj_App:compileAfatDebugJavaWithJavac 2>&1 | tail -150
+        run: ./gradlew --no-daemon -PyfeeArm64Only=true --continue :TMessagesProj_App:compileAfatDebugJavaWithJavac 2>&1 | tail -150

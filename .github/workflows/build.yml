@@ -31,16 +31,11 @@ jobs:
           "$SDKM" --install "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
       - name: ccache
         run: sudo apt-get install -y ccache >/dev/null
-      - uses: actions/cache@v4
-        with:
-          path: ~/.ccache
-          key: ccache-${{ runner.os }}-${{ github.run_id }}
-          restore-keys: ccache-${{ runner.os }}-
       - name: Настройка ccache
         run: |
           echo "YFEE_CCACHE=1" >> "$GITHUB_ENV"
           echo "CCACHE_DIR=$HOME/.ccache" >> "$GITHUB_ENV"
-          echo "CCACHE_MAXSIZE=3G" >> "$GITHUB_ENV"
+          echo "CCACHE_MAXSIZE=4G" >> "$GITHUB_ENV"
           echo "CCACHE_COMPILERCHECK=content" >> "$GITHUB_ENV"
           echo "CCACHE_BASEDIR=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
@@ -57,6 +52,18 @@ jobs:
           else
             echo "::warning::Секретов нет: сборка для проверки, без своих ключей, войти в аккаунт нельзя"
           fi
+      # Cache native compiler objects only; never cache the signed APK or signing files.
+      - name: Ключ кэша C++
+        id: native-key
+        run: echo "tree=$(git rev-parse HEAD:TMessagesProj/jni)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: ccache-v2-${{ runner.os }}-${{ runner.arch }}-ndk27.2.12479018-cmake3.22.1-arm64-${{ env.SIGNED == '1' && 'release' || 'debug' }}-${{ steps.native-key.outputs.tree }}-${{ hashFiles('TMessagesProj/build.gradle', 'TMessagesProj_App/build.gradle', 'gradle/wrapper/gradle-wrapper.properties', 'build.gradle', 'settings.gradle') }}
+          restore-keys: |
+            ccache-v2-${{ runner.os }}-${{ runner.arch }}-ndk27.2.12479018-cmake3.22.1-arm64-${{ env.SIGNED == '1' && 'release' || 'debug' }}-
+      - name: Обнулить счётчики ccache
+        run: ccache --zero-stats
       - name: Сборка
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
@@ -66,7 +73,28 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           if [ "$SIGNED" = 1 ]; then T=:TMessagesProj_App:assembleAfatRelease; else T=:TMessagesProj_App:assembleAfatDebug; fi
-          ./gradlew --no-daemon $T
+          ./gradlew --no-daemon -PyfeeArm64Only=true $T
+      - name: Статистика кэша C++
+        if: always()
+        run: |
+          if command -v ccache >/dev/null; then ccache --show-stats; fi
+      - name: Проверить архитектуру APK
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          apks = list(Path("TMessagesProj_App/build/outputs/apk/afat").rglob("*.apk"))
+          if not apks:
+              raise SystemExit("APK not found")
+          for apk in apks:
+              with ZipFile(apk) as z:
+                  libs = {n for n in z.namelist() if n.startswith("lib/") and n.endswith(".so")}
+              abis = {n.split("/")[1] for n in libs}
+              required = {"lib/arm64-v8a/libtmessages.49.so", "lib/arm64-v8a/libtwidget.so"}
+              if abis != {"arm64-v8a"} or not required.issubset(libs):
+                  raise SystemExit(f"{apk}: unexpected ABI {abis} or missing native libraries {required - libs}")
+              print(f"{apk}: arm64-v8a OK, {len(libs)} native libraries")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: yfee-telegram-apk
