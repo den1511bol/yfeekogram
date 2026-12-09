@@ -3042,7 +3042,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             cameraDrawable = getResources().getDrawable(YfeeIcons.resolve(R.drawable.input_video_pressed)).mutate();
             ThemeBind.drawableColorFilter(this, cameraDrawable, Theme.key_chat_messagePanelVoicePressed, ChatActivityEnterView.this.resourcesProvider, PorterDuff.Mode.MULTIPLY);
 
-            sendDrawable = getResources().getDrawable(R.drawable.send_plane_24).mutate(); // [DICTATION] = the native send button's glyph
+            sendDrawable = getResources().getDrawable(YfeeIcons.resolve(R.drawable.send_plane_24)).mutate(); // [DICTATION] = the native send button's glyph
             ThemeBind.drawableColorFilter(this, sendDrawable, Theme.key_chat_messagePanelVoicePressed, ChatActivityEnterView.this.resourcesProvider, PorterDuff.Mode.MULTIPLY);
 
             micOutline = getResources().getDrawable(YfeeIcons.resolve(R.drawable.input_mic)).mutate();
@@ -4175,7 +4175,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
             if (chatMode != ChatActivity.MODE_WELCOME_MESSAGES) {
                 notifyButton = new ImageView(context);
-                notifySilentDrawable = new CrossOutDrawable(context, R.drawable.input_notify_on, Theme.key_glass_defaultIcon);
+                notifySilentDrawable = new CrossOutDrawable(context, YfeeIcons.resolve(R.drawable.input_notify_on), Theme.key_glass_defaultIcon);
                 notifyButton.setImageDrawable(notifySilentDrawable);
                 notifySilentDrawable.setCrossOut(silent, false);
                 notifyButton.setContentDescription(silent ? getString("AccDescrChanSilentOn", R.string.AccDescrChanSilentOn) : getString("AccDescrChanSilentOff", R.string.AccDescrChanSilentOff));
@@ -4190,7 +4190,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                         if (fragment == null) return;
                         silent = !silent;
                         if (notifySilentDrawable == null) {
-                            notifySilentDrawable = new CrossOutDrawable(context, R.drawable.input_notify_on, Theme.key_glass_defaultIcon);
+                            notifySilentDrawable = new CrossOutDrawable(context, YfeeIcons.resolve(R.drawable.input_notify_on), Theme.key_glass_defaultIcon);
                         }
                         notifySilentDrawable.setCrossOut(silent, true);
                         notifyButton.setImageDrawable(notifySilentDrawable);
@@ -4863,7 +4863,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             public void draw(@NonNull Canvas canvas) {
                 if (dictHold()) { // [DICT-HOLD] the dictation button's own glyph (round video, where allowed: the camera)
                     if (dictHoldIcon == null) {
-                        dictHoldIcon = getResources().getDrawable(R.drawable.input_dictation).mutate();
+                        dictHoldIcon = getResources().getDrawable(YfeeIcons.resolve(R.drawable.input_dictation)).mutate();
                         dictHoldIcon.setColorFilter(new PorterDuffColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN));
                     }
                     final int cx = getMeasuredWidth() / 2, cy = getMeasuredHeight() / 2, h = dp(12);
@@ -5117,8 +5117,8 @@ public class ChatActivityEnterView extends FrameLayout implements
             return;
         }
 
-        final Drawable drawable1 = getContext().getResources().getDrawable(R.drawable.input_calendar1).mutate();
-        final Drawable drawable2 = getContext().getResources().getDrawable(R.drawable.input_calendar2).mutate();
+        final Drawable drawable1 = getContext().getResources().getDrawable(YfeeIcons.resolve(R.drawable.input_calendar1)).mutate();
+        final Drawable drawable2 = getContext().getResources().getDrawable(YfeeIcons.resolve(R.drawable.input_calendar2)).mutate();
         ThemeBind.drawableColorFilter(this, drawable1, Theme.key_glass_defaultIcon, resourcesProvider, PorterDuff.Mode.MULTIPLY);
         ThemeBind.drawableColorFilter(this, drawable2, Theme.key_chat_recordedVoiceDot, resourcesProvider, PorterDuff.Mode.MULTIPLY);
         CombinedDrawable combinedDrawable = new CombinedDrawable(drawable1, drawable2);
@@ -5181,7 +5181,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                 }
             }
         };
-        giftButton.setImageResource(R.drawable.msg_input_gift);
+        giftButton.setImageResource(YfeeIcons.resolve(R.drawable.msg_input_gift));
         ThemeBind.colorFilter(giftButton, Theme.key_glass_defaultIcon, resourcesProvider, PorterDuff.Mode.MULTIPLY);
         giftButton.setVisibility(GONE);
         giftButton.setContentDescription(getString(R.string.GiftPremium));
@@ -15824,7 +15824,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             if (notifyButton != null) {
                 notifyVisible = canWriteToChannel;
                 if (notifySilentDrawable == null) {
-                    notifySilentDrawable = new CrossOutDrawable(getContext(), R.drawable.input_notify_on, Theme.key_glass_defaultIcon);
+                    notifySilentDrawable = new CrossOutDrawable(getContext(), YfeeIcons.resolve(R.drawable.input_notify_on), Theme.key_glass_defaultIcon);
                 }
                 notifySilentDrawable.setCrossOut(silent, false);
                 notifyButton.setImageDrawable(notifySilentDrawable);
@@ -19920,6 +19920,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         }
 
         private boolean isNewDesignSendButton;
+        private int resolvedSendIcon;
 
         public SendButton(Context context, int resId, Theme.ResourcesProvider resourcesProvider, boolean isNewDesignSendButton) {
             super(context);
@@ -19936,9 +19937,10 @@ public class ChatActivityEnterView extends FrameLayout implements
             priceText.setCallback(this);
             priceText.setOverrideFullWidth(AndroidUtilities.displaySize.x);
 
-            drawable = context.getResources().getDrawable(resId).mutate();
-            inactiveDrawable = context.getResources().getDrawable(resId).mutate();
-            drawableInverse = context.getResources().getDrawable(resId).mutate();
+            resolvedSendIcon = YfeeIcons.resolve(resId);
+            drawable = context.getResources().getDrawable(resolvedSendIcon).mutate();
+            inactiveDrawable = context.getResources().getDrawable(resolvedSendIcon).mutate();
+            drawableInverse = context.getResources().getDrawable(resolvedSendIcon).mutate();
             emojiDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(this, dp(14));
 
             loadingPaint.setStyle(Paint.Style.STROKE);
@@ -19963,11 +19965,14 @@ public class ChatActivityEnterView extends FrameLayout implements
         }
 
         public void setResourceId(int resId) {
-            if (this.resId != resId) {
+            final int resolved = YfeeIcons.resolve(resId);
+            if (this.resId != resId || resolvedSendIcon != resolved) {
                 this.resId = resId;
-                drawable = getContext().getResources().getDrawable(resId).mutate();
-                inactiveDrawable = getContext().getResources().getDrawable(resId).mutate();
-                drawableInverse = getContext().getResources().getDrawable(resId).mutate();
+                resolvedSendIcon = resolved;
+                drawable = getContext().getResources().getDrawable(resolved).mutate();
+                inactiveDrawable = getContext().getResources().getDrawable(resolved).mutate();
+                drawableInverse = getContext().getResources().getDrawable(resolved).mutate();
+                drawableColor = inactiveDrawableColor = drawableInverseColor = 0;
                 invalidate();
             }
         }
@@ -20462,6 +20467,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         private int drawableColor, inactiveDrawableColor, drawableInverseColor;
 
         public void updateColors() {
+            setResourceId(resId);
             int color = isNewDesignSendButton ? Color.WHITE : Theme.getColor(Theme.key_chat_messagePanelSend, resourcesProvider);
             int c = Theme.getColor(Theme.key_glass_defaultIcon, resourcesProvider);
             int inverseColor = Theme.getColor(Theme.key_chat_messagePanelVoicePressed, resourcesProvider);

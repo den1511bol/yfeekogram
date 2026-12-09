@@ -285,6 +285,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
 
     @Override
     public void updateColors() {
+        if (tabAnimation != null && tabAnimationBot == null && yfeeTabIcon() != lastYfeeIcon) checkPlayAnimation(false);
         // every theme frame: applyColors allocates a color filter, so only when a color changed
         if (colorDefault != Theme.getColor(Theme.key_glass_tabUnselected, resourcesProvider) ||
             colorSelected != Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider) ||
@@ -321,6 +322,35 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
     private boolean iconAtRest;
     private boolean restingSelected;
 
+    // @yfeeeee: static, cohesive cosmic glyphs, while classic mode keeps Telegram's Lottie icons.
+    private int lastYfeeIcon;
+    private int yfeeTabIcon() {
+        if (tabAnimation == null || tabAnimationBot != null ||
+                !org.telegram.messenger.YfeeLook.cosmicEnabled() ||
+                !org.telegram.messenger.YfeeLook.getBool("cosmic_icons", true)) return 0;
+        switch (tabAnimation) {
+            case CONTACTS: return R.drawable.yfee_tab_contacts;
+            case NEWS: return R.drawable.yfee_tab_news;
+            case CALLS: return R.drawable.yfee_tab_calls;
+            case CHATS: return R.drawable.yfee_tab_chats;
+            case SETTINGS: return R.drawable.yfee_tab_settings;
+            case CHECKLIST: return R.drawable.yfee_tab_checklist;
+            case FILES: return R.drawable.yfee_tab_files;
+            case GALLERY: return R.drawable.yfee_tab_gallery;
+            case LOCATION: return R.drawable.yfee_tab_location;
+            case MUSIC: return R.drawable.yfee_tab_music;
+            case POLL: return R.drawable.yfee_tab_poll;
+            case STICKER: return R.drawable.yfee_tab_sticker;
+            case EMOJI: return R.drawable.yfee_tab_emoji;
+            case REPLIES: return R.drawable.yfee_tab_replies;
+            case LINK: return R.drawable.yfee_tab_link;
+            case ARTICLE: return R.drawable.yfee_tab_article;
+            case GIFT: return R.drawable.yfee_tab_gift;
+            case WALLET: return R.drawable.yfee_tab_wallet;
+            default: return 0;
+        }
+    }
+
     private void checkPlayAnimation(boolean animated) {
         final boolean isSelected = isSelectedAnimator.getValue();
 
@@ -354,6 +384,24 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
             return;
         }
 
+        final int yfeeIcon = yfeeTabIcon();
+        if (yfeeIcon != 0) {
+            if (lastYfeeIcon != yfeeIcon) {
+                imageView.clearAnimationDrawable();
+                imageView.setImageResource(yfeeIcon);
+                lastYfeeIcon = yfeeIcon;
+                lastIconAnimationRaw = 0;
+                iconAtRest = false;
+            }
+            applyColors();
+            return;
+        }
+        if (lastYfeeIcon != 0) {
+            lastYfeeIcon = 0;
+            imageView.clearAnimationDrawable();
+            lastIconAnimationRaw = 0;
+            iconAtRest = false;
+        }
         if (tabAnimation.iconStatic != -1) {
             imageView.setImageResource(tabAnimation.iconStatic);
             applyColors();
@@ -709,6 +757,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
 
     public void setTabAnimation(TabAnimation animation) {
         tabAnimation = animation;
+        lastYfeeIcon = 0;
         tabAnimationBot = null;
         lastIconAnimationRaw = 0;
         lastBotIconId = 0;

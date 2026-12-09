@@ -103,6 +103,27 @@ public final class YfeeIcons {
         if (id == R.drawable.msg_block) return R.drawable.yfee_smooth_msg_block;
         if (id == R.drawable.msg_block2) return R.drawable.yfee_smooth_msg_block2;
         if (id == R.drawable.msg_saved) return R.drawable.yfee_smooth_msg_saved;
+        if (id == R.drawable.send_plane_24) return R.drawable.yfee_smooth_send_plane_24;
+        if (id == R.drawable.input_done) return R.drawable.yfee_smooth_input_done;
+        if (id == R.drawable.input_schedule) return R.drawable.yfee_smooth_input_schedule;
+        if (id == R.drawable.input_calendar1) return R.drawable.yfee_smooth_input_calendar1;
+        if (id == R.drawable.input_calendar2) return R.drawable.yfee_smooth_input_calendar2;
+        if (id == R.drawable.input_notify_off) return R.drawable.yfee_smooth_input_notify_off;
+        if (id == R.drawable.input_notify_on) return R.drawable.yfee_smooth_input_notify_on;
+        if (id == R.drawable.input_dictation) return R.drawable.yfee_smooth_input_dictation;
+        if (id == R.drawable.msg_input_gift) return R.drawable.yfee_smooth_msg_input_gift;
+        if (id == R.drawable.msg_archive) return R.drawable.yfee_smooth_msg_archive;
+        if (id == R.drawable.msg_unarchive) return R.drawable.yfee_smooth_msg_unarchive;
+        if (id == R.drawable.msg_calendar2) return R.drawable.yfee_smooth_msg_calendar2;
+        if (id == R.drawable.msg_gallery) return R.drawable.yfee_smooth_msg_gallery;
+        if (id == R.drawable.msg_location) return R.drawable.yfee_smooth_msg_location;
+        if (id == R.drawable.msg_camera) return R.drawable.yfee_smooth_msg_camera;
+        if (id == R.drawable.msg_calls) return R.drawable.yfee_smooth_msg_calls;
+        if (id == R.drawable.msg_contacts) return R.drawable.yfee_smooth_msg_contacts;
+        if (id == R.drawable.msg_settings) return R.drawable.yfee_smooth_msg_settings;
+        if (id == R.drawable.menu_folder_add) return R.drawable.yfee_smooth_menu_folder_add;
+        if (id == R.drawable.menu_link_above) return R.drawable.yfee_smooth_menu_link_above;
+        if (id == R.drawable.menu_link_below) return R.drawable.yfee_smooth_menu_link_below;
         return id;
     }
 }
