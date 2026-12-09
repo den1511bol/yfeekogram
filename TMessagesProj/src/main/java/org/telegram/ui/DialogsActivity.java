@@ -3468,9 +3468,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 // a new drawable (also when the view is recreated after a theme switch made elsewhere): remember its tint, the
                 // theme hook only recolors when the color differs from the last one applied
                 logoDrawable.setColorFilter(lastLogoDrawableColor = getThemedColor(Theme.key_telegram_color_dialogsLogo), PorterDuff.Mode.MULTIPLY);
-                SpannableStringBuilder ssb = new SpannableStringBuilder("Yfeekogram"); // @yfeeeee: текстом, не картинкой Telegram
-                ssb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                // Original app emblem, not a redrawn Telegram logo. Keep the existing status drawable.
+                android.graphics.drawable.Drawable mark = context.getResources().getDrawable(R.drawable.yfee_icon_fg).mutate();
+                mark.setBounds(0, 0, dp(34), dp(34));
+                SpannableStringBuilder ssb = new SpannableStringBuilder("\uFFFC");
+                ssb.setSpan(new android.text.style.ImageSpan(mark, android.text.style.ImageSpan.ALIGN_BOTTOM),
+                        0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 actionBar.setTitle(ssb, statusDrawable);
+                if (actionBar.getTitleTextView() != null) actionBar.getTitleTextView().setContentDescription("Yfeekogram");
                 updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
             }
             if (folderId == 0) {
