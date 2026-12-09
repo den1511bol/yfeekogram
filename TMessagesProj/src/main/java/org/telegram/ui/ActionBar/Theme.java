@@ -3903,7 +3903,7 @@ public class Theme {
                 preferences.edit().putString("theme", "Yfeekogram").putString("nighttheme", "Yfeekogram")
                         .putInt("selectedAutoNightType", AUTO_NIGHT_TYPE_NONE).putBoolean("yfee_theme_v2", true).commit();
                 themeConfig.edit().remove("overrideThemeWallpaper").remove("selectedBackground2").remove("selectedBackgroundSlug").commit();
-                ApplicationLoader.applicationContext.getSharedPreferences("yfee_look", Activity.MODE_PRIVATE).edit().putBoolean("wall_plain", true).putString("c_wall", "#0c0607").putInt("pat_type", 13).commit();
+                ApplicationLoader.applicationContext.getSharedPreferences("yfee_look", Activity.MODE_PRIVATE).edit().putBoolean("wall_plain", true).putString("c_wall", "#0b0609").putInt("pat_type", 14).commit();
             }
 
             if (currentNightTheme != null && !themeConfig.contains("lastDarkTheme")) {
