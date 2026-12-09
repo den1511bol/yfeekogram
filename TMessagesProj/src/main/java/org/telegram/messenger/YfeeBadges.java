@@ -390,10 +390,8 @@ public class YfeeBadges {
         p.setShader(null);
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(Math.max(1f, size * 0.03f));
-        p.setColor(dev ? 0xCCFFD76B : 0x66FFFFFF);
-        if (dev) {
-            p.setStrokeWidth(Math.max(1.5f, size * 0.05f));
-        }
+        p.setColor(dev ? 0xE6FFD76B : 0xE6FF465D);
+        p.setStrokeWidth(Math.max(1f, size * 0.035f));
         canvas.drawRoundRect(r, rad, rad, p);
     }
 
@@ -432,7 +430,8 @@ public class YfeeBadges {
             float w = h;
             float baseTop = y - h * 0.86f;
             float left = x + h * 0.05f;
-            boolean anim = animate();
+            boolean anim = animate() && LiteMode.isEnabled(LiteMode.FLAG_PARTICLES)
+                    && (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled());
             double phase = anim ? (SystemClock.uptimeMillis() % 1800) / 1800.0 * Math.PI * 2 : 0;
             float pulse = anim ? (float) (0.55 + 0.45 * Math.sin(phase)) : 0.7f;
             // свечение
@@ -448,8 +447,8 @@ public class YfeeBadges {
                 canvas.drawText(label(number), left + w + h * 0.15f, y - h * 0.08f, text);
             }
             View v = view.get();
-            if (anim && v != null) {
-                v.postInvalidateOnAnimation();
+            if (anim && v != null && v.isShown() && v.isAttachedToWindow() && v.getWindowVisibility() == View.VISIBLE) {
+                v.postInvalidateDelayed(50);
             }
         }
     }
