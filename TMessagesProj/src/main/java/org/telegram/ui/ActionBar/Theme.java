@@ -2250,6 +2250,7 @@ public class Theme {
     public static Drawable calllog_msgCallDownGreenDrawable;
 
     public static Path[] chat_filePath = new Path[2];
+    public static Path[] chat_yfeePlugPath = new Path[2]; // @yfeeeee: значок файла плагина — угловатый корабль
     public static Path[] chat_updatePath = new Path[3];
     public static Drawable chat_flameIcon;
     public static Drawable chat_gifIcon;
@@ -8069,6 +8070,26 @@ public class Theme {
             rect.set(dp(5), dp(3), dp(5) + rad * 2, dp(3) + rad * 2);
             chat_filePath[0].arcTo(rect, 180, 90, false);
             chat_filePath[0].close();
+
+            chat_yfeePlugPath[0] = new Path();
+            chat_yfeePlugPath[0].moveTo(dp(13), dp(1.5f));
+            chat_yfeePlugPath[0].lineTo(dp(17), dp(7));
+            chat_yfeePlugPath[0].lineTo(dp(17), dp(15));
+            chat_yfeePlugPath[0].lineTo(dp(21.5f), dp(20));
+            chat_yfeePlugPath[0].lineTo(dp(21.5f), dp(23));
+            chat_yfeePlugPath[0].lineTo(dp(16), dp(20.5f));
+            chat_yfeePlugPath[0].lineTo(dp(10), dp(20.5f));
+            chat_yfeePlugPath[0].lineTo(dp(4.5f), dp(23));
+            chat_yfeePlugPath[0].lineTo(dp(4.5f), dp(20));
+            chat_yfeePlugPath[0].lineTo(dp(9), dp(15));
+            chat_yfeePlugPath[0].lineTo(dp(9), dp(7));
+            chat_yfeePlugPath[0].close();
+            chat_yfeePlugPath[1] = new Path();
+            chat_yfeePlugPath[1].moveTo(dp(13), dp(7.5f));
+            chat_yfeePlugPath[1].lineTo(dp(15), dp(10.5f));
+            chat_yfeePlugPath[1].lineTo(dp(13), dp(13.5f));
+            chat_yfeePlugPath[1].lineTo(dp(11), dp(10.5f));
+            chat_yfeePlugPath[1].close();
 
             chat_filePath[1] = new Path();
             chat_filePath[1].moveTo(dp(14), dp(5));

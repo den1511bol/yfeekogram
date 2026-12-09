@@ -36877,6 +36877,32 @@ public class ChatActivity extends BaseFragment implements
     }
 
     // @yfeeeee: правила призрака для этого чата: общий переключатель и исключения по видам действий
+    // @yfeeeee: установка плагина по нажатию на файл .yplug
+    private void yfeeAskInstallPlugin(final File file, final String name) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+        b.setTitle("Плагин Yfeekogram");
+        b.setMessage("Установить плагин «" + name + "»?\n\nПлагин выполняется с доступом приложения. Ставь только те, которым доверяешь.");
+        b.setPositiveButton("Установить", (d, w) -> new Thread(() -> {
+            String err;
+            try (java.io.FileInputStream in = new java.io.FileInputStream(file)) {
+                err = org.telegram.messenger.YfeePyHost.install(in, name);
+            } catch (Throwable t) {
+                err = String.valueOf(t);
+            }
+            final String fe = err == null ? "" : err;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (getParentActivity() != null) {
+                    android.widget.Toast.makeText(getParentActivity(), fe.isEmpty() ? "Плагин установлен и включён" : "Ошибка: " + fe, android.widget.Toast.LENGTH_LONG).show();
+                }
+            });
+        }).start());
+        b.setNegativeButton("Отмена", null);
+        showDialog(b.create());
+    }
+
     private void showYfeeGhostDialog() {
         if (getParentActivity() == null) {
             return;
@@ -43489,6 +43515,25 @@ public class ChatActivity extends BaseFragment implements
                     presentFragment(fragment);
                 }
             } else if (message.type == MessageObject.TYPE_FILE || message.type == MessageObject.TYPE_TEXT) {
+                if (message.getDocumentName().toLowerCase().endsWith(".yplug")) {
+                    File plug = null;
+                    if (message.messageOwner.attachPath != null && message.messageOwner.attachPath.length() != 0) {
+                        File f = new File(message.messageOwner.attachPath);
+                        if (f.exists()) {
+                            plug = f;
+                        }
+                    }
+                    if (plug == null) {
+                        File f = getFileLoader().getPathToMessage(message.messageOwner);
+                        if (f.exists()) {
+                            plug = f;
+                        }
+                    }
+                    if (plug != null) {
+                        yfeeAskInstallPlugin(plug, message.getDocumentName());
+                        return;
+                    }
+                }
                 if (message.getDocumentName().toLowerCase().endsWith("attheme")) {
                     File locFile = null;
                     if (message.messageOwner.attachPath != null && message.messageOwner.attachPath.length() != 0) {

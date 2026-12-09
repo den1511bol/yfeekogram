@@ -169,6 +169,9 @@ public class YfeePyHost implements NotificationCenter.NotificationCenterDelegate
     public static String install(InputStream in, String name) {
         try {
             String safe = name == null ? "plugin.py" : name.replaceAll("[^A-Za-z0-9._-]", "_");
+            if (safe.toLowerCase().endsWith(".yplug")) {
+                safe = safe.substring(0, safe.length() - 6) + ".py";
+            }
             if (!safe.endsWith(".py")) {
                 safe += ".py";
             }
