@@ -23,6 +23,7 @@ public class YfeePattern extends Drawable {
     public static final String[] SCALES = {"Мелкий", "Средний", "Крупный"};
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private int drawableAlpha = 255;
     private int builtVersion = -1;
     private boolean on;
     private BitmapShader shader;
@@ -38,7 +39,7 @@ public class YfeePattern extends Drawable {
     private final android.graphics.RectF artBounds = new android.graphics.RectF();
     private static final YfeePattern WALL = new YfeePattern();
 
-    /** Узор на прочих экранах (по умолчанию выключен): поверх содержимого. */
+    /** Узор на простых экранах: только в фоне, позади содержимого. @yfeeeee */
     public static void decorate(android.view.View view, boolean chat) {
         try {
             if (!chat && YfeeLook.otherPatterns() && view instanceof android.widget.FrameLayout && (view.getBackground() == null || view.getBackground() instanceof android.graphics.drawable.ColorDrawable && (((android.graphics.drawable.ColorDrawable)view.getBackground()).getColor() == org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_windowBackgroundGray) || ((android.graphics.drawable.ColorDrawable)view.getBackground()).getColor() == org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_windowBackgroundWhite)))) {
@@ -370,6 +371,20 @@ public class YfeePattern extends Drawable {
 
     @Override
     public void draw(@NonNull Canvas canvas) {
+        if (drawableAlpha == 0 || getBounds().isEmpty()) return;
+        final int save = canvas.save();
+        try {
+            canvas.clipRect(getBounds());
+            if (drawableAlpha < 255) {
+                canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, drawableAlpha);
+            }
+            drawPattern(canvas);
+        } finally {
+            canvas.restoreToCount(save);
+        }
+    }
+
+    private void drawPattern(Canvas canvas) {
         if (builtVersion != YfeeLook.patternVersion()) {
             rebuild();
         }
@@ -405,6 +420,16 @@ public class YfeePattern extends Drawable {
 
     @Override
     public void setAlpha(int alpha) {
+        final int next = Math.max(0, Math.min(255, alpha));
+        if (drawableAlpha != next) {
+            drawableAlpha = next;
+            invalidateSelf();
+        }
+    }
+
+    @Override
+    public int getAlpha() {
+        return drawableAlpha;
     }
 
     @Override

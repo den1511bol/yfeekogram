@@ -290,7 +290,13 @@ public abstract class BaseFragment {
 
     private View performCreateViewImpl(Context context) {
         final View view = createView(context);
-        org.telegram.ui.Components.YfeePattern.decorate(view, this instanceof org.telegram.ui.ChatActivity);
+        // @yfeeeee: chat and pager containers manage their own drawing order.
+        // In particular, never attach the opaque cosmic drawable to a nested dialog/pager root.
+        if (!(this instanceof org.telegram.ui.ChatActivity)
+                && !(this instanceof org.telegram.ui.DialogsActivity)
+                && !(this instanceof org.telegram.ui.ViewPagerActivity)) {
+            org.telegram.ui.Components.YfeePattern.decorate(view, false);
+        }
 
         final RecyclerListView listViewForGlass = getListViewForSimpleGlass();
         final SectionsScrollView scrollViewForGlass = getScrollViewForSimpleGlass();
