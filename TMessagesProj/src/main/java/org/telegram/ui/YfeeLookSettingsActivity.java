@@ -352,9 +352,11 @@ public class YfeeLookSettingsActivity extends BaseFragment {
             YfeeLook.setBool("pat_chat", !YfeeLook.getBool("pat_chat", true));
             adapter.notifyDataSetChanged();
         } else if (row == rowPatList) {
-            // @yfeeeee: temporarily unavailable; retain the saved user preference.
+            YfeeLook.setBool("pat_list", !YfeeLook.getBool("pat_list", true));
+            adapter.notifyDataSetChanged();
         } else if (row == rowPatOther) {
-            // @yfeeeee: temporarily unavailable; retain the saved user preference.
+            YfeeLook.setBool("pat_other", !YfeeLook.getBool("pat_other", true));
+            adapter.notifyDataSetChanged();
         } else if (row == rowBlocks) {
             YfeeLook.setBool("list_blocks", !YfeeLook.getBool("list_blocks", true));
             adapter.notifyDataSetChanged();
@@ -477,9 +479,9 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 } else if (position == rowCosmicPeer) {
                     c.setTextAndCheck("Цвет и узор профиля от владельца / NFT", YfeeLook.getBool("cosmic_peer_profile", true), true);
                 } else if (position == rowPatList) {
-                    c.setTextAndCheck("Узор списка — временно отключён", false, true);
+                    c.setTextAndCheck("Узор под списком чатов", YfeeLook.getBool("pat_list", true), true);
                 } else if (position == rowPatOther) {
-                    c.setTextAndCheck("Узор других экранов — временно отключён", false, true);
+                    c.setTextAndCheck("Узор на остальных экранах (профиль, настройки)", YfeeLook.getBool("pat_other", true), true);
                 } else if (position == rowBlocks) {
                     c.setTextAndCheck("Чаты блоками (карточки)", YfeeLook.listBlocks(), true);
                 } else if (position == rowPatAnim) {

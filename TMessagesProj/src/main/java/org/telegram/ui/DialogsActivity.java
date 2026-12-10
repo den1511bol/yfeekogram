@@ -1094,7 +1094,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             }
             updateContextViewPosition();
             updateStoriesViewAlpha(storiesAlpha);
-            // @yfeeeee: emergency b64: no custom wallpaper in dialog dispatch/blur passes.
             super.dispatchDraw(canvas);
             drawHeaderShadow(canvas, top + actionBarHeight);
 
@@ -3992,8 +3991,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         });
 
         ContentView contentView = new ContentView(context);
-        // @yfeeeee: use the native background layer, never paint over dialog children.
-        ThemeBind.backgroundColor(contentView, Theme.key_windowBackgroundWhite, getResourceProvider());
+        // @yfeeeee: native View background is drawn before onDraw/dispatchDraw, outside the list and blur passes.
+        contentView.setBackground(org.telegram.ui.Components.YfeePattern.asBackground(getThemedColor(Theme.key_windowBackgroundWhite)));
+        hasOwnBackground = true;
         fragmentView = contentView;
 
         final PointF tmpPoint = new PointF();
@@ -7053,6 +7053,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onResume() {
         super.onResume();
+        if (fragmentView != null && fragmentView.getBackground() instanceof org.telegram.ui.Components.YfeePattern) {
+            fragmentView.getBackground().invalidateSelf();
+        }
         listViewTick();
         if (dialogStoriesCell != null) {
             dialogStoriesCell.onResume();

@@ -290,8 +290,12 @@ public abstract class BaseFragment {
 
     private View performCreateViewImpl(Context context) {
         final View view = createView(context);
-        // @yfeeeee: temporarily disable generic fragment wallpaper injection after b63 regression.
-        // Chat wallpaper remains in the dedicated background view of SizeNotifierFrameLayout.
+        // @yfeeeee: only ordinary fragment roots; dialogs/pager/chat own their background layer.
+        if (!(this instanceof org.telegram.ui.ChatActivity)
+                && !(this instanceof org.telegram.ui.DialogsActivity)
+                && !(this instanceof org.telegram.ui.ViewPagerActivity)) {
+            org.telegram.ui.Components.YfeePattern.decorate(view, false);
+        }
 
         final RecyclerListView listViewForGlass = getListViewForSimpleGlass();
         final SectionsScrollView scrollViewForGlass = getScrollViewForSimpleGlass();

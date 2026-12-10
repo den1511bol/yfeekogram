@@ -34,6 +34,12 @@ public class YfeePattern extends Drawable {
     private boolean listBackground, otherBackground;
     private int otherBackgroundColorKey;
     private boolean shaderDrifting;
+    // @yfeeeee: render screen wallpapers into an isolated software bitmap, then composite once.
+    private Bitmap screenBitmap;
+    private final Paint screenPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
+    private int screenVersion = -1, screenColor, screenType = -1;
+    private boolean screenEnabled, screenWasMoving;
+    private final android.graphics.Rect screenBounds = new android.graphics.Rect();
     private static Bitmap cosmicTexture;
     private static boolean textureAttempted;
     private int artTintColor;
@@ -379,6 +385,10 @@ public class YfeePattern extends Drawable {
     @Override
     public void draw(@NonNull Canvas canvas) {
         if (drawableAlpha == 0 || getBounds().isEmpty()) return;
+        if (listBackground || otherBackground) {
+            drawScreenBackground(canvas);
+            return;
+        }
         final int save = canvas.save();
         try {
             canvas.clipRect(getBounds());
@@ -391,8 +401,66 @@ public class YfeePattern extends Drawable {
         }
     }
 
+    // Only the native View background receives the final bitmap. No render-node capture or
+    // mutable gradient/clip state from the wallpaper renderer leaks into the UI canvas.
+    private void drawScreenBackground(Canvas canvas) {
+        final android.graphics.Rect bounds = getBounds();
+        final int type = YfeeLook.patternType();
+        final boolean enabled = listBackground ? YfeeLook.getBool("pat_list", true) : YfeeLook.otherPatterns();
+        final int color = org.telegram.ui.ActionBar.Theme.getColor(otherBackground
+                ? otherBackgroundColorKey : org.telegram.ui.ActionBar.Theme.key_windowBackgroundWhite);
+        final boolean moving = enabled && type != 0 && (type == 14 ? animatedCosmos() :
+                type != 13 && YfeeLook.effect("cosmic_motion", 50) > 0
+                && YfeeLook.getBool("pat_anim", false)
+                && org.telegram.messenger.LiteMode.isEnabled(org.telegram.messenger.LiteMode.FLAG_CHAT_BACKGROUND)
+                && (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled()));
+        final int version = YfeeLook.patternVersion();
+        screenPaint.setShader(null);
+        if (!enabled || type == 0) {
+            unscheduleSelf(cosmicTick);
+            screenPaint.setColor(color);
+            screenPaint.setAlpha(drawableAlpha);
+            canvas.drawRect(bounds, screenPaint);
+            screenVersion = -1;
+            return;
+        }
+        final float scale = Math.min(1f, 1600f / Math.max(bounds.width(), bounds.height()));
+        final int w = Math.max(1, Math.round(bounds.width() * scale));
+        final int h = Math.max(1, Math.round(bounds.height() * scale));
+        if (screenBitmap == null || screenBitmap.getWidth() != w || screenBitmap.getHeight() != h) {
+            try {
+                screenBitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            } catch (OutOfMemoryError error) {
+                screenBitmap = null;
+                screenPaint.setColor(color);
+                screenPaint.setAlpha(drawableAlpha);
+                canvas.drawRect(bounds, screenPaint);
+                return;
+            }
+            screenVersion = -1;
+        }
+        if (moving || screenWasMoving || version != screenVersion || color != screenColor
+                || type != screenType || enabled != screenEnabled || !screenBounds.equals(bounds)) {
+            screenBitmap.eraseColor(color);
+            final Canvas isolated = new Canvas(screenBitmap);
+            isolated.scale((float) w / bounds.width(), (float) h / bounds.height());
+            isolated.translate(-bounds.left, -bounds.top);
+            isolated.clipRect(bounds);
+            drawPattern(isolated);
+            screenVersion = YfeeLook.patternVersion();
+            screenColor = color;
+            screenType = type;
+            screenEnabled = enabled;
+            screenWasMoving = moving;
+            screenBounds.set(bounds);
+        }
+        if (!moving) unscheduleSelf(cosmicTick);
+        screenPaint.setAlpha(drawableAlpha);
+        canvas.drawBitmap(screenBitmap, null, bounds, screenPaint);
+    }
+
     private void drawPattern(Canvas canvas) {
-        if (builtVersion != YfeeLook.patternVersion()) {
+        if (builtVersion != YfeeLook.patternVersion() || on != (YfeeLook.patternType() != 0)) {
             rebuild();
         }
         if (baseColor != 0 || otherBackground) {
