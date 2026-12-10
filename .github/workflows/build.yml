@@ -1,6 +1,10 @@
 # Сборка Yfee Telegram. Разработчик: @yfeeeee
 name: build
 on:
+  # @yfeeeee: an explicit one-shot owner-requested build; normal pushes never build APKs.
+  push:
+    branches: [ccr-51f3a556-92ho6k]
+    paths: ['.github/workflows/build.yml']
   workflow_dispatch:
     inputs:
       release:
@@ -11,7 +15,7 @@ permissions:
   contents: write
 jobs:
   apk:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'build: requested b62 wallpaper hotfix (@yfeeeee)')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
