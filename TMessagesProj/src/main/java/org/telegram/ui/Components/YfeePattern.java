@@ -446,7 +446,12 @@ public class YfeePattern extends Drawable {
             isolated.scale((float) w / bounds.width(), (float) h / bounds.height());
             isolated.translate(-bounds.left, -bounds.top);
             isolated.clipRect(bounds);
-            drawPattern(isolated);
+            try {
+                drawPattern(isolated);
+            } catch (Throwable e) {
+                // @yfeeeee: a failed wallpaper frame must never abort the owner's draw pass (children would vanish).
+                screenBitmap.eraseColor(color);
+            }
             screenVersion = YfeeLook.patternVersion();
             screenColor = color;
             screenType = type;

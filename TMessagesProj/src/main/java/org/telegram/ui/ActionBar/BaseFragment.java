@@ -290,10 +290,16 @@ public abstract class BaseFragment {
 
     private View performCreateViewImpl(Context context) {
         final View view = createView(context);
-        // @yfeeeee: only ordinary fragment roots; dialogs/pager/chat own their background layer.
+        // @yfeeeee: only ordinary opaque fragment roots; dialogs/pager/chat own their background layer.
+        // Never paint transparent-by-design roots: EmptyBaseFragment is the ActionBarLayout sheet
+        // host (sheetContainer is drawn above every screen, incl. the main tabs) and fragments with
+        // hasOwnBackground let the content below show through. An opaque wallpaper there covers the UI.
         if (!(this instanceof org.telegram.ui.ChatActivity)
                 && !(this instanceof org.telegram.ui.DialogsActivity)
-                && !(this instanceof org.telegram.ui.ViewPagerActivity)) {
+                && !(this instanceof org.telegram.ui.ViewPagerActivity)
+                && !(this instanceof org.telegram.ui.EmptyBaseFragment)
+                && !inPreviewMode
+                && (!hasOwnBackground || this instanceof org.telegram.ui.ProfileActivity)) {
             org.telegram.ui.Components.YfeePattern.decorate(view, false);
         }
 
