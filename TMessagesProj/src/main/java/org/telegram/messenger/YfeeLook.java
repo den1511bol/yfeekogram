@@ -390,6 +390,11 @@ public class YfeeLook {
             e.putBoolean("cosmic_pattern_migrated", true).apply();
             patVersion++;
         }
+        if (s != null && !s.getBoolean("pat_anim_off_v2", false)) {
+            // @yfeeeee: older builds enabled background motion by default; it is heavy, so reset it once (opt-in now).
+            s.edit().putBoolean("pat_anim", false).putBoolean("pat_anim_off_v2", true).apply();
+            patVersion++;
+        }
         return Math.max(0, Math.min(14, getInt("pat_type", 14)));
     }
 
