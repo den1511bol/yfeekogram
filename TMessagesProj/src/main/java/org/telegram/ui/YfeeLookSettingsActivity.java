@@ -96,7 +96,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowPatBody = r++;
         rowPatStreak = r++;
         rowPatImage = r++;
-        rowPatAnim = r++;
+        rowPatAnim = -1; // @yfeeeee: анимация фона удалена
         rowInfo = r++;
         count = r;
     }
