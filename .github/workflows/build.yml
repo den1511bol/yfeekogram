@@ -17,7 +17,7 @@ jobs:
   apk:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && github.event.head_commit.message == 'Build requested wallpaper hotfix (@yfeeeee)')
+      (github.event_name == 'push' && github.event.head_commit.message == 'Build emergency main screen recovery (@yfeeeee)')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:

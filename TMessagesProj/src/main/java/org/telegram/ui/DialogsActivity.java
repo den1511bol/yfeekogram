@@ -795,8 +795,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     private class ContentView extends SizeNotifierFrameLayout {
 
         private Paint actionBarSearchPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        // @yfeeeee: one backdrop behind all dialog pages, never a recycler or pager overlay.
-        private final Drawable yfeeBackdrop = org.telegram.ui.Components.YfeePattern.asBackground(Theme.getColor(Theme.key_windowBackgroundWhite));
 
         public ContentView(Context context) {
             super(context);
@@ -1096,14 +1094,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             }
             updateContextViewPosition();
             updateStoriesViewAlpha(storiesAlpha);
-            if (!SizeNotifierFrameLayout.drawingBlur && org.telegram.messenger.YfeeLook.patternType() != 0
-                    && org.telegram.messenger.YfeeLook.getBool("pat_list", true)) {
-                yfeeBackdrop.setBounds(0, 0, getWidth(), getHeight());
-                yfeeBackdrop.draw(canvas);
-                if (org.telegram.ui.Components.YfeePattern.animatedCosmos() && isShown() && isAttachedToWindow()) {
-                    postInvalidateDelayed(50);
-                }
-            }
+            // @yfeeeee: emergency b64: no custom wallpaper in dialog dispatch/blur passes.
             super.dispatchDraw(canvas);
             drawHeaderShadow(canvas, top + actionBarHeight);
 
@@ -4001,6 +3992,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         });
 
         ContentView contentView = new ContentView(context);
+        // @yfeeeee: use the native background layer, never paint over dialog children.
+        ThemeBind.backgroundColor(contentView, Theme.key_windowBackgroundWhite, getResourceProvider());
         fragmentView = contentView;
 
         final PointF tmpPoint = new PointF();

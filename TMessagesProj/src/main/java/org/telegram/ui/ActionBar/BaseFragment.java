@@ -290,13 +290,8 @@ public abstract class BaseFragment {
 
     private View performCreateViewImpl(Context context) {
         final View view = createView(context);
-        // @yfeeeee: chat and pager containers manage their own drawing order.
-        // In particular, never attach the opaque cosmic drawable to a nested dialog/pager root.
-        if (!(this instanceof org.telegram.ui.ChatActivity)
-                && !(this instanceof org.telegram.ui.DialogsActivity)
-                && !(this instanceof org.telegram.ui.ViewPagerActivity)) {
-            org.telegram.ui.Components.YfeePattern.decorate(view, false);
-        }
+        // @yfeeeee: temporarily disable generic fragment wallpaper injection after b63 regression.
+        // Chat wallpaper remains in the dedicated background view of SizeNotifierFrameLayout.
 
         final RecyclerListView listViewForGlass = getListViewForSimpleGlass();
         final SectionsScrollView scrollViewForGlass = getScrollViewForSimpleGlass();
