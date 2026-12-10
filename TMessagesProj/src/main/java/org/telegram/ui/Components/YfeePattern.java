@@ -31,7 +31,7 @@ public class YfeePattern extends Drawable {
     private final android.graphics.Matrix matrix = new android.graphics.Matrix();
 
     private int baseColor;
-    private boolean listBackground, otherBackground;
+    private boolean listBackground, otherBackground, chatLayer;
     private int otherBackgroundColorKey;
     private boolean shaderDrifting;
     // @yfeeeee: render screen wallpapers into an isolated software bitmap, then composite once.
@@ -46,6 +46,7 @@ public class YfeePattern extends Drawable {
     private android.graphics.ColorMatrixColorFilter artTint;
     private final android.graphics.RectF artBounds = new android.graphics.RectF();
     private static final YfeePattern WALL = new YfeePattern();
+    static { WALL.chatLayer = true; }
 
     /** Узор на простых экранах: только в фоне, позади содержимого. @yfeeeee */
     public static void decorate(android.view.View view, boolean chat) {
@@ -385,7 +386,7 @@ public class YfeePattern extends Drawable {
     @Override
     public void draw(@NonNull Canvas canvas) {
         if (drawableAlpha == 0 || getBounds().isEmpty()) return;
-        if (listBackground || otherBackground) {
+        if (listBackground || otherBackground || chatLayer) {
             drawScreenBackground(canvas);
             return;
         }
@@ -406,8 +407,8 @@ public class YfeePattern extends Drawable {
     private void drawScreenBackground(Canvas canvas) {
         final android.graphics.Rect bounds = getBounds();
         final int type = YfeeLook.patternType();
-        final boolean enabled = listBackground ? YfeeLook.getBool("pat_list", true) : YfeeLook.otherPatterns();
-        final int color = org.telegram.ui.ActionBar.Theme.getColor(otherBackground
+        final boolean enabled = chatLayer ? YfeeLook.getBool("pat_chat", true) : listBackground ? YfeeLook.getBool("pat_list", true) : YfeeLook.otherPatterns();
+        final int color = chatLayer ? 0 : org.telegram.ui.ActionBar.Theme.getColor(otherBackground
                 ? otherBackgroundColorKey : org.telegram.ui.ActionBar.Theme.key_windowBackgroundWhite);
         final boolean moving = enabled && type != 0 && (type == 14 ? animatedCosmos() :
                 type != 13 && YfeeLook.effect("cosmic_motion", 50) > 0
@@ -418,9 +419,11 @@ public class YfeePattern extends Drawable {
         screenPaint.setShader(null);
         if (!enabled || type == 0) {
             unscheduleSelf(cosmicTick);
-            screenPaint.setColor(color);
-            screenPaint.setAlpha(drawableAlpha);
-            canvas.drawRect(bounds, screenPaint);
+            if (!chatLayer) {
+                screenPaint.setColor(color);
+                screenPaint.setAlpha(drawableAlpha);
+                canvas.drawRect(bounds, screenPaint);
+            }
             screenVersion = -1;
             return;
         }
