@@ -39,6 +39,7 @@ public class YfeePattern extends Drawable {
     private final Paint screenPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
     private int screenVersion = -1, screenColor, screenType = -1;
     private boolean screenEnabled, screenWasMoving;
+    private long lastRenderMs;
     private final android.graphics.Rect screenBounds = new android.graphics.Rect();
     private static Bitmap cosmicTexture;
     private static boolean textureAttempted;
@@ -427,7 +428,7 @@ public class YfeePattern extends Drawable {
             screenVersion = -1;
             return;
         }
-        final float scale = Math.min(1f, 1600f / Math.max(bounds.width(), bounds.height()));
+        final float scale = Math.min(1f, (moving ? 640f : 1600f) / Math.max(bounds.width(), bounds.height()));
         final int w = Math.max(1, Math.round(bounds.width() * scale));
         final int h = Math.max(1, Math.round(bounds.height() * scale));
         if (screenBitmap == null || screenBitmap.getWidth() != w || screenBitmap.getHeight() != h) {
@@ -442,8 +443,12 @@ public class YfeePattern extends Drawable {
             }
             screenVersion = -1;
         }
-        if (moving || screenWasMoving || version != screenVersion || color != screenColor
-                || type != screenType || enabled != screenEnabled || !screenBounds.equals(bounds)) {
+        final long nowMs = android.os.SystemClock.uptimeMillis();
+        final boolean throttled = moving && screenWasMoving && version == screenVersion && color == screenColor
+                && type == screenType && enabled == screenEnabled && screenBounds.equals(bounds) && nowMs - lastRenderMs < 66;
+        if (!throttled && (moving || screenWasMoving || version != screenVersion || color != screenColor
+                || type != screenType || enabled != screenEnabled || !screenBounds.equals(bounds))) {
+            lastRenderMs = nowMs;
             screenBitmap.eraseColor(color);
             final Canvas isolated = new Canvas(screenBitmap);
             isolated.scale((float) w / bounds.width(), (float) h / bounds.height());
