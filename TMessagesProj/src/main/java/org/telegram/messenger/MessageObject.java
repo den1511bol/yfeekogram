@@ -10570,6 +10570,17 @@ public class MessageObject {
         if (!isSecretMedia()) {
             return null;
         }
+        if (YfeeMedia.isFreeOnce(this)) {
+            // @yfeeeee: в этом клиенте одноразовые медиа не исчезают
+            if (secretOnceSpan == null) {
+                secretOnceSpan = new SpannableString("v");
+                ColoredImageSpan span = new ColoredImageSpan(R.drawable.mini_viewonce);
+                span.setTranslateX(-dp(3));
+                span.setWidth(dp(13));
+                ((Spannable) secretOnceSpan).setSpan(span, 0, secretOnceSpan.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            return TextUtils.concat(secretOnceSpan, "не исчезает");
+        }
         if (messageOwner.ttl == 0x7FFFFFFF) {
             if (secretOnceSpan == null) {
                 secretOnceSpan = new SpannableString("v");
