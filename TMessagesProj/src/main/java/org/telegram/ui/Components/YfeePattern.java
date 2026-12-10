@@ -1,5 +1,5 @@
 /*
- * Узоры фона интерфейса: рисуются поверх экранов тонкой текстурой. Разработчик: @yfeeeee
+ * Узоры фона интерфейса: рисуются позади содержимого экранов. Разработчик: @yfeeeee
  */
 package org.telegram.ui.Components;
 
@@ -32,6 +32,8 @@ public class YfeePattern extends Drawable {
 
     private int baseColor;
     private boolean listBackground, otherBackground;
+    private int otherBackgroundColorKey;
+    private boolean shaderDrifting;
     private static Bitmap cosmicTexture;
     private static boolean textureAttempted;
     private int artTintColor;
@@ -45,6 +47,10 @@ public class YfeePattern extends Drawable {
             if (!chat && YfeeLook.otherPatterns() && view instanceof android.widget.FrameLayout && (view.getBackground() == null || view.getBackground() instanceof android.graphics.drawable.ColorDrawable && (((android.graphics.drawable.ColorDrawable)view.getBackground()).getColor() == org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_windowBackgroundGray) || ((android.graphics.drawable.ColorDrawable)view.getBackground()).getColor() == org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_windowBackgroundWhite)))) {
                 YfeePattern background = new YfeePattern();
                 background.otherBackground = true;
+                // @yfeeeee: keep the original theme surface when adding or disabling a pattern.
+                background.otherBackgroundColorKey = view.getBackground() instanceof android.graphics.drawable.ColorDrawable
+                        && ((android.graphics.drawable.ColorDrawable) view.getBackground()).getColor() == org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_windowBackgroundWhite)
+                        ? org.telegram.ui.ActionBar.Theme.key_windowBackgroundWhite : org.telegram.ui.ActionBar.Theme.key_windowBackgroundGray;
                 view.setBackground(background);
             }
         } catch (Throwable ignore) {
@@ -72,6 +78,7 @@ public class YfeePattern extends Drawable {
 
     private void rebuild() {
         builtVersion = YfeeLook.patternVersion();
+        shaderDrifting = false;
         int type = YfeeLook.patternType();
         on = type != 0;
         if (!on) {
@@ -389,7 +396,7 @@ public class YfeePattern extends Drawable {
             rebuild();
         }
         if (baseColor != 0 || otherBackground) {
-            int color = otherBackground ? org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_windowBackgroundGray) : org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_windowBackgroundWhite);
+            int color = otherBackground ? org.telegram.ui.ActionBar.Theme.getColor(otherBackgroundColorKey) : org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_windowBackgroundWhite);
             cosmicPaint.setShader(null);
             cosmicPaint.setColor(color);
             cosmicPaint.setStyle(Paint.Style.FILL);
@@ -410,10 +417,17 @@ public class YfeePattern extends Drawable {
                 float t = (float)((android.os.SystemClock.uptimeMillis() * (double)YfeeLook.effect("cosmic_motion", 50) * 2 % 24000) / 24000f * tile);
                 matrix.setTranslate(t, t * 0.6f);
                 shader.setLocalMatrix(matrix);
+                shaderDrifting = true;
+            } else if (shaderDrifting && shader != null) {
+                // @yfeeeee: disabling motion must return the tiled pattern to its static position.
+                shader.setLocalMatrix(null);
+                shaderDrifting = false;
             }
             canvas.drawRect(getBounds(), paint);
-            if (drift) {
+            if (drift && getCallback() != null && isVisible()) {
                 scheduleSelf(cosmicTick, android.os.SystemClock.uptimeMillis() + 66);
+            } else {
+                unscheduleSelf(cosmicTick);
             }
         }
     }
