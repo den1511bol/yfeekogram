@@ -15,7 +15,9 @@ permissions:
   contents: write
 jobs:
   apk:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'build: requested b62 wallpaper hotfix (@yfeeeee)')
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.event.head_commit.message == 'Build requested wallpaper hotfix (@yfeeeee)')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
