@@ -5,7 +5,6 @@ import android.content.SharedPreferences;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.telegram.utils.proxy.ProxySettings;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -51,7 +50,7 @@ public class YfeeRemoteConfig {
         return out;
     }
 
-    /** Раз в несколько часов обновляет конфиг и добавляет прокси. Вызывать в любом потоке. */
+    /** Раз в несколько часов обновляет конфиг (без добавления прокси). Вызывать в любом потоке. */
     public static void refresh() {
         final SharedPreferences s = p();
         if (s == null || running || System.currentTimeMillis() - s.getLong("t", 0) < REFRESH_MS) {
@@ -80,10 +79,7 @@ public class YfeeRemoteConfig {
                         JSONObject j = new JSONObject(bo.toString("UTF-8"));
                         s.edit().putString("servers", j.optJSONArray("servers") == null ? "[]" : j.optJSONArray("servers").toString())
                                 .putLong("t", System.currentTimeMillis()).apply();
-                        final JSONArray px = j.optJSONArray("proxies");
-                        if (px != null && px.length() > 0) {
-                            AndroidUtilities.runOnUIThread(() -> addProxies(px));
-                        }
+                        // @yfeeeee: авто-добавление прокси убрано
                         return;
                     } catch (Throwable t) {
                         FileLog.e(t);
@@ -93,39 +89,5 @@ public class YfeeRemoteConfig {
                 running = false;
             }
         }, "yfee-remote").start();
-    }
-
-    private static void addProxies(JSONArray px) {
-        try {
-            boolean added = false;
-            for (int i = 0; i < px.length(); i++) {
-                JSONObject o = px.optJSONObject(i);
-                if (o == null) {
-                    continue;
-                }
-                String host = o.optString("server", "").trim();
-                int port = o.optInt("port", 0);
-                if (host.isEmpty() || port <= 0 || port > 65535) {
-                    continue;
-                }
-                String secret = o.optString("secret", "").trim();
-                ProxySettings.Builder b = ProxySettings.builder().setAddress(host).setPort(port)
-                        .setUser(o.optString("user", "")).setPassword(o.optString("pass", ""))
-                        .setSecret(secret)
-                        .setType(secret.isEmpty() ? ProxySettings.Type.SOCKS5 : ProxySettings.Type.MTPROTO);
-                int before = SharedConfig.proxyList.size();
-                SharedConfig.addProxy(new SharedConfig.ProxyInfo(b.build()));
-                added |= SharedConfig.proxyList.size() != before;
-            }
-            SharedPreferences s = p();
-            if (added && s != null && !s.getBoolean("rot_set", false)) {
-                // один раз включаем автопереключение: прокси используется, только если прямое соединение не работает
-                s.edit().putBoolean("rot_set", true).apply();
-                SharedConfig.proxyRotationEnabled = true;
-                SharedConfig.saveConfig();
-            }
-        } catch (Throwable t) {
-            FileLog.e(t);
-        }
     }
 }
