@@ -917,7 +917,7 @@ public class MediaDataController extends BaseController {
         if (type == TYPE_PREMIUM_STICKERS) {
             return new ArrayList<>(recentStickers[type]);
         }
-        ArrayList<TLRPC.Document> result = new ArrayList<>(arrayList.subList(0, Math.min(arrayList.size(), 20)));
+        ArrayList<TLRPC.Document> result = new ArrayList<>(arrayList.subList(0, type == TYPE_IMAGE ? arrayList.size() : Math.min(arrayList.size(), 20))); // @yfeeeee: недавние стикеры без лимита
         if (firstEmpty && !result.isEmpty() && !StickersAlert.DISABLE_STICKER_EDITOR) {
             result.add(0, new TLRPC.TL_documentEmpty());
         }
@@ -1021,7 +1021,7 @@ public class MediaDataController extends BaseController {
                     }
                 });
             }
-            maxCount = getMessagesController().maxRecentStickersCount;
+            maxCount = type == TYPE_IMAGE ? Integer.MAX_VALUE : getMessagesController().maxRecentStickersCount; // @yfeeeee: бесконечные недавние
         }
         if (recentStickers[type].size() > maxCount || remove) {
             TLRPC.Document old = remove ? document : recentStickers[type].remove(recentStickers[type].size() - 1);
@@ -2062,6 +2062,22 @@ public class MediaDataController extends BaseController {
                             arrayList = res.stickers;
                         }
                     }
+                    if (type == TYPE_IMAGE && arrayList != null) {
+                        // @yfeeeee: сервер хранит лишь свой лимит; локальные «лишние» недавние не теряем
+                        ArrayList<TLRPC.Document> merged = new ArrayList<>(arrayList);
+                        HashSet<Long> seen = new HashSet<>();
+                        for (int i = 0; i < merged.size(); i++) {
+                            seen.add(merged.get(i).id);
+                        }
+                        ArrayList<TLRPC.Document> local = new ArrayList<>(recentStickers[type]);
+                        for (int i = 0; i < local.size(); i++) {
+                            TLRPC.Document d = local.get(i);
+                            if (d != null && !(d instanceof TLRPC.TL_documentEmpty) && seen.add(d.id)) {
+                                merged.add(d);
+                            }
+                        }
+                        arrayList = merged;
+                    }
                     processLoadedRecentDocuments(type, arrayList, false, 0, true);
                 });
             }
@@ -2096,7 +2112,7 @@ public class MediaDataController extends BaseController {
                         } else if (type == TYPE_FAVE) {
                             maxCount = getMessagesController().maxFaveStickersCount;
                         } else {
-                            maxCount = getMessagesController().maxRecentStickersCount;
+                            maxCount = type == TYPE_IMAGE ? Integer.MAX_VALUE : getMessagesController().maxRecentStickersCount; // @yfeeeee
                         }
                     }
                     database.beginTransaction();
