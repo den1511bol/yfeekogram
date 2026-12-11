@@ -94,9 +94,8 @@ public final class ProxySettings {
         if (TextUtils.isEmpty(address)) {
             return false;
         }
-        return type == Type.WEB
-                ? isValidWebAddress(address) && isValidWebProxySecret(secret)
-                : port > 0;
+        // @yfeeeee: WEB-прокси вырезан, такие записи считаем невалидными
+        return type != Type.WEB && port > 0;
     }
 
     public String getLink() {
