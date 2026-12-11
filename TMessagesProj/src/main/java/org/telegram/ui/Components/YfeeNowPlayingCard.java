@@ -105,13 +105,16 @@ public class YfeeNowPlayingCard extends View {
         float bw = AndroidUtilities.dp(4), gap = AndroidUtilities.dp(3), base = r.centerY() + AndroidUtilities.dp(14), maxH = AndroidUtilities.dp(28);
         for (int i = 0; i < 4; i++) {
             float k = playing ? (float) (0.35 + 0.65 * Math.abs(Math.sin(t * (2.1 + i * 0.7) + i * 1.3))) : 0.18f;
-            RectF b = new RectF(bx + i * (bw + gap), base - maxH * k, bx + i * (bw + gap) + bw, base);
-            canvas.drawRoundRect(b, bw / 2, bw / 2, bar);
+            eqRect.set(bx + i * (bw + gap), base - maxH * k, bx + i * (bw + gap) + bw, base);
+            canvas.drawRoundRect(eqRect, bw / 2, bw / 2, bar);
         }
         if (isAttachedToWindow()) {
-            postInvalidateOnAnimation();
+            // @yfeeeee: не 60 кадров/с вечно, а ~30 при игре и ~10 на паузе (нагрузка)
+            postInvalidateDelayed(playing ? 33 : 100);
         }
     }
+
+    private final RectF eqRect = new RectF();
 
     private void drawMarquee(Canvas canvas, String s, Paint p, float x, float y, float avail, long delay) {
         float tw = p.measureText(s);

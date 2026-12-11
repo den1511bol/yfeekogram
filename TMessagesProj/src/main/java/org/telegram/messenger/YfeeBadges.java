@@ -412,6 +412,18 @@ public class YfeeBadges {
         canvas.drawRoundRect(r, rad, rad, p);
     }
 
+    private static Shader glowRed, glowGold;
+
+    private static Shader glowShader(int rgb) {
+        boolean gold = rgb == 0xFFC83C;
+        Shader sh = gold ? glowGold : glowRed;
+        if (sh == null) {
+            sh = new RadialGradient(0, 0, 1f, new int[]{0xFF000000 | rgb, rgb & 0xFFFFFF}, null, Shader.TileMode.CLAMP);
+            if (gold) { glowGold = sh; } else { glowRed = sh; }
+        }
+        return sh;
+    }
+
     private static class BadgeSpan extends ReplacementSpan {
         private final int number;
         private final WeakReference<View> view;
@@ -453,8 +465,15 @@ public class YfeeBadges {
             float pulse = anim ? (float) (0.55 + 0.45 * Math.sin(phase)) : 0.7f;
             // свечение
             float cx = left + w * 0.5f, cy = baseTop + h * 0.5f, r = h * (0.75f + 0.12f * pulse);
-            glow.setShader(new RadialGradient(cx, cy, r, new int[]{(((int) (110 * pulse * (YfeeLook.cosmicEnabled() ? YfeeLook.effect("cosmic_glow", 70) : 0))) << 24) | (number < 0 ? 0xFFC83C : 0xFF2030), number < 0 ? 0x00FFC83C : 0x00FF2030}, null, Shader.TileMode.CLAMP));
-            canvas.drawCircle(cx, cy, r, glow);
+            // @yfeeeee: градиент единичный и кэшируется (раньше создавался заново на каждый кадр -> GC и лаги)
+            int glowAlpha = Math.max(0, Math.min(255, (int) (110 * pulse * (YfeeLook.cosmicEnabled() ? YfeeLook.effect("cosmic_glow", 70) : 0) / 100f)));
+            glow.setShader(number < 0 ? glowShader(0xFFC83C) : glowShader(0xFF2030));
+            glow.setAlpha(glowAlpha);
+            int gs = canvas.save();
+            canvas.translate(cx, cy);
+            canvas.scale(r, r);
+            canvas.drawCircle(0, 0, 1f, glow);
+            canvas.restoreToCount(gs);
             drawGem(canvas, left, baseTop, h, pulse, number < 0);
             // номер
             if (showNumber()) {
@@ -465,7 +484,7 @@ public class YfeeBadges {
             }
             View v = view.get();
             if (anim && v != null && v.isShown() && v.isAttachedToWindow() && v.getWindowVisibility() == View.VISIBLE) {
-                v.postInvalidateDelayed(50);
+                v.postInvalidateDelayed(100); // @yfeeeee: 10 к/с вместо 20 — пульс медленный
             }
         }
     }
