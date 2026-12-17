@@ -186,8 +186,48 @@ public class YfeeSaved {
         if (!isEnabled() || !keepInChat() || mid <= 0) {
             return false;
         }
-        String k = key(account, uid, mid);
-        return !DONT_KEEP.contains(k) && (!SELF_DELETED.contains(k) || KEEP_SELF.contains(k)) && hasContent(account, uid, mid);
+        // удаления в личке/обычных группах приходят с uid=0: настоящий диалог ищем в архиве по mid
+        long realUid = uid != 0 ? uid : resolveUid(account, mid);
+        String k = key(account, realUid, mid);
+        return !DONT_KEEP.contains(k) && (!SELF_DELETED.contains(k) || KEEP_SELF.contains(k)) && hasContent(account, realUid, mid);
+    }
+
+    /**
+     * Настоящий uid по mid для удалений без диалога (updateDeleteMessages: личка и обычные группы,
+     * там mid глобальный). Канальные сообщения с тем же mid не подходят — у них своя нумерация.
+     * 0 — в архиве такого нет или кандидатов несколько (не угадываем).
+     */
+    private static long resolveUid(int account, int mid) {
+        if (mid <= 0) {
+            return 0;
+        }
+        try {
+            SQLiteDatabase d = db(account);
+            if (d == null) {
+                return 0;
+            }
+            Cursor c = d.rawQuery("SELECT uid FROM saved WHERE mid=? AND (is_channel IS NULL OR is_channel=0)",
+                    new String[]{String.valueOf(mid)});
+            try {
+                long found = 0;
+                while (c.moveToNext()) {
+                    long u = c.getLong(0);
+                    if (u == 0) {
+                        continue;
+                    }
+                    if (found != 0 && found != u) {
+                        return 0;
+                    }
+                    found = u;
+                }
+                return found;
+            } finally {
+                c.close();
+            }
+        } catch (Throwable t) {
+            FileLog.e(t);
+            return 0;
+        }
     }
 
     /** Текст для цитаты при ответе на удалённое сообщение: не длиннее 200 символов, дальше «…». */
@@ -219,37 +259,46 @@ public class YfeeSaved {
         if (c != null) {
             return c;
         }
-        boolean has = true; // при любой ошибке оставляем, как раньше
         try {
             SQLiteDatabase d = db(account);
-            if (d != null) {
-                Cursor cur = d.rawQuery("SELECT text, kind FROM saved WHERE uid=? AND mid=?", new String[]{String.valueOf(uid), String.valueOf(mid)});
-                try {
-                    if (cur.moveToFirst()) {
-                        String t = cur.getString(0), kind = cur.getString(1);
-                        has = !TextUtils.isEmpty(t) || !TextUtils.isEmpty(kind);
-                    }
-                } finally {
-                    cur.close();
+            if (d == null) {
+                return true; // при любой ошибке оставляем, как раньше, но в кэш не кладём
+            }
+            Cursor cur = d.rawQuery("SELECT text, kind FROM saved WHERE uid=? AND mid=?", new String[]{String.valueOf(uid), String.valueOf(mid)});
+            try {
+                if (!cur.moveToFirst()) {
+                    // строки ещё нет (архив мог не успеть/история ещё не грузилась): не кэшируем,
+                    // иначе появившееся позже содержимое навсегда останется «пустым»
+                    return true;
                 }
+                String t = cur.getString(0), kind = cur.getString(1);
+                boolean has = !TextUtils.isEmpty(t) || !TextUtils.isEmpty(kind);
+                CONTENT.put(k, has);
+                return has;
+            } finally {
+                cur.close();
             }
         } catch (Throwable t) {
             FileLog.e(t);
+            return true;
         }
-        CONTENT.put(k, has);
-        return has;
     }
 
     public static void markGhost(int account, long uid, List<Integer> mids) {
+        if (mids == null) {
+            return;
+        }
         for (Integer mid : mids) {
-            GHOSTS.add(key(account, uid, mid));
+            // uid=0 (удаление в личке/обычной группе): призрака вешаем на настоящий диалог,
+            // иначе isGhost с реальным dialog_id его никогда не найдёт
+            long realUid = uid != 0 ? uid : resolveUid(account, mid);
+            if (realUid != 0) {
+                GHOSTS.add(key(account, realUid, mid));
+            }
         }
     }
 
     public static boolean isGhost(int account, long uid, int mid) {
-        if (GHOSTS.isEmpty() && GHOSTS_LOADED.contains(account)) {
-            return false;
-        }
         loadGhosts(account);
         return GHOSTS.contains(key(account, uid, mid));
     }
@@ -269,15 +318,20 @@ public class YfeeSaved {
         }
     }
 
+    private static final Object GHOSTS_LOCK = new Object();
+
     private static void loadGhosts(final int account) {
-        if (!GHOSTS_LOADED.add(account)) {
+        if (GHOSTS_LOADED.contains(account)) {
             return;
         }
-        {
+        synchronized (GHOSTS_LOCK) {
+            if (GHOSTS_LOADED.contains(account)) {
+                return;
+            }
             try {
                 SQLiteDatabase d = db(account);
                 if (d == null) {
-                    return;
+                    return; // не помечаем загруженным: попробуем ещё раз позже
                 }
                 Cursor c = d.rawQuery("SELECT uid, mid FROM saved WHERE deleted=1", null);
                 try {
@@ -287,6 +341,9 @@ public class YfeeSaved {
                 } finally {
                     c.close();
                 }
+                // помечаем только после успешной загрузки, иначе сбой/гонка с preload
+                // навсегда оставляли список призраков пустым или неполным
+                GHOSTS_LOADED.add(account);
             } catch (Throwable t) {
                 FileLog.e(t);
             }
@@ -307,10 +364,16 @@ public class YfeeSaved {
             d = c.openOrCreateDatabase("yfee_saved_" + account + ".db", Context.MODE_PRIVATE, null);
             d.execSQL("CREATE TABLE IF NOT EXISTS saved (uid INTEGER, mid INTEGER, from_id INTEGER, date INTEGER, out INTEGER, "
                     + "deleted INTEGER DEFAULT 0, deleted_at INTEGER DEFAULT 0, edit_date INTEGER DEFAULT 0, "
-                    + "text TEXT, kind TEXT, media_path TEXT, PRIMARY KEY (uid, mid))");
+                    + "text TEXT, kind TEXT, media_path TEXT, is_channel INTEGER DEFAULT 0, PRIMARY KEY (uid, mid))");
+            try {
+                // у старых баз колонки нет; нужна, чтобы резолв uid по mid не путал канал с личкой
+                d.execSQL("ALTER TABLE saved ADD COLUMN is_channel INTEGER DEFAULT 0");
+            } catch (Throwable ignore) {
+            }
             d.execSQL("CREATE TABLE IF NOT EXISTS edits (uid INTEGER, mid INTEGER, edit_date INTEGER, old_text TEXT)");
             d.execSQL("CREATE INDEX IF NOT EXISTS edits_idx ON edits (uid, mid)");
             d.execSQL("CREATE INDEX IF NOT EXISTS saved_del ON saved (deleted, deleted_at)");
+            d.execSQL("CREATE INDEX IF NOT EXISTS saved_mid ON saved (mid)");
             DBS.put(account, d);
             return d;
         }
@@ -347,7 +410,7 @@ public class YfeeSaved {
     private static class Rec {
         long uid, from;
         int mid, date, editDate;
-        boolean out;
+        boolean out, channel;
         String text, kind;
     }
 
@@ -368,6 +431,10 @@ public class YfeeSaved {
                 }
                 Rec r = new Rec();
                 r.uid = MessageObject.getDialogId(m);
+                if (r.uid == 0) {
+                    continue; // без диалога строка потом только мешает резолву удалений по mid
+                }
+                r.channel = m.peer_id != null && m.peer_id.channel_id != 0;
                 r.from = MessageObject.getFromChatId(m);
                 r.mid = m.id;
                 r.date = m.date;
@@ -396,14 +463,18 @@ public class YfeeSaved {
             try {
                 for (Rec r : recs) {
                     String oldText = null;
+                    String oldKind = null;
                     int oldEdit = 0;
+                    boolean oldChannel = false;
                     boolean exists = false;
-                    Cursor c = d.rawQuery("SELECT text, edit_date FROM saved WHERE uid=? AND mid=?", new String[]{String.valueOf(r.uid), String.valueOf(r.mid)});
+                    Cursor c = d.rawQuery("SELECT text, edit_date, kind, is_channel FROM saved WHERE uid=? AND mid=?", new String[]{String.valueOf(r.uid), String.valueOf(r.mid)});
                     try {
                         if (c.moveToFirst()) {
                             exists = true;
                             oldText = c.getString(0);
                             oldEdit = c.getInt(1);
+                            oldKind = c.getString(2);
+                            oldChannel = c.getInt(3) != 0;
                         }
                     } finally {
                         c.close();
@@ -418,19 +489,36 @@ public class YfeeSaved {
                         v.put("edit_date", r.editDate);
                         v.put("text", r.text);
                         v.put("kind", r.kind);
+                        v.put("is_channel", r.channel ? 1 : 0);
                         d.insertWithOnConflict("saved", null, v, SQLiteDatabase.CONFLICT_IGNORE);
-                    } else if (oldText != null && !oldText.equals(r.text) && r.editDate >= oldEdit) {
-                        ContentValues h = new ContentValues();
-                        h.put("uid", r.uid);
-                        h.put("mid", r.mid);
-                        h.put("edit_date", oldEdit != 0 ? oldEdit : r.date);
-                        h.put("old_text", oldText);
-                        d.insert("edits", null, h);
+                    } else {
+                        boolean textChanged = oldText != null && !oldText.equals(r.text) && r.editDate >= oldEdit;
+                        if (textChanged) {
+                            ContentValues h = new ContentValues();
+                            h.put("uid", r.uid);
+                            h.put("mid", r.mid);
+                            h.put("edit_date", oldEdit != 0 ? oldEdit : r.date);
+                            h.put("old_text", oldText);
+                            d.insert("edits", null, h);
+                        }
                         ContentValues u = new ContentValues();
-                        u.put("text", r.text);
-                        u.put("edit_date", r.editDate);
-                        d.update("saved", u, "uid=? AND mid=?", new String[]{String.valueOf(r.uid), String.valueOf(r.mid)});
+                        if (textChanged) {
+                            u.put("text", r.text);
+                            u.put("edit_date", r.editDate);
+                        }
+                        if (!TextUtils.equals(oldKind, r.kind)) {
+                            u.put("kind", r.kind);
+                        }
+                        if (oldChannel != r.channel) {
+                            // старые строки без флага чиним при повторной встрече сообщения (история/апдейт)
+                            u.put("is_channel", r.channel ? 1 : 0);
+                        }
+                        if (u.size() > 0) {
+                            d.update("saved", u, "uid=? AND mid=?", new String[]{String.valueOf(r.uid), String.valueOf(r.mid)});
+                        }
                     }
+                    // содержимое могло появиться/измениться — кэш hasContent больше не актуален
+                    CONTENT.remove(key(account, r.uid, r.mid));
                 }
                 d.setTransactionSuccessful();
             } finally {
@@ -458,12 +546,22 @@ public class YfeeSaved {
                     d.beginTransaction();
                     try {
                         for (Integer mid : copy) {
-                            if (DONT_KEEP.contains(key(account, uid, mid))) {
-                                d.execSQL("DELETE FROM saved WHERE uid=? AND mid=?", new Object[]{uid, mid});
-                                d.execSQL("DELETE FROM edits WHERE uid=? AND mid=?", new Object[]{uid, mid});
-                            } else {
-                                d.execSQL("UPDATE saved SET deleted=1, deleted_at=? WHERE uid=? AND mid=? AND deleted=0", new Object[]{now, uid, mid});
+                            // uid=0 — удаление в личке/обычной группе: настоящий диалог резолвим по mid,
+                            // иначе UPDATE ... WHERE uid=0 бил в пустоту и удалённое не помечалось
+                            long realUid = uid != 0 ? uid : resolveUid(account, mid);
+                            if (realUid == 0) {
+                                continue;
                             }
+                            String k = key(account, realUid, mid);
+                            if (DONT_KEEP.contains(k)) {
+                                d.execSQL("DELETE FROM saved WHERE uid=? AND mid=?", new Object[]{realUid, mid});
+                                d.execSQL("DELETE FROM edits WHERE uid=? AND mid=?", new Object[]{realUid, mid});
+                                GHOSTS.remove(k);
+                            } else {
+                                d.execSQL("UPDATE saved SET deleted=1, deleted_at=? WHERE uid=? AND mid=? AND deleted=0", new Object[]{now, realUid, mid});
+                                GHOSTS.add(k); // призрак сразу в памяти, без ожидания перезагрузки списка
+                            }
+                            CONTENT.remove(k);
                         }
                         d.setTransactionSuccessful();
                     } finally {
@@ -656,6 +754,19 @@ public class YfeeSaved {
                     d.execSQL("DELETE FROM saved");
                     d.execSQL("DELETE FROM edits");
                 }
+                // иначе призраки и кэш контента переживали очистку архива до перезапуска
+                String prefix = account + ":";
+                for (String k : new ArrayList<>(GHOSTS)) {
+                    if (k.startsWith(prefix)) {
+                        GHOSTS.remove(k);
+                    }
+                }
+                for (String k : new ArrayList<>(CONTENT.keySet())) {
+                    if (k.startsWith(prefix)) {
+                        CONTENT.remove(k);
+                    }
+                }
+                GHOSTS_LOADED.remove(account);
                 Context c = ApplicationLoader.applicationContext;
                 if (c != null) {
                     File dir = new File(c.getFilesDir(), "yfee_saved/" + account);

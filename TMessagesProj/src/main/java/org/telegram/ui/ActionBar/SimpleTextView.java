@@ -128,7 +128,11 @@ public class SimpleTextView extends View implements Drawable.Callback {
     private boolean canHideRightDrawable;
     private boolean rightDrawableHidden;
     private OnClickListener rightDrawableOnClickListener;
+    // @yfeeeee: значок в конце текста (YfeeBadges) нажимается только сам, а не вся строка имени
+    private OnClickListener badgeOnClickListener;
+    private int badgeWidthPx;
     private boolean maybeClick;
+    private boolean maybeBadgeClick;
     private float touchDownX, touchDownY;
 
     private AnimatedEmojiSpan.EmojiGroupedSpans emojiStack;
@@ -1328,38 +1332,101 @@ public class SimpleTextView extends View implements Drawable.Callback {
         rightDrawableOnClickListener = onClickListener;
     }
 
+    /**
+     * @yfeeeee: клик только по значку в конце текста (ширина — YfeeBadges.badgeWidthPx),
+     * а не по всей строке: имя и премиум-статус (rightDrawable) нажимаются отдельно.
+     */
+    public void setBadgeOnClick(OnClickListener onClickListener, int badgeWidthPx) {
+        badgeOnClickListener = onClickListener;
+        this.badgeWidthPx = onClickListener != null ? badgeWidthPx : 0;
+        if (onClickListener == null) {
+            maybeBadgeClick = false;
+        }
+    }
+
+    private boolean isBadgeTouch(float x, float y) {
+        if (badgeOnClickListener == null || badgeWidthPx <= 0 || layout == null || layout.getLineCount() == 0 || textHeight <= 0) {
+            return false;
+        }
+        // текст обрезан многоточием — значка в конце видимой строки нет
+        if (text != null && layout.getText() != null && layout.getText().length() < text.length()) {
+            return false;
+        }
+        int textOffsetX = 0;
+        if (leftDrawable != null) {
+            if (leftDrawableOutside || (gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.LEFT
+                    || (gravity & Gravity.HORIZONTAL_GRAVITY_MASK) == Gravity.CENTER_HORIZONTAL) {
+                textOffsetX += drawablePadding + leftDrawable.getIntrinsicWidth();
+            }
+        }
+        float textLeft = offsetX + textOffsetX - scrollingOffset;
+        float lineLeft = textLeft + layout.getLineLeft(0);
+        float lineRight = textLeft + layout.getLineRight(0);
+        // значок стоит в логическом конце текста: справа в LTR, слева в RTL
+        float badgeLeft = layout.getParagraphDirection(0) == Layout.DIR_RIGHT_TO_LEFT
+                ? lineLeft : lineRight - badgeWidthPx;
+        return x >= badgeLeft && x <= badgeLeft + badgeWidthPx
+                && y >= offsetY && y <= offsetY + textHeight;
+    }
+
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        if (rightDrawableOnClickListener != null && rightDrawable != null) {
-            AndroidUtilities.rectTmp.set(rightDrawableX - dp(16), rightDrawableY - dp(16), rightDrawableX + dp(16), rightDrawableY + dp(16));
-            if (event.getAction() == MotionEvent.ACTION_DOWN && AndroidUtilities.rectTmp.contains((int) event.getX(), (int) event.getY())) {
-                maybeClick = true;
+        int action = event.getAction();
+        if (action == MotionEvent.ACTION_DOWN) {
+            maybeClick = false;
+            maybeBadgeClick = false;
+            // сначала значок: его точный прямоугольник важнее расширенной зоны премиум-статуса
+            if (isBadgeTouch(event.getX(), event.getY())) {
+                maybeBadgeClick = true;
                 touchDownX = event.getX();
                 touchDownY = event.getY();
                 getParent().requestDisallowInterceptTouchEvent(true);
-                if (rightDrawable instanceof PressableDrawable) {
-                    ((PressableDrawable) rightDrawable).setPressed(true);
-                }
-            } else if (event.getAction() == MotionEvent.ACTION_MOVE && maybeClick) {
-                if (Math.abs(event.getX() - touchDownX) >= AndroidUtilities.touchSlop || Math.abs(event.getY() - touchDownY) >= AndroidUtilities.touchSlop) {
-                    maybeClick = false;
-                    getParent().requestDisallowInterceptTouchEvent(false);
+                return true; // событие съедается, родителю и премиум-статусу не уходит
+            }
+            if (rightDrawableOnClickListener != null && rightDrawable != null) {
+                AndroidUtilities.rectTmp.set(rightDrawableX - dp(16), rightDrawableY - dp(16), rightDrawableX + dp(16), rightDrawableY + dp(16));
+                if (AndroidUtilities.rectTmp.contains((int) event.getX(), (int) event.getY())) {
+                    maybeClick = true;
+                    touchDownX = event.getX();
+                    touchDownY = event.getY();
+                    getParent().requestDisallowInterceptTouchEvent(true);
                     if (rightDrawable instanceof PressableDrawable) {
-                        ((PressableDrawable) rightDrawable).setPressed(false);
+                        ((PressableDrawable) rightDrawable).setPressed(true);
                     }
+                    return true;
                 }
-            } else if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
-                if (maybeClick && event.getAction() == MotionEvent.ACTION_UP) {
-                    rightDrawableOnClickListener.onClick(this);
-                    if (rightDrawable instanceof PressableDrawable) {
-                        ((PressableDrawable) rightDrawable).setPressed(false);
-                    }
-                }
+            }
+        } else if (action == MotionEvent.ACTION_MOVE && (maybeClick || maybeBadgeClick)) {
+            if (Math.abs(event.getX() - touchDownX) >= AndroidUtilities.touchSlop || Math.abs(event.getY() - touchDownY) >= AndroidUtilities.touchSlop) {
                 maybeClick = false;
+                maybeBadgeClick = false;
                 getParent().requestDisallowInterceptTouchEvent(false);
+                if (rightDrawable instanceof PressableDrawable) {
+                    ((PressableDrawable) rightDrawable).setPressed(false);
+                }
+            }
+            return maybeClick || maybeBadgeClick;
+        } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+            boolean wasBadgeClick = maybeBadgeClick;
+            boolean wasRightClick = maybeClick;
+            maybeClick = false;
+            maybeBadgeClick = false;
+            if (wasBadgeClick || wasRightClick) {
+                getParent().requestDisallowInterceptTouchEvent(false);
+                if (rightDrawable instanceof PressableDrawable) {
+                    ((PressableDrawable) rightDrawable).setPressed(false);
+                }
+                if (action == MotionEvent.ACTION_UP) {
+                    if (wasBadgeClick && badgeOnClickListener != null) {
+                        badgeOnClickListener.onClick(this);
+                    } else if (wasRightClick && rightDrawableOnClickListener != null) {
+                        rightDrawableOnClickListener.onClick(this);
+                    }
+                }
+                return true; // съедается: второй обработчик и родитель не срабатывают
             }
         }
-        return super.onTouchEvent(event) || maybeClick;
+        return super.onTouchEvent(event);
     }
 
     public static interface PressableDrawable {

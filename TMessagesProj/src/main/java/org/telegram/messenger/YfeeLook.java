@@ -343,6 +343,18 @@ public class YfeeLook {
         for (int key : labels) {
             colors.put(key, readableSecondary(colors.get(key, Theme.getDefaultColor(key)), fg));
         }
+        // Синие кнопки не светятся красным: карминовая перекраска тремя слоями (shiftBlue по всем
+        // ключам, accent-ключи выше, красная yfeekogram.attheme) финально откатывается только для
+        // кнопок диалогов, отправки, добавления стикеров и blue button/icon — им возвращается
+        // стоковый синий Telegram (ThemeColors). Кармин в остальном интерфейсе сохраняется.
+        int[] blueButtons = {Theme.key_dialogButton, Theme.key_dialogButtonSelector,
+                Theme.key_chat_messagePanelSend,
+                Theme.key_featuredStickers_addButton, Theme.key_featuredStickers_addButton2,
+                Theme.key_featuredStickers_addButtonPressed, Theme.key_featuredStickers_addedIcon,
+                Theme.key_windowBackgroundWhiteBlueButton, Theme.key_windowBackgroundWhiteBlueIcon};
+        for (int key : blueButtons) {
+            colors.put(key, Theme.getDefaultColor(key));
+        }
     }
 
     // ---------- узоры

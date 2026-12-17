@@ -146,6 +146,8 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
     private static final int SHOW_FAST_SCROLL_MIN_COUNT = 30;
     private final boolean needCamera;
     private boolean yfeeCamButton;
+    private ImageView yfeeCamBtn;
+    private boolean yfeeCamPendingOpen;
 
     private RecyclerListView cameraPhotoRecyclerView;
     private LinearLayoutManager cameraPhotoLayoutManager;
@@ -853,7 +855,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         gridView.getFastScroll().setOutlineProvider(ViewOutlineProvider.BOUNDS);
         gridView.getFastScroll().setClipToOutline(true);
         gridView.getFastScroll().topOffset = parentAlert.getHeaderRowHeight(); // + parentAlert.getSafeInsetTop();
-        gridView.setAdapter(adapter = new PhotoAttachAdapter(context, needCamera));
+        gridView.setAdapter(adapter = new PhotoAttachAdapter(context, needCamera && !yfeeCamButton));
         // a fast-scroll jump replaces every visible cell in one layout: the pool has to hold a screenful,
         // otherwise the default 5 make the rest be created anew on each frame of the drag
         gridView.getRecycledViewPool().setMaxRecycledViews(0, 64);
@@ -868,7 +870,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         ThemeBind.listGlowColor(gridView, Theme.key_dialogScrollGlow, resourcesProvider);
         addView(gridView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL, 0, 0, 0, -48));
         if (yfeeCamButton) {
-            ImageView camBtn = new ImageView(context);
+            ImageView camBtn = yfeeCamBtn = new ImageView(context);
             camBtn.setScaleType(ImageView.ScaleType.CENTER);
             camBtn.setImageResource(R.drawable.msg_camera);
             camBtn.setColorFilter(new PorterDuffColorFilter(0xffffffff, PorterDuff.Mode.MULTIPLY));
@@ -878,24 +880,8 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
             camBtn.setBackground(bg);
             camBtn.setElevation(dp(3));
             camBtn.setContentDescription("Камера");
-            camBtn.setOnClickListener(v -> {
-                // встроенная камера Telegram: поднимается только по нажатию
-                if (androidx.core.content.ContextCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-                    openCameraWithPermissionCheck();
-                    return;
-                }
-                if (!deviceHasGoodCamera) {
-                    checkCamera(true);
-                }
-                if (cameraView == null) {
-                    showCamera();
-                }
-                if (cameraView != null) {
-                    openCamera(true);
-                } else if (parentAlert.delegate != null) {
-                    parentAlert.delegate.didPressedButton(0, false, true, 0, 0, 0, parentAlert.isCaptionAbove(), false, 0);
-                }
-            });
+            // только встроенная камера Telegram (фото и видео), системная не открывается никогда
+            camBtn.setOnClickListener(v -> openCameraByClick());
             addView(camBtn, LayoutHelper.createFrame(52, 52, Gravity.BOTTOM | Gravity.LEFT, 16, 0, 0, 72));
         }
         gridView.setOnScrollListener(new RecyclerView.OnScrollListener() {
@@ -974,10 +960,10 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         layoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
-                if (position == adapter.itemsCount - 1 || (noGalleryPermissions || noCameraPermissions) && position == 0) {
+                if (position == adapter.itemsCount - 1 || (noGalleryPermissions || noCameraPermissions && adapter.needCamera) && position == 0) {
                     return layoutManager.getSpanCount();
                 }
-                if (noCameraPermissions) {
+                if (noCameraPermissions && adapter.needCamera) {
                     position--;
                 }
                 return itemSize + (position % itemsPerRow != itemsPerRow - 1 ? dp(GAP) : 0);
@@ -1025,11 +1011,11 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                 return;
             }
 
-            if (position != 0 || !needCamera || selectedAlbumEntry != galleryAlbumEntry) {
+            if (position != 0 || !adapter.needCamera || selectedAlbumEntry != galleryAlbumEntry) {
                 if (adapter.hasCameraSpaceRow && position > itemsPerRow) {
                     position--;
                 }
-                if (selectedAlbumEntry == galleryAlbumEntry && needCamera) {
+                if (selectedAlbumEntry == galleryAlbumEntry && adapter.needCamera) {
                     position--;
                 }
                 if (showAvatarConstructor) {
@@ -1177,7 +1163,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
             if (parentAlert.storyMediaPicker) {
                 return false;
             }
-            if (position == 0 && selectedAlbumEntry == galleryAlbumEntry) {
+            if (position == 0 && adapter.needCamera && selectedAlbumEntry == galleryAlbumEntry) {
                 if (parentAlert.delegate != null) {
                     parentAlert.delegate.didPressedButton(0, false, true, 0, 0, 0, parentAlert.isCaptionAbove(), false, 0);
                 }
@@ -1623,6 +1609,10 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
     }
 
     private void openCameraWithPermissionCheck() {
+        if (yfeeCamButton) {
+            openCameraByClick();
+            return;
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             if (ContextCompat.checkSelfPermission(parentAlert.baseFragment.getParentActivity(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
                 try {
@@ -1636,7 +1626,37 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
     }
 
     private void openCameraByClick() {
-        if (SharedConfig.inappCamera) {
+        // кнопка сбоку всегда открывает встроенную камеру, даже при inappCamera=false
+        if (SharedConfig.inappCamera || yfeeCamButton) {
+            if (yfeeCamButton) {
+                if (cameraOpened || cameraAnimationInProgress) {
+                    return;
+                }
+                if (Build.VERSION.SDK_INT >= 23 && ContextCompat.checkSelfPermission(getContext(), Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                    yfeeCamPendingOpen = true;
+                    try {
+                        parentAlert.baseFragment.getParentActivity().requestPermissions(new String[]{Manifest.permission.CAMERA}, 18);
+                    } catch (Exception ignore) {
+                    }
+                    return;
+                }
+                checkCamera(true);
+                if (cameraOpened || cameraAnimationInProgress) {
+                    return;
+                }
+                updateCameraViewLocationFromButton();
+                if (cameraView == null) {
+                    showCamera();
+                }
+                if (cameraInitAnimation != null) {
+                    cameraInitAnimation.cancel();
+                    cameraInitAnimation = null;
+                    if (cameraView != null) {
+                        cameraView.setAlpha(1.0f);
+                    }
+                }
+                updateCameraViewLocationFromButton();
+            }
             openCamera(true);
         } else {
             if (parentAlert.delegate != null) {
@@ -2331,11 +2351,26 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
             @Override
             public void needAddMorePhotos() {
                 cancelTakingPhotos = false;
-                if (mediaFromExternalCamera) {
+                if (mediaFromExternalCamera && !yfeeCamButton) {
                     parentAlert.delegate.didPressedButton(0, true, true, 0, 0, 0, parentAlert.isCaptionAbove(), false, 0);
                     return;
                 }
+                mediaFromExternalCamera = false;
                 if (!cameraOpened) {
+                    if (yfeeCamButton) {
+                        updateCameraViewLocationFromButton();
+                        if (cameraView == null) {
+                            showCamera();
+                        }
+                        if (cameraInitAnimation != null) {
+                            cameraInitAnimation.cancel();
+                            cameraInitAnimation = null;
+                            if (cameraView != null) {
+                                cameraView.setAlpha(1.0f);
+                            }
+                        }
+                        updateCameraViewLocationFromButton();
+                    }
                     openCamera(false);
                 }
                 counterTextView.setVisibility(View.VISIBLE);
@@ -2555,7 +2590,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         if (fragment == null || fragment.getParentActivity() == null) {
             return;
         }
-        if (!SharedConfig.inappCamera) {
+        if (!SharedConfig.inappCamera && !yfeeCamButton) {
             deviceHasGoodCamera = false;
         } else {
             if (Build.VERSION.SDK_INT >= 23) {
@@ -2587,6 +2622,10 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         if (!yfeeCamButton && !parentAlert.destroyed && parentAlert.isShowing() && deviceHasGoodCamera && parentAlert.getBackDrawable().getAlpha() != 0 && !cameraOpened) {
             showCamera();
         }
+        if (yfeeCamButton && yfeeCamPendingOpen && !noCameraPermissions && !parentAlert.destroyed && parentAlert.isShowing()) {
+            yfeeCamPendingOpen = false;
+            openCameraByClick();
+        }
     }
 
     boolean cameraExpanded;
@@ -2615,8 +2654,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         cameraPanel.setVisibility(View.VISIBLE);
         cameraPanel.setTag(null);
         animateCameraValues[0] = 0;
-        animateCameraValues[1] = itemSize;
-        animateCameraValues[2] = itemSize * 2 + dp(GAP);
+        setCameraAnimationStartSize();
         additionCloseCameraY = 0;
         cameraExpanded = true;
         if (cameraView != null) {
@@ -2982,7 +3020,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
     }
 
     public void hideCamera(boolean async) {
-        if (!deviceHasGoodCamera || cameraView == null) {
+        if (cameraView == null || !deviceHasGoodCamera && !yfeeCamButton) {
             return;
         }
         saveLastCameraBitmap();
@@ -3146,12 +3184,32 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         }
     }
 
+    private void setCameraAnimationStartSize() {
+        if (yfeeCamButton && yfeeCamBtn != null && yfeeCamBtn.getWidth() > 0) {
+            animateCameraValues[1] = yfeeCamBtn.getWidth();
+            animateCameraValues[2] = yfeeCamBtn.getHeight();
+        } else {
+            animateCameraValues[1] = itemSize;
+            animateCameraValues[2] = itemSize * 2 + dp(GAP);
+        }
+    }
+
+    private void updateCameraViewLocationFromButton() {
+        if (yfeeCamBtn == null) {
+            return;
+        }
+        cameraViewOffsetX = 0;
+        cameraViewOffsetY = 0;
+        cameraViewOffsetBottomY = 0;
+        cameraViewLocation[0] = yfeeCamBtn.getX() + getX() + parentAlert.getSheetContainer().getX() - parentAlert.getSafeInsetLeft();
+        cameraViewLocation[1] = yfeeCamBtn.getY() + getY() + parentAlert.getSheetContainer().getY();
+    }
+
     public void closeCamera(boolean animated) {
         if (takingPhoto || cameraView == null) {
             return;
         }
-        animateCameraValues[1] = itemSize;
-        animateCameraValues[2] = itemSize * 2 + dp(GAP);
+        setCameraAnimationStartSize();
         if (zoomControlHideRunnable != null) {
             AndroidUtilities.cancelRunOnUIThread(zoomControlHideRunnable);
             zoomControlHideRunnable = null;
@@ -3213,6 +3271,9 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                         cameraView.setFpsLimit(30);
                         cameraView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
                     }
+                    if (yfeeCamButton) {
+                        hideCamera(true);
+                    }
                 }
             });
             animatorSet.start();
@@ -3243,6 +3304,9 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
             }
             if (gridView != null) {
                 gridView.invalidate();
+            }
+            if (yfeeCamButton) {
+                hideCamera(true);
             }
         }
         if (cameraView != null) {
@@ -3381,6 +3445,13 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
             params.topMargin = parentAlert.getSafeInsetTop() + dp(2);
         }
 
+        if (yfeeCamButton) {
+            updateCameraViewLocationFromButton();
+            if (cameraView != null) {
+                applyCameraViewPosition();
+            }
+            return;
+        }
         if (!deviceHasGoodCamera) {
             return;
         }
@@ -3972,6 +4043,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
 
     @Override
     public void onDestroy() {
+        yfeeCamPendingOpen = false;
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.cameraInitied);
         GalleryStore.getInstance().removeListener(galleryListener);
         // a gallery waiting for the viewer to close must not reach the shared pool from a closed layout
@@ -4316,7 +4388,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                     isCameraFrontfaceBeforeEnteringEditMode = cameraView.isFrontface();
                     hideCamera(true);
                 }
-            } else {
+            } else if (!yfeeCamButton) {
 //                afterCameraInitRunnable = () -> {
 //                    pauseCameraPreview();
 //                    afterCameraInitRunnable = null;
@@ -4461,6 +4533,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
             closeCamera(true);
             return true;
         }
+        yfeeCamPendingOpen = false;
         hideCamera(true);
         return false;
     }

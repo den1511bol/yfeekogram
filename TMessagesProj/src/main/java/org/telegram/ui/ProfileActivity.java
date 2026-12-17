@@ -11875,7 +11875,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             CharSequence newString = org.telegram.messenger.YfeeBadges.decorate(UserObject.getUserName(user), user.id, nameTextView); // @yfeeeee: значок
             final int yfeeBadgeNum = org.telegram.messenger.YfeeBadges.isEnabled() ? org.telegram.messenger.YfeeBadges.numberOf(user.id) : 0;
             final boolean yfeeMine = user.id == getUserConfig().getClientUserId();
-            nameTextView.setOnClickListener(yfeeBadgeNum != 0 ? v -> org.telegram.ui.Components.YfeeBadgeSheet.show(ProfileActivity.this, yfeeBadgeNum, yfeeMine) : null);
+            // @yfeeeee: нажимается только сам значок, не вся строка имени и не премиум-статус
+            nameTextView.setBadgeOnClick(yfeeBadgeNum != 0 ? v -> org.telegram.ui.Components.YfeeBadgeSheet.show(ProfileActivity.this, yfeeBadgeNum, yfeeMine) : null,
+                    org.telegram.messenger.YfeeBadges.badgeWidthPx(nameTextView.getPaint(), yfeeBadgeNum));
             String newString2;
             boolean hiddenStatusButton = false;
             if (user.id == getUserConfig().getClientUserId()) {
@@ -11979,8 +11981,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     nameTextView.setRightDrawableOnClick(v -> {
                         showStatusSelect();
                     });
-                }
-                if (!user.self && getMessagesController().isPremiumUser(user)) {
+                } else if (!user.self && getMessagesController().isPremiumUser(user)) {
                     final SimpleTextView textView = nameTextView;
                     nameTextView.setRightDrawableOnClick(v -> {
                         if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
@@ -12037,6 +12038,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         }
                         showDialog(premiumPreviewBottomSheet);
                     });
+                } else {
+                    nameTextView.setRightDrawableOnClick(null);
                 }
             }
 
@@ -12185,6 +12188,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             boolean changed = false;
             {
                 CharSequence title = null;
+                nameTextView.setBadgeOnClick(null, 0); // @yfeeeee: ниже выставится только для чата со значком
                 if (isTopic) {
                     title = topic == null ? "" : topic.title;
                 } else if (ChatObject.isMonoForum(chat)) {
@@ -12192,7 +12196,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 } else if (chat.title != null) {
                     title = org.telegram.messenger.YfeeBadges.decorateChat(chat.title, chat.id, nameTextView); // @yfeeeee
                     final int yfeeCn = org.telegram.messenger.YfeeBadges.isEnabled() ? org.telegram.messenger.YfeeBadges.numberOfChat(chat.id) : 0;
-                    nameTextView.setOnClickListener(yfeeCn != 0 ? v -> org.telegram.ui.Components.YfeeBadgeSheet.show(ProfileActivity.this, yfeeCn, false, true) : null);
+                    // @yfeeeee: нажимается только сам значок, не вся строка названия
+                    nameTextView.setBadgeOnClick(yfeeCn != 0 ? v -> org.telegram.ui.Components.YfeeBadgeSheet.show(ProfileActivity.this, yfeeCn, false, true) : null,
+                            org.telegram.messenger.YfeeBadges.badgeWidthPx(nameTextView.getPaint(), yfeeCn));
                 }
                 if (title != null) {
                     try {

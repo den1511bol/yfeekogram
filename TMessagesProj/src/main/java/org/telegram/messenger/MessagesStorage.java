@@ -14311,7 +14311,9 @@ public class MessagesStorage extends BaseController {
         if (messages == null || messages.isEmpty()) {
             return;
         }
-        YfeeSaved.onMessages(currentAccount, messages); // @yfeeeee: локальный архив и история правок
+        if (mode == 0) { // @yfeeeee: mode!=0 (scheduled/quick-replies/welcome — чужая нумерация mid, коллизии) в архив не кладём
+            YfeeSaved.onMessages(currentAccount, messages); // локальный архив и история правок
+        }
         if (useQueue) {
             storageQueue.postRunnable(() -> putMessagesInternal(messages, withTransaction, doNotUpdateDialogDate, downloadMask, ifNoLastMessage, mode, threadMessageId));
         } else {
@@ -16289,7 +16291,9 @@ public class MessagesStorage extends BaseController {
         if (messagesArg.isEmpty()) {
             return null;
         }
-        YfeeSaved.onDeleted(currentAccount, dialogId, messagesArg); // @yfeeeee: помечаем удалённые, из архива не убираем
+        if (mode == 0) { // @yfeeeee: scheduled/quick-replies/welcome mid не совпадают с обычными — архив не трогаем
+            YfeeSaved.onDeleted(currentAccount, dialogId, messagesArg); // помечаем удалённые, из архива не убираем
+        }
         final ArrayList<Integer> messages = yfeeFilterDeleted(dialogId, messagesArg, mode);
         if (messages == null) {
             return null;
@@ -17057,6 +17061,11 @@ public class MessagesStorage extends BaseController {
 
     // put messages in data base while load history
     public void putMessages(TLRPC.messages_Messages messages, long dialogId, int load_type, int max_id, boolean createDialog, int mode, long threadMessageId) {
+        if (mode == 0 && messages != null && messages.messages != null) {
+            // @yfeeeee: история с сервера шла мимо архива — сообщения из неё не сохранялись
+            // и потом не помечались удалёнными; mode!=0 (scheduled/quick/welcome) пропускаем из-за коллизий mid
+            YfeeSaved.onMessages(currentAccount, messages.messages);
+        }
         storageQueue.postRunnable(() -> {
             SQLitePreparedStatement state_messages = null;
             SQLitePreparedStatement state_messages_topics = null;

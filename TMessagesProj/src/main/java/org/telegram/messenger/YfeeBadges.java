@@ -362,6 +362,22 @@ public class YfeeBadges {
         return decorate(name, userId, null);
     }
 
+    /** Ширина значка в тексте при данном размере шрифта — та же, что занимает BadgeSpan (для зоны нажатия только по значку). */
+    public static int badgeWidthPx(Paint paint, int number) {
+        if (paint == null || number == 0) {
+            return 0;
+        }
+        float h = paint.getTextSize() * 0.95f;
+        float w = h + h * 0.15f;
+        if (showNumber()) {
+            Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
+            text.setTextSize(paint.getTextSize() * 0.7f);
+            text.setFakeBoldText(true);
+            w += text.measureText(label(number)) + h * 0.1f;
+        }
+        return (int) Math.ceil(w + h * 0.1f);
+    }
+
     // ---- отрисовка: молния с мягким пульсирующим свечением и номер ----
     /** Глянцевый «камень» с белой молнией: общий вид значка в списках, профиле и в окне значка. */
     private static Bitmap appIconBmp;
@@ -443,14 +459,7 @@ public class YfeeBadges {
 
         @Override
         public int getSize(Paint paint, CharSequence t, int start, int end, Paint.FontMetricsInt fm) {
-            float h = paint.getTextSize() * 0.95f;
-            float w = h + h * 0.15f;
-            if (showNumber()) {
-                text.setTextSize(paint.getTextSize() * 0.7f);
-                text.setFakeBoldText(true);
-                w += text.measureText(label(number)) + h * 0.1f;
-            }
-            return (int) Math.ceil(w + h * 0.1f);
+            return badgeWidthPx(paint, number);
         }
 
         @Override
