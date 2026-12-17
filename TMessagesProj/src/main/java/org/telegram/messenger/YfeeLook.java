@@ -343,18 +343,23 @@ public class YfeeLook {
         for (int key : labels) {
             colors.put(key, readableSecondary(colors.get(key, Theme.getDefaultColor(key)), fg));
         }
-        // Синие кнопки не светятся красным: карминовая перекраска тремя слоями (shiftBlue по всем
-        // ключам, accent-ключи выше, красная yfeekogram.attheme) финально откатывается только для
-        // кнопок диалогов, отправки, добавления стикеров и blue button/icon — им возвращается
-        // стоковый синий Telegram (ThemeColors). Кармин в остальном интерфейсе сохраняется.
-        int[] blueButtons = {Theme.key_dialogButton, Theme.key_dialogButtonSelector,
-                Theme.key_chat_messagePanelSend,
-                Theme.key_featuredStickers_addButton, Theme.key_featuredStickers_addButton2,
-                Theme.key_featuredStickers_addButtonPressed, Theme.key_featuredStickers_addedIcon,
-                Theme.key_windowBackgroundWhiteBlueButton, Theme.key_windowBackgroundWhiteBlueIcon};
-        for (int key : blueButtons) {
-            colors.put(key, Theme.getDefaultColor(key));
-        }
+        // Синяя подсветка только у inline-кнопок ботов под сообщениями: primary и
+        // default-inline возвращаем синий Telegram после yfeeShift, который
+        // перекрашивал его в красный акцент и подсветки не было видно.
+        // Обычные UI-кнопки, микрофон и кружок отправки/записи остаются красными.
+        colors.put(Theme.key_chat_msgIvButtonPrimaryIn, 0xff229af0);
+        colors.put(Theme.key_chat_msgIvButtonPrimaryInPressed, 0xff1e88d3);
+        colors.put(Theme.key_chat_msgIvButtonPrimaryInText, 0xffffffff);
+        colors.put(Theme.key_chat_msgIvButtonPrimaryOut, 0xff229af0);
+        colors.put(Theme.key_chat_msgIvButtonPrimaryOutPressed, 0xff1e88d3);
+        colors.put(Theme.key_chat_msgIvButtonPrimaryOutText, 0xffffffff);
+        colors.put(Theme.key_chat_msgIvButtonDefaultInlineIn, 0x19298acf);
+        colors.put(Theme.key_chat_msgIvButtonDefaultInlineInPressed, 0x28298acf);
+        colors.put(Theme.key_chat_msgIvButtonDefaultInlineInText, 0xff298acf);
+        colors.put(Theme.key_chat_msgIvButtonDefaultInlineOut, 0x19298acf);
+        colors.put(Theme.key_chat_msgIvButtonDefaultInlineOutPressed, 0x28298acf);
+        colors.put(Theme.key_chat_msgIvButtonDefaultInlineOutText, 0xff298acf);
+
     }
 
     // ---------- узоры
