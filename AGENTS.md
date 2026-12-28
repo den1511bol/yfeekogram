@@ -11,7 +11,7 @@
 
 ## Проект
 Yfeekogram: форк Telegram Android 13.4.4. Ветка работы: `ccr-51f3a556-92ho6k` (она же рабочая по умолчанию). Остальные ветки не создавай без просьбы.
-Python-плагины (Chaquopy, `.yplug`) в `plugins/`, скины пузырьков в `bubbles/`, значки в `icons/`, сервер «играет сейчас» в `server/nowplaying/`.
+Python-плагины (Chaquopy, `.yplug`) в `plugins/`, скины пузырьков в `bubbles/`, значки в `icons/`.
 
 ## Сборка APK
 - Быстрая проверка компиляции: запускается сама на каждый push (`compile.yml`).

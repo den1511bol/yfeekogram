@@ -7231,44 +7231,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     View feedbackView;
 
-        // @yfeeeee: при установке и после каждого обновления объясняем, зачем нужен доступ к уведомлениям, и просим его
-    private int yfeeAskTries;
-
-    private void yfeeAskMusicAccess() {
-        try {
-            if (org.telegram.messenger.YfeeNowPlaying.hasAccess() || !org.telegram.messenger.YfeeNowPlaying.isEnabled()) {
-                return;
-            }
-            android.content.SharedPreferences sp = getSharedPreferences("yfee_music", MODE_PRIVATE);
-            long ver = getPackageManager().getPackageInfo(getPackageName(), 0).lastUpdateTime; // меняется при каждом обновлении APK
-            if (sp.getLong("asked_upd", -1) == ver) {
-                return;
-            }
-            BaseFragment f = getActionBarLayout() != null ? getActionBarLayout().getLastFragment() : null;
-            if (!(f instanceof DialogsActivity) || f.getParentActivity() == null || f.getVisibleDialog() != null) {
-                if (yfeeAskTries++ < 6) {
-                    AndroidUtilities.runOnUIThread(this::yfeeAskMusicAccess, 4000);
-                }
-                return;
-            }
-            sp.edit().putLong("asked_upd", ver).apply();
-            AlertDialog.Builder b = new AlertDialog.Builder(f.getParentActivity());
-            b.setTitle("Музыка в профиле");
-            b.setMessage("Чтобы показывать в вашем профиле, что вы сейчас слушаете (Spotify, YouTube Music и другие плееры), Yfeekogram нужен доступ к уведомлениям: так он видит, какой трек играет.\n\nЧитается только название трека. Другие уведомления и переписка не читаются и никуда не отправляются. Трек увидят другие пользователи Yfeekogram, отключить это можно в «Внешний вид».");
-            b.setPositiveButton("Выдать доступ", (d, w) -> {
-                try {
-                    startActivity(org.telegram.messenger.YfeeNowPlaying.accessIntent());
-                } catch (Throwable t) {
-                    FileLog.e(t);
-                }
-            });
-            b.setNegativeButton("Позже", null);
-            f.showDialog(b.create());
-        } catch (Throwable t) {
-            FileLog.e(t);
-        }
-    }
-
     private int yfeeBatTries;
 
     // @yfeeeee: без исключения из экономии батареи система убивает фоновое соединение и уведомления теряются
@@ -7321,11 +7283,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 try {
                     Theme.refreshThemeColors();
                     NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, false);
-                    org.telegram.messenger.YfeeRemoteConfig.refresh();
                     org.telegram.messenger.YfeePyHost.startAll();
-                    org.telegram.messenger.YfeeNowPlayingNet.ensureRegistered();
-                    org.telegram.messenger.YfeeNowPlaying.startInternal();
-                    yfeeAskMusicAccess();
                     AndroidUtilities.runOnUIThread(this::yfeeAskBattery, 9000);
                 } catch (Throwable t) {
                     FileLog.e(t);

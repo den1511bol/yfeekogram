@@ -33,7 +33,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
 
     // строки: 0 заголовок «Наборы», 1 набор, 2 сброс цветов, 3 заголовок «Цвета», [ITEMS], затем заголовок «Прочее»,
     // секунды, полная дата правки, скругление, инфо
-    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowMusic, rowMusicAccess, rowShare, rowFriends, rowBadgeIssue, rowBadgeToken, rowHideArchive, rowAvatarShape, rowBubbleSkin, rowTilt, rowAiBtn, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
+    private int rowPreset, rowReset, rowColorsHeader, rowFirstColor, rowMiscHeader, rowSeconds, rowEditFull, rowRadius, rowPatHeader, rowWallPreset, rowPatType, rowPatScale, rowPatAlpha, rowPatColor, rowPatChat, rowPlain, rowFun, rowSeen, rowPhone, rowOnce, rowProtect, rowBadgeIssue, rowBadgeToken, rowHideArchive, rowAvatarShape, rowBubbleSkin, rowTilt, rowAiBtn, rowPatList, rowPatOther, rowBlocks, rowPatBody, rowPatStreak, rowPatImage, rowPatAnim, rowInfo, count;
 
     private int rowCosmicHeader, rowCosmicMaster, rowCosmicPanels, rowCosmicPeer, rowCosmicStyle, rowCosmicIcons, rowFirstEffect;
     private static final String[] EFFECT_KEYS = {"cosmic_contrast", "cosmic_texture", "cosmic_glow", "cosmic_border", "cosmic_quote", "cosmic_depth", "cosmic_motion", "pat_alpha", "cosmic_in_dark", "cosmic_out_texture", "cosmic_in_texture"};
@@ -75,15 +75,11 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         rowPhone = r++;
         rowOnce = r++;
         rowProtect = r++;
-        rowMusic = r++;
-        rowMusicAccess = r++;
         rowHideArchive = r++;
         rowAvatarShape = r++;
         rowBubbleSkin = r++;
         rowTilt = r++;
         rowAiBtn = r++;
-        rowShare = r++;
-        rowFriends = -1;
         rowBadgeIssue = -1;
         rowBadgeToken = -1;
         if (org.telegram.messenger.YfeeBadges.isOwnerSelf()) {
@@ -261,9 +257,6 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         } else if (row == rowPhone) {
             YfeeLook.setBool("hide_phone", !YfeeLook.getBool("hide_phone", true));
             adapter.notifyDataSetChanged();
-        } else if (row == rowMusic) {
-            org.telegram.messenger.YfeeNowPlaying.setEnabled(!org.telegram.messenger.YfeeNowPlaying.isEnabled());
-            adapter.notifyDataSetChanged();
         } else if (row == rowBadgeIssue) {
             YfeeGhostSettingsActivity.askText(this, "Выдать значок: Telegram ID", "", "ID человека (число)", v -> {
                 long id;
@@ -310,27 +303,6 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                 adapter.notifyDataSetChanged();
             });
             showDialog(b.create());
-        } else if (row == rowShare) {
-            org.telegram.messenger.YfeeNowPlayingNet.setShare(!org.telegram.messenger.YfeeNowPlayingNet.share());
-            adapter.notifyDataSetChanged();
-        } else if (row == rowFriends) {
-            StringBuilder cur = new StringBuilder();
-            for (Long f : org.telegram.messenger.YfeeNowPlayingNet.friends()) {
-                if (cur.length() > 0) {
-                    cur.append(", ");
-                }
-                cur.append(f);
-            }
-            YfeeGhostSettingsActivity.askText(this, "ID друзей, которые видят ваш трек", cur.toString(), "ID через запятую", v -> {
-                org.telegram.messenger.YfeeNowPlayingNet.setFriends(v);
-                adapter.notifyDataSetChanged();
-            });
-        } else if (row == rowMusicAccess) {
-            try {
-                getParentActivity().startActivity(org.telegram.messenger.YfeeNowPlaying.accessIntent());
-            } catch (Throwable t) {
-                android.widget.Toast.makeText(getParentActivity(), "Откройте: Настройки → Уведомления → Доступ к уведомлениям → Yfeekogram", android.widget.Toast.LENGTH_LONG).show();
-            }
         } else if (row == rowProtect) {
             org.telegram.messenger.YfeeMedia.setIgnoreProtect(!org.telegram.messenger.YfeeMedia.ignoreProtect());
             adapter.notifyDataSetChanged();
@@ -488,14 +460,10 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndCheck("Мягкая анимация фона", YfeeLook.getBool("pat_anim", false), true);
                 } else if (position == rowPhone) {
                     c.setTextAndCheck("Скрывать номер телефона", YfeeLook.getBool("hide_phone", true), true);
-                } else if (position == rowMusic) {
-                    c.setTextAndCheck("Показывать играющую музыку в своём профиле", org.telegram.messenger.YfeeNowPlaying.isEnabled(), true);
                 } else if (position == rowHideArchive) {
                     c.setTextAndCheck("Скрыть «Архив» из списка чатов", YfeeLook.hideArchive(), true);
                 } else if (position == rowAiBtn) {
                     c.setTextAndCheck("Кнопка ИИ-редактора при любом тексте", YfeeLook.getBool("ai_always", false), true);
-                } else if (position == rowShare) {
-                    c.setTextAndCheck("Показывать мой трек всем пользователям Yfeekogram", org.telegram.messenger.YfeeNowPlayingNet.share(), true);
                 } else if (position == rowProtect) {
                     c.setTextAndCheck("Игнорировать запрет копирования и пересылки", org.telegram.messenger.YfeeMedia.ignoreProtect(), true);
                 } else if (position == rowOnce) {
@@ -524,8 +492,6 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndValue("Применить готовый набор", "", true);
                 } else if (position == rowReset) {
                     c.setTextAndValue("Сбросить все цвета", "", true);
-                } else if (position == rowFriends) {
-                    c.setTextAndValue("Друзья, которые видят трек", org.telegram.messenger.YfeeNowPlayingNet.friends().size() + " чел. (по ID)", true);
                 } else if (position == rowBubbleSkin) {
                     String sk = org.telegram.messenger.YfeeBubbleSkin.selectedId();
                     c.setTextAndValue("Скины пузырьков", sk.isEmpty() ? "выкл" : sk, true);
@@ -537,8 +503,6 @@ public class YfeeLookSettingsActivity extends BaseFragment {
                     c.setTextAndValue("Выдать значок по ID (только вы)", "", true);
                 } else if (position == rowBadgeToken) {
                     c.setTextAndValue("Токен GitHub для выдачи значков", org.telegram.messenger.YfeeBadges.ghToken().isEmpty() ? "не задан" : "задан", true);
-                } else if (position == rowMusicAccess) {
-                    c.setTextAndValue("Доступ для «сейчас играет»", org.telegram.messenger.YfeeNowPlaying.hasAccess() ? "выдан" : "не выдан, нажми", true);
                 } else if (position == rowWallPreset) {
                     c.setTextAndValue("Обои Yfeekogram (одно нажатие)", "космическая туманность", true);
                 } else if (position == rowPatType) {
@@ -573,7 +537,7 @@ public class YfeeLookSettingsActivity extends BaseFragment {
         @Override
         public int getItemViewType(int p) {
             if (p == rowCosmicHeader || p == 0 || p == rowColorsHeader || p == rowMiscHeader || p == rowPatHeader) return T_HEADER;
-            if (p == rowCosmicIcons || p == rowCosmicMaster || p == rowCosmicPanels || p == rowCosmicPeer || p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPhone || p == rowOnce || p == rowProtect || p == rowMusic || p == rowShare || p == rowHideArchive || p == rowAiBtn || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
+            if (p == rowCosmicIcons || p == rowCosmicMaster || p == rowCosmicPanels || p == rowCosmicPeer || p == rowSeconds || p == rowEditFull || p == rowPatChat || p == rowPlain || p == rowFun || p == rowSeen || p == rowPhone || p == rowOnce || p == rowProtect || p == rowHideArchive || p == rowAiBtn || p == rowPatAnim || p == rowPatList || p == rowPatOther || p == rowBlocks) return T_CHECK;
             if (p == rowInfo) return T_INFO;
             return T_VALUE;
         }

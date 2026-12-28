@@ -16287,11 +16287,81 @@ public class MessagesStorage extends BaseController {
         return messages;
     }
 
+    /**
+     * @yfeeeee: неканальные сообщения с этим mid из основной БД (mid там глобален на аккаунт).
+     * Нужно архиву удалёнок для резолва диалога при удалении без peer и захвата копии
+     * до удаления строки. Синхронно, по первичному ключу (mid, uid).
+     */
+    public ArrayList<TLRPC.Message> yfeeMessagesByMid(int mid) {
+        ArrayList<TLRPC.Message> result = new ArrayList<>();
+        if (mid <= 0 || database == null) {
+            return result;
+        }
+        SQLiteCursor cursor = null;
+        try {
+            cursor = database.queryFinalized(String.format(Locale.US,
+                    "SELECT uid, data FROM messages_v2 WHERE mid = %d AND is_channel = 0", mid));
+            while (cursor.next()) {
+                NativeByteBuffer data = cursor.byteBufferValue(1);
+                if (data != null) {
+                    TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
+                    if (message != null) {
+                        message.readAttachPath(data, getUserConfig().clientUserId);
+                        message.dialog_id = cursor.longValue(0);
+                        result.add(message);
+                    }
+                    data.reuse();
+                }
+            }
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+        }
+        return result;
+    }
+
+    /** @yfeeeee: одно сообщение из основной БД по диалогу и mid, или null. */
+    public TLRPC.Message yfeeMessage(long dialogId, int mid) {
+        if (dialogId == 0 || mid <= 0 || database == null) {
+            return null;
+        }
+        SQLiteCursor cursor = null;
+        try {
+            cursor = database.queryFinalized(String.format(Locale.US,
+                    "SELECT data FROM messages_v2 WHERE uid = %d AND mid = %d", dialogId, mid));
+            if (cursor.next()) {
+                NativeByteBuffer data = cursor.byteBufferValue(0);
+                if (data != null) {
+                    TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
+                    if (message != null) {
+                        message.readAttachPath(data, getUserConfig().clientUserId);
+                        message.dialog_id = dialogId;
+                    }
+                    data.reuse();
+                    return message;
+                }
+            }
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+        }
+        return null;
+    }
+
     public ArrayList<Long> markMessagesAsDeleted(long dialogId, ArrayList<Integer> messagesArg, boolean useQueue, boolean deleteFiles, int mode, int topicId) {
         if (messagesArg.isEmpty()) {
             return null;
         }
         if (mode == 0) { // @yfeeeee: scheduled/quick-replies/welcome mid не совпадают с обычными — архив не трогаем
+            // синхронно, пока строки ещё в основной БД: резолв диалога при dialogId=0
+            // и добор в архив того, чего там не было; потом уже помечаем удалёнными
+            YfeeSaved.captureBeforeDelete(currentAccount, dialogId, messagesArg);
             YfeeSaved.onDeleted(currentAccount, dialogId, messagesArg); // помечаем удалённые, из архива не убираем
         }
         final ArrayList<Integer> messages = yfeeFilterDeleted(dialogId, messagesArg, mode);

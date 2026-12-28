@@ -41,7 +41,10 @@ public class YfeeSavedActivity extends BaseFragment {
     private static final int TYPE_HEADER = 0, TYPE_CHECK = 1, TYPE_VALUE = 2, TYPE_INFO = 3, TYPE_ITEM = 4;
 
     private static final int R_HEADER = 0, R_ENABLED = 1, R_MEDIA = 2, R_LIMIT = 3, R_DEL_ALL = 4, R_DEL_SAVE = 5,
-            R_FILTER = 6, R_SEARCH = 7, R_CLEAR = 8, R_INFO = 9, R_KEEP = 10, R_LIST_HEADER = 11, R_FIXED = 12;
+            R_FILTER = 6, R_SEARCH = 7, R_EXPORT = 8, R_IMPORT = 9, R_CLEAR = 10, R_INFO = 11, R_KEEP = 12,
+            R_LIST_HEADER = 13, R_FIXED = 14;
+
+    private static final int REQ_EXPORT = 4811, REQ_IMPORT = 4812;
 
     private static final String[] FILTERS = {"Удалённые и изменённые", "Только удалённые", "Только изменённые"};
     private static final int[] LIMITS = {10, 50, 200, 1000};
@@ -172,6 +175,26 @@ public class YfeeSavedActivity extends BaseFragment {
                 adapter.notifyDataSetChanged();
                 reload();
             });
+        } else if (position == R_EXPORT) {
+            // @yfeeeee: архив файлом — перелогин/переустановка его не стирают
+            try {
+                android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_CREATE_DOCUMENT);
+                i.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+                i.setType("application/octet-stream");
+                i.putExtra(android.content.Intent.EXTRA_TITLE, "yfeekogram-deleted-archive.db");
+                startActivityForResult(i, REQ_EXPORT);
+            } catch (Throwable t) {
+                android.widget.Toast.makeText(getParentActivity(), "Не удалось открыть сохранение файла", android.widget.Toast.LENGTH_SHORT).show();
+            }
+        } else if (position == R_IMPORT) {
+            try {
+                android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT);
+                i.addCategory(android.content.Intent.CATEGORY_OPENABLE);
+                i.setType("*/*");
+                startActivityForResult(i, REQ_IMPORT);
+            } catch (Throwable t) {
+                android.widget.Toast.makeText(getParentActivity(), "Не удалось открыть выбор файла", android.widget.Toast.LENGTH_SHORT).show();
+            }
         } else if (position == R_CLEAR) {
             if (getParentActivity() == null) {
                 return;
@@ -192,6 +215,43 @@ public class YfeeSavedActivity extends BaseFragment {
                 showItem(items.get(i));
             }
         }
+    }
+
+    @Override
+    public void onActivityResultFragment(int requestCode, int resultCode, android.content.Intent data) {
+        if ((requestCode != REQ_EXPORT && requestCode != REQ_IMPORT)
+                || resultCode != android.app.Activity.RESULT_OK || data == null || data.getData() == null
+                || getParentActivity() == null) {
+            return;
+        }
+        final Context ctx = getParentActivity();
+        final android.net.Uri uri = data.getData();
+        final int acc = currentAccount;
+        Utilities.globalQueue.postRunnable(() -> {
+            String msg;
+            try {
+                if (requestCode == REQ_EXPORT) {
+                    boolean ok;
+                    try (java.io.OutputStream out = ctx.getContentResolver().openOutputStream(uri, "wt")) {
+                        ok = out != null && YfeeSaved.exportTo(acc, out);
+                    }
+                    msg = ok ? "Архив удалёнок сохранён в файл (без медиа-файлов)" : "Не удалось сохранить архив";
+                } else {
+                    int n;
+                    try (java.io.InputStream in = ctx.getContentResolver().openInputStream(uri)) {
+                        n = in == null ? -1 : YfeeSaved.importFrom(acc, in);
+                    }
+                    msg = n >= 0 ? "Архив импортирован, всего сообщений: " + n : "Не удалось импортировать: файл не похож на архив";
+                }
+            } catch (Throwable t) {
+                msg = "Ошибка: " + t.getMessage();
+            }
+            final String text = msg;
+            AndroidUtilities.runOnUIThread(() -> {
+                android.widget.Toast.makeText(ctx, text, android.widget.Toast.LENGTH_LONG).show();
+                reload();
+            });
+        });
     }
 
     private void showItem(YfeeSaved.Item it) {
@@ -301,6 +361,10 @@ public class YfeeSavedActivity extends BaseFragment {
                     cell.setTextAndValue("Показывать", FILTERS[mode], true);
                 } else if (position == R_SEARCH) {
                     cell.setTextAndValue("Поиск", search.isEmpty() ? "нет" : search, true);
+                } else if (position == R_EXPORT) {
+                    cell.setTextAndValue("Экспорт архива в файл", YfeeSaved.count(currentAccount) + " сообщ.", true);
+                } else if (position == R_IMPORT) {
+                    cell.setTextAndValue("Импорт архива из файла", "слияние, без затирания", true);
                 } else {
                     cell.setTextAndValue("Очистить архив", YfeeSaved.count(currentAccount) + " сообщ.", false);
                 }

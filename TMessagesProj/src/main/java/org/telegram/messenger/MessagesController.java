@@ -9247,11 +9247,108 @@ public class MessagesController extends BaseController implements NotificationCe
             return "";
         }
         if (user.first_name != null && user.first_name.length() > 0) {
-            return AndroidUtilities.removeDiacritics(user.first_name);
-        } else if (user.last_name != null && user.last_name.length() > 0) {
-            return AndroidUtilities.removeDiacritics(user.last_name);
+            String name = stripUnsupportedEmojiForTyping(AndroidUtilities.removeDiacritics(user.first_name));
+            if (name.length() > 0) {
+                return name;
+            }
+        }
+        if (user.last_name != null && user.last_name.length() > 0) {
+            return stripUnsupportedEmojiForTyping(AndroidUtilities.removeDiacritics(user.last_name));
         }
         return "";
+    }
+
+    // Emoji.replaceEmoji only spans emoji from the local EmojiData set; anything else
+    // (newer emoji, premium/custom emoji placeholders in names, unknown ZWJ sequences)
+    // stays as raw text and the system font renders it as "?" in the typing line.
+    // Replace such emoji with a supported fallback where possible, drop them otherwise.
+    private static boolean isSupportedEmojiForTyping(CharSequence code) {
+        return code != null && code.length() > 0
+                && (Emoji.isValidEmoji(code) || Emoji.getEmojiDrawable(code) != null);
+    }
+
+    private static CharSequence supportedEmojiFallbackForTyping(CharSequence code) {
+        if (isSupportedEmojiForTyping(code)) {
+            return code;
+        }
+        if (code == null || code.length() == 0) {
+            return null;
+        }
+        String emoji = code.toString();
+        // Skin-tone / variation-selector variants of a supported base emoji.
+        String base = emoji.replaceAll("\\uD83C[\\uDFFB-\\uDFFF]", "").replace("\uFE0F", "");
+        if (isSupportedEmojiForTyping(base)) {
+            return base;
+        }
+        // Unknown ZWJ sequence: keep its first component if that one is supported.
+        int zwj = emoji.indexOf(0x200D);
+        if (zwj > 0) {
+            String first = emoji.substring(0, zwj)
+                    .replaceAll("\\uD83C[\\uDFFB-\\uDFFF]", "").replace("\uFE0F", "");
+            if (isSupportedEmojiForTyping(first)) {
+                return first;
+            }
+        }
+        String firstCodePoint = new String(Character.toChars(emoji.codePointAt(0)));
+        if (isSupportedEmojiForTyping(firstCodePoint)) {
+            return firstCodePoint;
+        }
+        return null;
+    }
+
+    private static String stripUnsupportedEmojiForTyping(String text) {
+        if (text == null || text.length() == 0 || SharedConfig.useSystemEmoji) {
+            return text == null ? "" : text;
+        }
+        // Drop unpaired surrogates and code points past the range Emoji.parseEmojis
+        // knows about (future emoji planes), they can only render as "?".
+        StringBuilder cleaned = new StringBuilder(text.length());
+        boolean changed = false;
+        for (int i = 0; i < text.length();) {
+            int codePoint = text.codePointAt(i);
+            int count = Character.charCount(codePoint);
+            boolean unpairedSurrogate = count == 1 && Character.isSurrogate(text.charAt(i));
+            if (unpairedSurrogate || (codePoint >= 0x1FC00 && codePoint <= 0x1FFFF)) {
+                changed = true;
+            } else {
+                cleaned.appendCodePoint(codePoint);
+            }
+            i += count;
+        }
+        String result = cleaned.toString();
+        ArrayList<Emoji.EmojiSpanRange> ranges = Emoji.parseEmojis(result);
+        if (!ranges.isEmpty()) {
+            StringBuilder out = new StringBuilder(result.length());
+            int pos = 0;
+            for (Emoji.EmojiSpanRange range : ranges) {
+                if (range.start < pos || range.end > result.length()) {
+                    continue;
+                }
+                CharSequence fallback = supportedEmojiFallbackForTyping(range.code);
+                if (fallback == null || !fallback.toString().contentEquals(range.code)) {
+                    changed = true;
+                }
+                out.append(result, pos, range.start);
+                if (fallback != null) {
+                    out.append(fallback);
+                }
+                pos = range.end;
+            }
+            out.append(result, pos, result.length());
+            result = out.toString();
+        }
+        if (changed) {
+            result = result.replaceAll(" {2,}", " ").trim();
+        }
+        return result;
+    }
+
+    private static String getEmoticonForTyping(String emoticon) {
+        if (emoticon == null || emoticon.length() == 0 || SharedConfig.useSystemEmoji) {
+            return emoticon == null ? "" : emoticon;
+        }
+        CharSequence fallback = supportedEmojiFallbackForTyping(emoticon);
+        return fallback == null ? "" : fallback.toString();
     }
 
     private void updatePrintingStrings() {
@@ -9359,7 +9456,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         }
                         type = 0;
                     } else if (pu.action instanceof TLRPC.TL_sendMessageEmojiInteractionSeen) {
-                        final String emoji = ((TLRPC.TL_sendMessageEmojiInteractionSeen) pu.action).emoticon;
+                        final String emoji = getEmoticonForTyping(((TLRPC.TL_sendMessageEmojiInteractionSeen) pu.action).emoticon);
                         if (isGroup) {
                             text = LocaleController.formatString("IsEnjoyngAnimations", R.string.IsEnjoyngAnimations, getUserNameForTyping(user), emoji);
                         } else {
@@ -10215,6 +10312,47 @@ public class MessagesController extends BaseController implements NotificationCe
                         arrayList.add(messageObject);
                     }
                 }
+            }
+        }
+        // @yfeeeee: удалённые из локального архива подмешиваем в батч истории, иначе призрак
+        // живёт только пока цела строка основной БД и пропадает при перезаходе/чистке/перелогине.
+        // Только обычный режим без треда: в треде/теме архив не знает topic_id и протекал бы чужим.
+        if (mode == 0 && threadMessageId == 0 && !DialogObject.isEncryptedDialog(dialogId)) {
+            try {
+                int minMid = Integer.MAX_VALUE;
+                int maxMid = Integer.MIN_VALUE;
+                java.util.HashSet<Integer> present = new java.util.HashSet<>();
+                for (int a = 0; a < objects.size(); a++) {
+                    int id = objects.get(a).getId();
+                    if (id > 0) {
+                        present.add(id);
+                        minMid = Math.min(minMid, id);
+                        maxMid = Math.max(maxMid, id);
+                    }
+                }
+                ArrayList<TLRPC.Message> ghosts = new ArrayList<>();
+                if (minMid <= maxMid) {
+                    // начальная загрузка снизу: удалённые новее самого нового живого тоже показываем
+                    int top = (load_type == LOAD_BACKWARD && max_id == 0) ? Integer.MAX_VALUE : maxMid;
+                    ghosts.addAll(YfeeSaved.deletedInRange(currentAccount, dialogId, dialogId, minMid, top, present, 0));
+                    if (mergeDialogId != 0 && mergeDialogId != dialogId) {
+                        ghosts.addAll(YfeeSaved.deletedInRange(currentAccount, mergeDialogId, dialogId, minMid, top, present, 0));
+                    }
+                } else if (load_type == LOAD_BACKWARD && max_id == 0) {
+                    // живых сообщений в чате не осталось: новейшие удалённые порционно, размером с батч
+                    ghosts.addAll(YfeeSaved.deletedInRange(currentAccount, dialogId, dialogId, 1, Integer.MAX_VALUE, present, Math.max(1, count)));
+                }
+                if (!ghosts.isEmpty()) {
+                    for (int a = 0; a < ghosts.size(); a++) {
+                        TLRPC.Message ghost = ghosts.get(a);
+                        if (present.add(ghost.id)) {
+                            objects.add(new MessageObject(currentAccount, ghost, usersDict, chatsDict, true, false));
+                        }
+                    }
+                    Collections.sort(objects, (a, b) -> Integer.compare(b.getId(), a.getId()));
+                }
+            } catch (Throwable t) {
+                FileLog.e(t);
             }
         }
         getFileLoader().checkMediaExistance(objects);
